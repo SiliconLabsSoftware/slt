@@ -1,0 +1,12 @@
+# Version defaults to "0" if not defined
+version = 2
+
+[dependency]
+platform = {version = "6.0.1-alpha.3", installer = "conan", prerelease = true, user="silabs", force = true }
+gcc-arm-none-eabi = { version = "12.2.rel1", force = true, prerelease = true, installer = "conan", user="silabs" }
+slc-cli = [{ version = "6.0.22" }, { version = "6.0.23", force = true } ]
+[engine]
+  conan-repos = [
+    "https://artifactory-local.silabs.net/artifactory/api/conan/silabs-conan-production",
+    "https://conan.silabs.net",
+  ]

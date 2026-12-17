@@ -1,0 +1,29 @@
+version = 2
+
+[dependency]
+  commander = [{ installer = "archive", type = "apack", version = "~" }]
+  java21 = [{ installer = "archive", type = "tools", version = "21.0.5" }]
+  python = [{ installer = "archive", type = "apack", version = "3.10.1" }]
+  slc-cli = [{ installer = "archive", type = "tools", version = "6.0.22" }, { installer = "archive", type = "tools", version = "6.0.25" }]
+  wifi_everest_internal = {version = ">4.1.0-alpha.124 <4.1.0-alpha.125", user = "silabs", installer = "conan", prerelease = true, channel = "everest-bringup", force = true }
+[engine]
+  conan-repos = [
+    "https://artifactory.silabs.net/artifactory/api/conan/wiseconnect-conan-dev",
+    "https://artifactory.silabs.net/artifactory/api/conan/netstack-conan-dev",
+    "https://artifactory.silabs.net/artifactory/api/conan/silabs-conan-production",
+    "https://artifactory.silabs.net/artifactory/api/conan/platform-mcu-conan-dev",
+  ]
+
+[conan.settings]
+  build_type="debug"
+ "compiler.version"="14.2.rel1"
+
+[archive.settings]
+  build_type="release"
+ "setting"="archive"
+
+
+[settings]
+  dependency-check = "true"
+  toolchain="gcc"
+

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "com.silabs.ss.tool.launcher",
+  "installerType": "p2",
+  "label": "sdk explorer",
+  "description": "blah",
+  "version": "1.2.3",
+  "targetLayout": "v6-backend",
+  "dependencies": [
+   {
+    "id": "com.silabs.ss.ui.feature",
+    "version": "1.2.3"
+   },
+   {
+    "id": "sdm",
+    "version": "0.99.14"
+   },
+   {
+    "id": "commander",
+    "version": "0.99.14"
+   }
+  ]
+ },
+ {
+  "id": "com.silabs.ss.ui.feature",
+  "installerType": "p2",
+  "label": "some ui feature",
+  "version": "1.2.3",
+  "targetLayout": "v6-ui"
+ },
+ {
+  "id": "com.silabs.ss.backend.new.feature",
+  "installerType": "p2",
+  "label": "some user selectable backend feature",
+  "version": "1.2.3",
+  "targetLayout": "v6-backend"
+ },
+ {
+  "id": "com.silabs.ss.backend.new.feature",
+  "installerType": "p2",
+  "label": "some new user selectable backend feature",
+  "version": "2.2.3",
+  "targetLayout": "v6-backend"
+ },
+ {
+  "id": "com.silabs.ss.ui.new.feature",
+  "installerType": "p2",
+  "label": "some new user selectable ui feature",
+  "version": "1.2.3",
+  "targetLayout": "v6-ui"
+ },
+ {
+  "id": "amazon-corretto/17@silabs/slt-demo",
+  "installerType": "conan",
+  "label": "Zigbee technology package"
+ },
+ {
+  "id": "slc_cli/5.8.0.0@silabs/slt-demo",
+  "installerType": "conan",
+  "label": ""
+ }
+]

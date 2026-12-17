@@ -1,0 +1,56 @@
+appId: com.silconlabs.simplicityinstaller
+productName: SimplicityInstaller
+copyright: "Copyright © 2026 Silicon Labs"
+icon: icons/slt
+asar: true
+files:
+  - main.js
+  - package.json
+  - preload.js
+  - native-directory-dialog.js
+  - update-dialog/**
+publish:
+  provider: generic
+  url: "https://placeholder/" # Dummy URL, will be overridden at runtime
+  channel: latest
+directories:
+  buildResources: build
+afterSign: build/notarize.js
+mac:
+  notarize: false
+  target:
+    - dmg
+    - zip
+  artifactName: "${productName}-${version}-mac-${arch}.${ext}"
+  entitlements: ./build/installer.entitlements
+  entitlementsInherit: ./build/installer.entitlements
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  extraResources:
+    - from: slt
+      to: slt
+  publish:
+    provider: generic
+    url: "https://placeholder/" # Dummy URL, will be overridden at runtime
+    channel: latest-${arch}
+win:
+  target:
+    - nsis
+  artifactName: "${productName}-Setup-${version}.${ext}"
+  extraResources:
+    - from: slt.exe
+      to: slt.exe
+  signtoolOptions:
+    sign: ./build/winsign.js
+nsis:
+  include: installer.nsh
+linux:
+  category: Utility
+  artifactName: "${productName}-${version}-linux-${arch}.${ext}"
+  target:
+    - AppImage
+    - deb
+    - zip
+  extraResources:
+    - from: slt
+      to: slt

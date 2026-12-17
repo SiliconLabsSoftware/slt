@@ -1,0 +1,10 @@
+{
+  "version":"2",
+  "id": "test",
+  "label": "test",
+  "description": "test",
+  "link": [
+    "test_apack.json",
+    "test_apack_wrong.json"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+    "Id": "studio-v6",
+    "Label": "Studio V6",
+    "Description": "blah",
+    "Version": "1.0.1",
+    "Required": 
+    [
+        {
+            "Label": "Studio V6 Core",
+            "Id": "v6_core",
+            "Description": "blah",
+            "Version": "1.2.3"
+        },
+        {
+            "Label": "Studio Tools Suite",
+            "Id": "v6_sts",
+            "Description": "blah",
+            "Version": "1.3.4"
+        },
+        {
+            "Id": "commander-suite",
+            "Label": "Commander Suite",
+            "Description": "blah",
+            "Version": "1.3.1"
+        },
+        {
+            "Id": "sdm-service",
+            "Label": "Device Manager Service",
+            "Description": "blah",
+            "Version": "5.0.3"
+        }
+    ],
+    "Recommended":
+    [
+        {
+            "Id": "com.silabs.ss.tool.uc.feature",
+            "Label": "Tool UC",
+            "Description": "blah",
+            "Version": "7.0.4"
+        },
+        {
+            "Id": "com.silabs.apack.zwave.feature",
+            "Label": "ZWave Support",
+            "Description": "blah",
+            "Version": "5.0.5"
+        }
+    ],
+    "Optional":
+    [
+        {
+            "Id": "com.silabs.apack.zap.feature",
+            "Label": "ZAP",
+            "Description": "blah",
+            "Version": "3.3.5"
+        }
+    ]
+}

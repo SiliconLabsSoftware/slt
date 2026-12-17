@@ -1,0 +1,740 @@
+{
+  "id": "sdm",
+  "description": "Simplicity Device Manager Site",
+  "featureLevel": 3,
+  "groups": [
+    {
+      "id": "sdm",
+      "name": "Simplicity Device Manager",
+      "version": "0.99.20",
+      "forceClean": true,
+      "groupPackages": [
+        {
+          "id": "sdm-cli",
+          "version": "0.99.20"
+        },
+        {
+          "id": "sdm-service",
+          "version": "0.99.20"
+        },
+        {
+          "id": "sdm-ui",
+          "version": "0.99.20"
+        },
+        {
+          "id": "sdm-meta",
+          "version": "0.99.20"
+        },
+        {
+          "id": "commander",
+          "version": "1.16.5",
+          "independentPackage": true
+        }
+      ]
+    },
+    {
+      "id": "slc_cli",
+      "name": "SLC CLI",
+      "version": "6.0.9",
+      "groupPackages": [
+        {
+          "id": "java21",
+          "version": "21.0.5"
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "id": "commander",
+      "name": "Simplicity Commander",
+      "os": "windows",
+      "arch": "amd64",
+      "dir": "commander",
+      "content": "apack.json",
+      "version": "1.16.5",
+      "build": "1567",
+      "releaseNotesUrl": "my-release-notes",
+      "shortcutConfigs": {
+        "configs": [
+          {
+            "os": "darwin",
+            "targetPath": "",
+            "locations": [
+              "userAppDir"
+            ],
+            "iconPath": "Resources/Commander.icns"
+          },
+          {
+            "os": "linux",
+            "targetPath": "commander",
+            "label": "Simplicity Commander",
+            "locations": [
+              "userLocalAppVirtualDir"
+            ],
+            "iconPath": "icons/commander256.png"
+          },
+          {
+            "os": "linux",
+            "targetPath": "MultiCommander",
+            "label": "MultiCommander",
+            "locations": [
+              "userLocalAppVirtualDir"
+            ],
+            "iconPath": "icons/MultiCommander256.png"
+          },
+          {
+            "os": "windows",
+            "targetPath": "commander.exe",
+            "label": "Simplicity Commander",
+            "locations": [
+              "startMenu"
+            ]
+          },
+          {
+            "os": "windows",
+            "targetPath": "MultiCommander.exe",
+            "label": "MultiCommander",
+            "locations": [
+              "startMenu"
+            ]
+          }
+        ]
+      },
+      "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p5/Commander_win32_x64_1v16p5b1567.zip"
+    },
+    {
+      "id": "commander",
+      "name": "Simplicity Commander",
+      "os": "windows",
+      "arch": "arm64",
+      "dir": "commander",
+      "content": "apack.json",
+      "version": "1.16.5",
+      "build": "1567",
+      "releaseNotesUrl": "my-release-notes",
+      "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p5/Commander_win32_x64_1v16p5b1567.zip"
+    },
+    {
+      "id": "commander",
+      "name": "Simplicity Commander",
+      "os": "linux",
+      "arch": "amd64",
+      "dir": "commander",
+      "content": "apack.json",
+      "version": "1.16.5",
+      "build": "1567",
+      "releaseNotesUrl": "my-release-notes",
+      "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p5/Commander_linux_x86_64_1v16p5b1567.tar.bz"
+    },
+    {
+      "id": "commander",
+      "name": "Simplicity Commander",
+      "os": "linux",
+      "arch": "arm64",
+      "dir": "commander",
+      "content": "apack.json",
+      "version": "1.16.5",
+      "build": "1567",
+      "releaseNotesUrl": "my-release-notes",
+      "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p5/Commander_linux_aarch64_1v16p5b1567.tar.bz"
+    },
+    {
+      "id": "commander",
+      "name": "Simplicity Commander",
+      "os": "darwin",
+      "arch": "amd64",
+      "dir": "commander",
+      "content": "Contents/Resources/apack.json",
+      "version": "1.16.5",
+      "build": "1567",
+      "releaseNotesUrl": "my-release-notes",
+      "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p5/Commander_osx_1v16p5b1567.zip"
+    },
+    {
+      "id": "commander",
+      "name": "Simplicity Commander",
+      "os": "darwin",
+      "arch": "arm64",
+      "dir": "commander",
+      "content": "Contents/Resources/apack.json",
+      "version": "1.16.5",
+      "build": "1567",
+      "releaseNotesUrl": "my-release-notes",
+      "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p5/Commander_osx_1v16p5b1567.zip"
+    },
+    {
+      "id": "adapter-firmware",
+      "name": "Adapter Firmware",
+      "dir": ".",
+      "version": "0.15.11",
+      "build": "1008",
+      "url": "https://www.dropbox.com/s/t731bd8s5sxe6qa/S1015A_mcu_stk_firmware_package_0v15p11b1008.emz?dl=1",
+      "tags": [
+        "S1015A"
+      ]
+    },
+    {
+      "id": "adapter-firmware",
+      "name": "Adapter Firmware",
+      "dir": ".",
+      "version": "1.4.13",
+      "build": "1257",
+      "url": "https://www.dropbox.com/scl/fi/nyd3fmyfznxni2r76f6q1/S1015B_wireless_stk_firmware_package_1v4p13b1257.emz?rlkey=y1usgrmtdcswknocy4sabqjhx&dl=1",
+      "tags": [
+        "S1015B"
+      ]
+    },
+    {
+      "id": "adapter-firmware",
+      "name": "Adapter Firmware",
+      "dir": ".",
+      "version": "1.4.8",
+      "build": "43",
+      "url": "https://www.dropbox.com/s/8hyks8fw7u044d6/S1015C_adapter_firmware_package_1v4p8b43.emz?dl=1",
+      "tags": [
+        "S1015C"
+      ]
+    },
+    {
+      "id": "adapter-firmware",
+      "name": "Adapter Firmware",
+      "dir": ".",
+      "version": "1.5.0",
+      "build": "37",
+      "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Firmware/S1015D_adapter_firmware_package/Production/1v5p0/S1015D_adapter_firmware_package_1v5p0b37.emz",
+      "tags": [
+        "S1015D"
+      ]
+    },
+    {
+      "id": "adapter-firmware",
+      "name": "Adapter Firmware",
+      "dir": ".",
+      "version": "1.5.0",
+      "build": "240",
+      "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Firmware/S1015E_wireless_pro_kit_firmware_package/Production/1v5p0/S1015E_wireless_pro_kit_firmware_package_1v5p0b240.emz",
+      "tags": [
+        "S1015E"
+      ]
+    },
+    {
+      "id": "adapter-firmware",
+      "name": "Adapter Firmware",
+      "dir": ".",
+      "version": "0.8.6",
+      "build": "97",
+      "url": "https://www.dropbox.com/s/us1cbfb5n3saw6d/S1015F_pro_kit_firmware_package_0v8p6b97.emz?dl=1",
+      "tags": [
+        "S1015F"
+      ]
+    },
+    {
+      "id": "sdm-cli",
+      "name": "Simplicity Device Manager Command Line",
+      "os": "windows",
+      "arch": "amd64",
+      "dir": "sdm-0.99.20-20240301-windows-x64",
+      "content": "sdm.exe",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-cli-0.99.20-20240301-windows-x64.zip",
+      "readmeUrl": "_get_started.html",
+      "compatibleVersion": "1.2.3"
+    },
+    {
+      "id": "sdm-service",
+      "name": "Simplicity Device Manager Service",
+      "os": "windows",
+      "arch": "amd64",
+      "dir": "sdm-0.99.20-20240301-windows-x64",
+      "content": "sdm-service.exe",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-service-0.99.20-20240301-windows-x64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-ui",
+      "name": "Simplicity Device Manager UI",
+      "os": "windows",
+      "arch": "amd64",
+      "dir": "sdm-0.99.20-20240301-windows-x64",
+      "content": "simplicity-device-manager",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-ui-0.99.20-20240301-windows-x64.zip",
+      "shortcutConfigs": {
+        "configs": [
+          {
+            "os": "darwin",
+            "targetPath": "simplicity-device-manager/Simplicity Device Manager.app",
+            "locations": [
+              "userAppDir"
+            ],
+            "iconPath": "icon.png"
+          },
+          {
+            "os": "linux",
+            "targetPath": "simplicity-device-manager/sdm-gui",
+            "locations": [
+              "userLocalAppVirtualDir"
+            ],
+            "iconPath": "icon.png"
+          },
+          {
+            "os": "windows",
+            "targetPath": "simplicity-device-manager/sdm-gui.exe",
+            "locations": [
+              "startMenu"
+            ],
+            "iconPath": "simplicity-device-manager/resources/app/img/wing.png"
+          }
+        ]
+      },
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-shrike",
+      "name": "Shrike Test Adapter",
+      "os": "windows",
+      "arch": "amd64",
+      "dir": "sdm-0.99.20-20240301-windows-x64",
+      "content": "shrike.exe",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "shrike-0.99.20-20240301-windows-x64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-cli",
+      "name": "Simplicity Device Manager Command Line",
+      "os": "windows",
+      "arch": "arm64",
+      "dir": "sdm-0.99.20-20240301-windows-arm64",
+      "content": "sdm.exe",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-cli-0.99.20-20240301-windows-arm64.zip",
+      "readmeUrl": "_get_started.html",
+      "compatibleVersion": "1.2.3"
+    },
+    {
+      "id": "sdm-service",
+      "name": "Simplicity Device Manager Service",
+      "os": "windows",
+      "arch": "arm64",
+      "dir": "sdm-0.99.20-20240301-windows-arm64",
+      "content": "sdm-service.exe",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-service-0.99.20-20240301-windows-arm64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-ui",
+      "name": "Simplicity Device Manager UI",
+      "os": "windows",
+      "arch": "arm64",
+      "dir": "sdm-0.99.20-20240301-windows-arm64",
+      "content": "simplicity-device-manager",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-ui-0.99.20-20240301-windows-arm64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-shrike",
+      "name": "Shrike Test Adapter",
+      "os": "windows",
+      "arch": "arm64",
+      "dir": "sdm-0.99.20-20240301-windows-arm64",
+      "content": "shrike.exe",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "shrike-0.99.20-20240301-windows-arm64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-cli",
+      "name": "Simplicity Device Manager Command Line",
+      "os": "linux",
+      "arch": "amd64",
+      "dir": "sdm-0.99.20-20240301-linux-x64",
+      "content": "sdm",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-cli-0.99.20-20240301-linux-x64.zip",
+      "readmeUrl": "_get_started.html",
+      "compatibleVersion": "1.2.3"
+    },
+    {
+      "id": "sdm-service",
+      "name": "Simplicity Device Manager Service",
+      "os": "linux",
+      "arch": "amd64",
+      "dir": "sdm-0.99.20-20240301-linux-x64",
+      "content": "sdm-service",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-service-0.99.20-20240301-linux-x64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-ui",
+      "name": "Simplicity Device Manager UI",
+      "os": "linux",
+      "arch": "amd64",
+      "dir": "sdm-0.99.20-20240301-linux-x64",
+      "content": "simplicity-device-manager",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-ui-0.99.20-20240301-linux-x64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-shrike",
+      "name": "Shrike Test Adapter",
+      "os": "linux",
+      "arch": "amd64",
+      "dir": "sdm-0.99.20-20240301-linux-x64",
+      "content": "shrike",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "shrike-0.99.20-20240301-linux-x64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-cli",
+      "name": "Simplicity Device Manager Command Line",
+      "os": "linux",
+      "arch": "arm64",
+      "dir": "sdm-0.99.20-20240301-linux-arm64",
+      "content": "sdm",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-cli-0.99.20-20240301-linux-arm64.zip",
+      "readmeUrl": "_get_started.html",
+      "compatibleVersion": "1.2.3"
+    },
+    {
+      "id": "sdm-service",
+      "name": "Simplicity Device Manager Service",
+      "os": "linux",
+      "arch": "arm64",
+      "dir": "sdm-0.99.20-20240301-linux-arm64",
+      "content": "sdm-service",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-service-0.99.20-20240301-linux-arm64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-ui",
+      "name": "Simplicity Device Manager UI",
+      "os": "linux",
+      "arch": "arm64",
+      "dir": "sdm-0.99.20-20240301-linux-arm64",
+      "content": "simplicity-device-manager",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-ui-0.99.20-20240301-linux-arm64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-shrike",
+      "name": "Shrike Test Adapter",
+      "os": "linux",
+      "arch": "arm64",
+      "dir": "sdm-0.99.20-20240301-linux-arm64",
+      "content": "shrike",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "shrike-0.99.20-20240301-linux-arm64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-cli",
+      "name": "Simplicity Device Manager Command Line",
+      "os": "darwin",
+      "arch": "amd64",
+      "dir": "sdm-0.99.20-20240301-darwin-x64",
+      "content": "sdm",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-cli-0.99.20-20240301-darwin-x64.zip",
+      "readmeUrl": "_get_started.html",
+      "compatibleVersion": "1.2.3"
+    },
+    {
+      "id": "sdm-service",
+      "name": "Simplicity Device Manager Service",
+      "os": "darwin",
+      "arch": "amd64",
+      "dir": "sdm-0.99.20-20240301-darwin-x64",
+      "content": "sdm-service",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-service-0.99.20-20240301-darwin-x64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-ui",
+      "name": "Simplicity Device Manager UI",
+      "os": "darwin",
+      "arch": "amd64",
+      "dir": "sdm-0.99.20-20240301-darwin-x64",
+      "content": "simplicity-device-manager",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-ui-0.99.20-20240301-darwin-x64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-shrike",
+      "name": "Shrike Test Adapter",
+      "os": "darwin",
+      "arch": "amd64",
+      "dir": "sdm-0.99.20-20240301-darwin-x64",
+      "content": "shrike",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "shrike-0.99.20-20240301-darwin-x64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-cli",
+      "name": "Simplicity Device Manager Command Line",
+      "os": "darwin",
+      "arch": "arm64",
+      "dir": "sdm-0.99.20-20240301-darwin-arm64",
+      "content": "sdm",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-cli-0.99.20-20240301-darwin-arm64.zip",
+      "readmeUrl": "_get_started.html",
+      "compatibleVersion": "1.2.3"
+    },
+    {
+      "id": "sdm-service",
+      "name": "Simplicity Device Manager Service",
+      "os": "darwin",
+      "arch": "arm64",
+      "dir": "sdm-0.99.20-20240301-darwin-arm64",
+      "content": "sdm-service",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-service-0.99.20-20240301-darwin-arm64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-ui",
+      "name": "Simplicity Device Manager UI",
+      "os": "darwin",
+      "arch": "arm64",
+      "dir": "sdm-0.99.20-20240301-darwin-arm64",
+      "content": "simplicity-device-manager",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-ui-0.99.20-20240301-darwin-arm64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-shrike",
+      "name": "Shrike Test Adapter",
+      "os": "darwin",
+      "arch": "arm64",
+      "dir": "sdm-0.99.20-20240301-darwin-arm64",
+      "content": "shrike",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "shrike-0.99.20-20240301-darwin-arm64.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "sdm-meta",
+      "name": "Simplicity Device Manager Metadata",
+      "dir": "sdm-0.99.20-20240301",
+      "content": "meta/hardware.json",
+      "version": "0.99.20",
+      "build": "20240301",
+      "url": "sdm-meta-0.99.20-20240301.zip",
+      "readmeUrl": "_get_started.html"
+    },
+    {
+      "id": "systemPkg",
+      "name": "some system pkg",
+      "os": "windows",
+      "arch": "amd64",
+      "version": "1.2.3",
+      "url": "url-win-amd64"
+    },
+    {
+      "id": "systemPkg",
+      "name": "some system pkg",
+      "os": "windows",
+      "arch": "arm64",
+      "version": "1.2.3",
+      "url": "url-win-arm64"
+    },
+    {
+      "id": "systemPkg",
+      "name": "some system pkg",
+      "os": "linux",
+      "arch": "amd64",
+      "version": "1.2.3",
+      "url": "url-lin-amd64"
+    },
+    {
+      "id": "systemPkg",
+      "name": "some system pkg",
+      "os": "linux",
+      "arch": "arm64",
+      "version": "1.2.3",
+      "url": "url-lin-arm64"
+    },
+    {
+      "id": "systemPkg",
+      "name": "some system pkg",
+      "os": "darwin",
+      "arch": "arm64",
+      "version": "1.2.3",
+      "url": "url-mac-arm64"
+    },
+    {
+      "id": "systemPkg",
+      "name": "some system pkg",
+      "os": "darwin",
+      "arch": "amd64",
+      "version": "1.2.3",
+      "url": "url-mac-amd64"
+    },
+    {
+      "id": "java21",
+      "name": "Base java21 Package",
+      "os": "windows",
+      "arch": "amd64",
+      "description": "SLC CLI Base packages",
+      "version": "21.0.5",
+      "path": ".",
+      "packageType": "software",
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/java21/win32-x86_64.zip"
+    },
+    {
+      "id": "java21",
+      "name": "Base java21 Package",
+      "os": "linux",
+      "description": "SLC CLI Base packages",
+      "arch": "amd64",
+      "version": "21.0.5",
+      "path": ".",
+      "packageType": "software",
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/java21/linux-x86_64.zip"
+    },
+    {
+      "id": "java21",
+      "name": "Base java21 Package",
+      "os": "linux",
+      "arch": "arm64",
+      "version": "21.0.5",
+      "path": ".",
+      "description": "SLC CLI Base packages",
+      "packageType": "software",
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/java21/linux-aarch64.zip"
+    },
+    {
+      "id": "java21",
+      "name": "Base java21 Package",
+      "os": "darwin",
+      "arch": "arm64",
+      "version": "21.0.5",
+      "path": ".",
+      "description": "SLC CLI Base packages",
+      "packageType": "software",
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/java21/macosx-aarch64.zip"
+    },
+    {
+      "id": "java21",
+      "name": "Base java21 Package",
+      "os": "darwin",
+      "arch": "amd64",
+      "version": "21.0.5",
+      "path": ".",
+      "description": "SLC CLI Base packages",
+      "packageType": "software",
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/java21/macosx-x86_64.zip"
+    },
+   {
+      "id": "slc_cli",
+      "name": "SLC CLI Base Package",
+      "os": "windows",
+      "arch": "amd64",
+      "version": "6.0.9",
+      "path": ".",
+      "description": "SLC CLI Base packages",
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/sbs_artifacts/develop/v6/1813_202507032000/uc_cli/slc-cli.win32.win32.x86_64.zip"
+    },
+    {
+      "id": "slc_cli",
+      "name": "SLC CLI Base Package",
+      "os": "linux",
+      "arch": "amd64",
+      "version": "6.0.9",
+      "path": ".",
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/sbs_artifacts/develop/v6/1813_202507032000/uc_cli/slc-cli.linux.gtk.x86_64.zip"
+    },
+    {
+      "id": "slc_cli",
+      "name": "SLC CLI Base Package",
+      "os": "linux",
+      "arch": "arm64",
+      "version": "6.0.9",
+      "description": "SLC CLI Base packages",
+      "path": ".",
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/sbs_artifacts/develop/v6/1813_202507032000/uc_cli/slc-cli.linux.gtk.aarch64.zip"
+    },
+    {
+      "id": "slc_cli",
+      "name": "SLC CLI Base Package",
+      "os": "darwin",
+      "arch": "arm64",
+      "description": "SLC CLI Base packages",
+      "version": "6.0.9",
+      "path": ".",
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/sbs_artifacts/develop/v6/1813_202507032000/uc_cli/slc-cli.macosx.cocoa.aarch64.zip"
+    },
+    {
+      "id": "slc_cli",
+      "name": "SLC CLI Base Package",
+      "os": "darwin",
+      "arch": "amd64",
+      "description": "SLC CLI Base packages",
+      "version": "6.0.9",
+      "path": ".",
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/sbs_artifacts/develop/v6/1813_202507032000/uc_cli/slc-cli.macosx.cocoa.x86_64.zip"
+    },
+    {
+        "id": "hw-db-ga",
+        "name": "Hardware database ga",
+        "os": "*",
+        "arch": "*",
+        "version": "1.1.0",
+        "dir": "hw-db-service",
+        "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/hw-db-service-branch/test/hw-db-service-data-ga-v02.zip",
+        "saveContent": true,
+        "packageType": "software",
+        "forceClean": true,
+        "subPackage": true
+    },
+    {
+        "id": "hw-db-ga",
+        "name": "Hardware database ga",
+        "os": "*",
+        "arch": "*",
+        "version": "1.1.1",
+        "dir": "hw-db-service",
+        "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/hw-db-service-branch/test/hw-db-service-data-ga-v02.zip",
+        "packageType": "software"
+    }
+  ]
+}

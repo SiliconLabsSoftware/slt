@@ -1,0 +1,31 @@
+//auto generated
+{
+    "Id": "sdk-explorer",
+    "Label": "SDK explorer",
+    "Description": "blah",
+    "Content": 
+    [
+        {
+            "Version" : "X.Y.Z",
+            "Packages": 
+            [
+                {
+                    "Id" : "v6-core",
+                    "Version" : "X.Y.Z"
+                },
+                {
+                    "Id": "sdm",
+                    "Version" : "X.Y.Z"
+                },
+                {
+                    "Id": "commander",
+                    "Version" : "X.Y.Z"
+                },
+                {
+                    "Id": "tool_launcher",
+                    "Version" : "X.Y.Z"
+                },
+            ]
+        }
+    ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "git",
+  "label": "Git apack",
+  "description": "Git apack.",
+  "featureLevel": 1,
+  "requiredFeatureLevel": "apack.core:1",
+  "path": [
+    "."
+  ],
+  "executable": {
+    "git:linux.x86_64": {
+      "exe": "git"
+    },
+    "git:win32.x86_64": {
+      "exe": "gitbat.bat"
+    },
+    "git:macosx.x86_64": {
+      "exe": "git"
+    }
+  },
+  "function": {
+    "clone": {
+      "cmd": "$(git) clone --progress [ --depth ${depth} ] ${url} ${repoFolder} [ ${noCheckout} ] [ --branch ${branch} ]"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+version = "0"
+
+[dependency]
+  commander = [{ installer = "archive", type = "tools", version = "1.16.13" }]
+  slc_cli = "~5.8"
+  unknown =  { version = "~", optional = true }

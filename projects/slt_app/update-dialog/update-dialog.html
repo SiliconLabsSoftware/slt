@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'">
+<!--***************************************************************************
+ * @file
+ * @brief Lay out the desktop update prompt, agreement checkbox, and response buttons.
+ *******************************************************************************
+ * # License
+ * <b>Copyright 2026 Silicon Laboratories Inc. www.silabs.com</b>
+ *******************************************************************************
+ *
+ * SPDX-License-Identifier: LicenseRef-MSLA
+ *
+ * The licensor of this software is Silicon Laboratories Inc. Your use of this
+ * software is governed by the terms of the Silicon Labs Master Software License
+ * Agreement (MSLA) available at
+ * www.silabs.com/about-us/legal/master-software-license-agreement
+ * By installing, copying or otherwise using this software, you agree to the
+ * terms of the MSLA.
+ *
+ ***************************************************************************-->
+
+  <title>Update Available</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      padding: 24px;
+      user-select: none;
+      -webkit-app-region: no-drag;
+    }
+    .title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .message {
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .license-section {
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      color: #555;
+    }
+    .license-section a {
+      color: #057E81;
+      text-decoration: none;
+    }
+    .license-section a:hover {
+      text-decoration: underline;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      font-size: 13px;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      accent-color: #057E81;
+    }
+    .checkbox-row label {
+      cursor: pointer;
+    }
+    .buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+    button {
+      padding: 8px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      background: #fff;
+      color: #333;
+    }
+    button:hover:not(:disabled) {
+      background: #e8e8e8;
+    }
+    button.primary {
+      background: #057E81;
+      color: #fff;
+      border-color: #057E81;
+    }
+    button.primary:hover:not(:disabled) {
+      background: #046B6E;
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="title" id="title"></div>
+  <div class="message" id="message"></div>
+  <div class="license-section" id="licenseSection">
+    By updating, you agree to our
+    <a href="#" id="termsLink">Terms of Service</a>,
+    <a href="#" id="licenseLink">License Agreement</a>, and
+    <a href="#" id="disclaimerLink">EVB/Kit Disclaimer</a>.
+  </div>
+  <div class="checkbox-row" id="checkboxRow">
+    <input type="checkbox" id="acceptCheckbox">
+    <label for="acceptCheckbox">I agree to the Terms of Service, License Agreement, and EVB/Kit Disclaimer</label>
+  </div>
+  <div class="buttons">
+    <button id="noBtn"></button>
+    <button id="yesBtn" class="primary" disabled></button>
+  </div>
+
+  <script src="update-dialog.js"></script>
+</body>
+</html>

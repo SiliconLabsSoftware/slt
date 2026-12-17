@@ -1,0 +1,17 @@
+version = "0"
+
+[dependency]
+  commander = [{ installer = "archive", type = "apack", version = "1.19.1" }]
+  gcc-arm-none-eabi = [{ installer = "conan", ref = "gcc-arm-none-eabi/12.2.rel1@silabs#a64c65c39f971708abc330ec56f4a06e", type = "toolchain", version = "12.2.rel1" }]
+  "pintool_com.silabs.sdk.stack.sisdk_2025.6.0" = [{ installer = "conan", ref = "pintool_com.silabs.sdk.stack.sisdk_2025.6.0/2025.6.0@silabs#6ba55b4f02d7a8112a1ccf3e9d5e3454", type = "software", version = "2025.6.0" }]
+  sdm = [{ installer = "archive", type = "software", version = "0.99.87" }]
+  sdm-cli = [{ installer = "archive", type = "apack", version = "0.99.87" }]
+  sdm-meta = [{ installer = "archive", type = "software", version = "0.99.87" }]
+  sdm-service = [{ installer = "archive", type = "apack", version = "0.99.87" }]
+  sdm-talon = [{ installer = "archive", type = "software", version = "0.99.87" }]
+  sdm-ui = [{ installer = "archive", type = "sdk", version = "0.99.87" }]
+  simplicity-sdk = [{ installer = "conan", ref = "simplicity-sdk/2025.6.0@silabs#d142e143c1fc493efcdd08482207c137", type = "sdk", version = "2025.6.0" }]
+  zap = [{ installer = "archive", type = "apack", version = "2025.6.9" }]
+
+[engine]
+  conan-repos = ["https://conan.silabs.net", "https://artifactory.silabs.net/artifactory/api/conan/platform-mcu-conan-dev", "https://artifactory.silabs.net/artifactory/api/conan/gsdk-conan-production", "https://artifactory.silabs.net/artifactory/api/conan/matter-conan-dev"]

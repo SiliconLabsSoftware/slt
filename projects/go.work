@@ -1,0 +1,16 @@
+go 1.27.1
+
+use (
+	./slt_cli
+	./slt_core
+	./slt_engines/conan_engine
+	./slt_engines/engines_api
+	./slt_engines/engines_manager
+	./slt_engines/git_engine
+	./slt_engines/slt_engine
+	./slt_libs
+	./slt_test_lib
+	./slt_utils
+	./slt_web_server
+	./wing
+)

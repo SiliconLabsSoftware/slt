@@ -1,0 +1,58 @@
+{
+  "packages": [
+    {
+      "id": "slt-cli",
+      "name": "SLT CLI",
+      "os": "windows",
+      "arch": "amd64",
+      "version": "0.0.2",
+      "hidden": true,
+      "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/master/0.0.2/slt-cli-0.0.2-windows-x64.zip"
+    },
+    {
+      "id": "slt-cli",
+      "name": "SLT CLI",
+      "os": "linux",
+      "arch": "amd64",
+      "version": "0.0.2",
+      "hidden": true,
+      "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/master/0.0.2/slt-cli-0.0.2-linux-x64.zip"
+    },
+    {
+      "id": "slt-cli",
+      "name": "SLT CLI",
+      "os": "mac",
+      "arch": "amd64",
+      "version": "0.0.2",
+      "hidden": true,
+      "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/master/0.0.2/slt-cli-0.0.2-mac-x64.zip"
+    },
+    {
+      "id": "slt-cli",
+      "name": "SLT CLI",
+      "os": "windows",
+      "arch": "amd64",
+      "version": "0.0.3",
+      "hidden": true,
+      "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/master/0.0.3/slt-cli-0.0.3-windows-x64.zip"
+    },
+    {
+      "id": "slt-cli",
+      "name": "SLT CLI",
+      "os": "linux",
+      "arch": "amd64",
+      "version": "0.0.3",
+      "hidden": true,
+      "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/master/0.0.2/slt-cli-0.0.3-linux-x64.zip"
+    },
+    {
+      "id": "slt-cli",
+      "name": "SLT CLI",
+      "os": "mac",
+      "arch": "amd64",
+      "version": "0.0.3",
+      "hidden": true,
+      "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/master/0.0.3/slt-cli-0.0.2-mac-x64.zip"
+    }
+  ]
+}

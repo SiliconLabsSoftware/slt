@@ -1,0 +1,199 @@
+pipeline {
+    agent none  // Don't assign a default agent
+    
+    environment {
+        WINDOWS_SLT_DOWNLOAD_URL = "https://artifactory-local.silabs.net/artifactory/studio-generic-development/slt/master/0.0.8-212/slt-cli_windows_amd64.zip"
+        LINUX_SLT_DOWNLOAD_URL = "https://artifactory-bud.silabs.net/artifactory/studio-generic-development/slt/master/0.0.8-212/slt-cli_linux_amd64.zip"
+    }
+
+    stages {
+        stage('Run tests') {
+            parallel {
+                stage('Linux test') {
+                    agent { 
+                        docker{
+                            label 'Build-Farm-Aus'
+                            image  'gsdk-docker-production/gsdk_nomad_containers/slt_build_env:latest'
+                            args   '--user root' // is this really needed for our use case here ?
+                            customWorkspace '/mnt/raid/workspaces/conan-promote'
+                            registryUrl 'https://artifactory.silabs.net'
+                            registryCredentialsId 'svc_gsdk'
+                        }
+                    }
+                    environment {
+                        SLT_DOWNLOAD_URL = "${LINUX_SLT_DOWNLOAD_URL}"
+                        PATH = "${env.WORKSPACE}:${env.PATH}"
+                        CONAN_HOME = "/root/.silabs/slt/installs/conan/"
+                        CONAN_ENGINE_HOME = "/root/.silabs/slt/engines/conan/slt_conan_config/"
+                    }
+                    stages {
+                        stage('Linux: Checkout') {
+                            steps {
+                                checkout scm
+                                sh 'ls -al'
+                            }
+                        }
+                        stage('Linux: Download slt') {
+                            steps {
+                                sh 'rm -rf ~/.silabs'
+                                sh 'curl -L -o slt.zip $SLT_DOWNLOAD_URL'
+                                sh 'unzip -o slt.zip'
+                                sh 'chmod +x slt'
+                                sh 'ls -al'
+                            }
+                        }
+                        stage('Linux: Update slt') {
+                            steps {
+                                sh './slt --version --non-interactive'
+                                sh './slt update --self --non-interactive'
+                                sh './slt --version --non-interactive'
+                            }
+                        }
+                        stage('Linux: Setup conan engine') {
+                            steps {
+                                // TODO: remove || true, required until SLT fixes itself
+                                sh './slt install foo --engine conan --non-interactive || true'
+                                sh 'conan --version'
+                                sh 'conan remote list'
+                                sh 'conan remote add platform-mcu-conan-dev https://artifactory.silabs.net/artifactory/api/conan/platform-mcu-conan-dev --force'
+                                sh 'conan remote add gsdk-conan-production https://artifactory.silabs.net/artifactory/api/conan/gsdk-conan-production --force'
+                            }
+                        }
+                        stage('Linux: Copy this repos config') {
+                            steps {
+                                sh 'ls -laR $CONAN_HOME'
+                                sh 'cp extensions/commands/cmd_slt.py "$CONAN_HOME/extensions/commands/"'
+                                sh 'cp extensions/generators/slconf.py "$CONAN_HOME/extensions/generators/"'
+                                sh 'ls -laR $CONAN_HOME'
+                                
+                                // Engines is what they download.
+                                sh 'ls -laR $CONAN_ENGINE_HOME'
+                                sh 'cp extensions/commands/cmd_slt.py "$CONAN_ENGINE_HOME/extensions/commands/"'
+                                sh 'cp extensions/generators/slconf.py "$CONAN_ENGINE_HOME/extensions/generators/"'
+                            }
+                        }
+                        stage('Linux: Test with conan.txt') {
+                            steps {
+                                dir('.internal/test_app') {
+                                    sh 'conan install conanfile.txt'
+                                    sh 'cat conan.slconf'
+                                }
+                            }
+                        }
+                        stage('Linux: Test with conan.py') {
+                            steps {
+                                dir('.internal/test_app') {
+                                    sh 'conan install recipe.py'
+                                    sh 'cat conan.slconf'
+                                }
+                            }
+                        }
+                        stage('Linux: Test sample app') {
+                            steps {
+                                dir('.internal/test_app') {
+                                    // TODO: remove || true, required until base_sdk fixes itself
+                                    sh '../../slt install --non-interactive -f pkg.slt || true'
+                                    sh '../../slt locate'
+                                    sh 'cat pkg.slconf'
+                                }
+                            }
+                        }
+                    }
+                    post {
+                        always {
+                            cleanWs()
+                        }
+                    }
+                }
+                
+                stage('Windows test') {
+                    agent {
+                        label 'windows10'
+                    }
+                    environment {
+                        SLT_DOWNLOAD_URL = "${WINDOWS_SLT_DOWNLOAD_URL}"
+                        PATH = "${env.WORKSPACE};${env.PATH}"
+                        CONAN_HOME = "\\\\?\\${env.USERPROFILE}\\.silabs\\slt\\installs\\conan"
+                        CONAN_ENGINE_HOME = "\\\\?\\${env.USERPROFILE}\\.silabs\\slt\\engines\\conan\\slt_conan_config"
+                    }
+                    stages {
+                        stage('Windows: Checkout') {
+                            steps {
+                                checkout scm
+                                bat 'dir'
+                                bat 'ls -laR'
+                            }
+                        }
+                        stage('Windows: Download slt') {
+                            steps {
+                                bat 'curl -L -o slt.zip %SLT_DOWNLOAD_URL%'
+                                powershell 'Expand-Archive -Path slt.zip -DestinationPath . -Force'
+                                bat 'dir'
+                            }
+                        }
+                        stage('Windows: Update slt') {
+                            steps {
+                                bat 'slt --version --non-interactive'
+                                bat 'slt update --self --non-interactive'
+                                bat 'slt --version --non-interactive'
+                            }
+                        }
+                        stage('Windows: Setup conan engine') {
+                            steps {
+                                // TODO: remove || true, required until SLT fixes itself
+                                bat 'slt install foo --engine conan --non-interactive || true'
+                                bat 'echo %CONAN_HOME%'
+                                bat '%USERPROFILE%/.silabs/slt/engines/conan/conan/conan --version'
+                                bat '%USERPROFILE%/.silabs/slt/engines/conan/conan/conan remote list'
+                                bat '%USERPROFILE%/.silabs/slt/engines/conan/conan/conan remote add platform-mcu-conan-dev https://artifactory.silabs.net/artifactory/api/conan/platform-mcu-conan-dev --force'
+                                bat '%USERPROFILE%/.silabs/slt/engines/conan/conan/conan remote add gsdk-conan-production https://artifactory.silabs.net/artifactory/api/conan/gsdk-conan-production --force'
+                            }
+                        }
+                        stage('Windows: Copy this repos config') {
+                            steps {
+                                bat 'copy extensions\\commands\\cmd_slt.py "%CONAN_HOME%\\extensions\\commands\\cmd_slt.py"'
+                                bat 'copy extensions\\generators\\slconf.py "%CONAN_HOME%\\extensions\\generators\\slconf.py"'
+
+                                // Engines is what they download.
+                                bat 'copy extensions\\commands\\cmd_slt.py "%CONAN_ENGINE_HOME%\\extensions\\commands\\cmd_slt.py"'
+                                bat 'copy extensions\\generators\\slconf.py "%CONAN_ENGINE_HOME%\\extensions\\generators\\slconf.py"'
+                            }
+                        }
+                        stage('Windows: Test with conan.txt') {
+                            steps {
+                                dir('.internal/test_app') {
+                                    bat '%USERPROFILE%/.silabs/slt/engines/conan/conan/conan install conanfile.txt'
+                                    bat 'type conan.slconf'
+                                }
+                            }
+                        }
+                        stage('Windows: Test with conan.py') {
+                            steps {
+                                dir('.internal/test_app') {
+                                    bat '%USERPROFILE%/.silabs/slt/engines/conan/conan/conan install recipe.py'
+                                    bat 'type conan.slconf'
+                                }
+                            }
+                        }
+
+                        stage('Windows: Test sample app') {
+                            steps {
+                                dir('.internal/test_app') {
+                                    // TODO: remove || true, required until base_sdk fixes itself
+                                    bat 'slt install --non-interactive -f pkg.slt || true'
+                                    bat 'slt locate'
+                                    bat 'type pkg.slconf'
+                                }
+                            }
+                        }
+                    }
+                    post {
+                        always {
+                            cleanWs()
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

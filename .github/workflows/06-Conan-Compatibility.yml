@@ -1,0 +1,70 @@
+name: 06-Conan-Compatibility
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conan-compatibility:
+    name: Conan compatibility (Linux x64)
+    runs-on: [silabs-internal, linux, x64]
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: projects/slt_engines/conan_engine/go.mod
+          architecture: x64
+          cache-dependency-path: projects/**/go.sum
+
+      - uses: actions/setup-python@v5
+        id: python
+        with:
+          python-version: '3.13'
+          architecture: x64
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          working-directory: tests
+
+      - name: Read the pinned upstream Conan version
+        id: conan-version
+        run: >-
+          python -c "import build, os;
+          print('version=' + build.CONAN_VERSION, file=open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8'))"
+
+      - name: Build the Conan engine
+        env:
+          CGO_ENABLED: '0'
+        working-directory: projects
+        run: |
+          mkdir -p target/bin
+          go build -o target/bin/conan_engine ./slt_engines/conan_engine
+
+      - name: Run Conan compatibility tests
+        id: conan-regression
+        shell: bash
+        env:
+          SLT_TEST_CONAN: conan
+          SLT_TEST_CONAN_VERSION: ${{ steps.conan-version.outputs.version }}
+          UV_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: >-
+          uv run --project tests --locked --with "conan==$SLT_TEST_CONAN_VERSION"
+          python -m pytest tests/conan
+          --basetemp=projects/target/conan-compat --junitxml=projects/target/conan-compat.xml
+
+      - uses: actions/upload-artifact@v4
+        if: failure() && steps.conan-regression.outcome == 'failure'
+        with:
+          name: conan-regression-linux-x64
+          path: |
+            projects/target/conan-compat.xml
+
+            projects/target/conan-compat/case*/home/.silabs/logs/slt/sltconan.log
+          include-hidden-files: true

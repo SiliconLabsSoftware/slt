@@ -1,0 +1,28 @@
+//made manually
+{
+    "Id": "developer",
+    "Profile": "developer",
+    "Decsription" : "Developer profile",
+    "Type": "pre-installed",
+    "Packages":
+    [
+        {
+            "Id": "sdk-explorer",
+            "Required": "required"
+        },
+        {
+            "Id": "slc-tools",
+            "Required": "required"
+        },
+        {
+            "Id": "bt-config-tools",
+            "Required": "required"
+        },
+        {
+            "Id": "gsdk-git",
+            "Required": "recommended"
+        }
+    ]
+}
+
+

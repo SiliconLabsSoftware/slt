@@ -1,0 +1,15 @@
+version = 2
+
+[dependency]
+ aiml = {version = ">=3.0.0 <3.0.1", installer = "conan", prerelease = true}
+ platform_siwx91x = {version = ">=4.0.0 <4.1.1", installer = "conan", prerelease = true}
+ unity_internal = {version = ">=1.0.0 <1.0.1", installer = "conan", prerelease = true}
+ slc-cli = "~"
+
+[engine]
+  conan-repos = [
+    "https://artifactory.silabs.net/artifactory/api/conan/silabs-conan-production",
+    "https://artifactory.silabs.net/artifactory/api/conan/mlsw-conan-sqa",
+    "https://artifactory.silabs.net/artifactory/api/conan/mlsw-conan-dev",
+    "https://conan.silabs.net"
+  ]

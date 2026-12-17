@@ -1,0 +1,8 @@
+{
+  "@silabstools/studio-library": {},
+  "@quasar/testing-unit-vitest": {
+    "options": [
+      "ui"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package id="com.silabs.ss.platform.feature"
+          label="Simplicity Studio Platform"
+          description="Simplicity Studio Platform"
+          changelog="changelog"
+          icon="../../plugins/com.silabs.ss.platform.product/icons/icon_studio_32x32.png"
+          version="5.3.9"
+          target-layout="v6-backend">
+
+   <property key="lntref"
+             value="asset://common/Simplicity_Studio_Terms_of_Use_and_Privacy_Statement"/>
+</package>

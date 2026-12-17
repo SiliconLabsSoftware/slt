@@ -1,0 +1,13 @@
+# Version defaults to "0" if not defined
+version = 2
+
+[dependency]
+platform = {version = "~6.0.0", installer = "conan", prerelease = true}
+
+[engine]
+  conan-repos = [
+    "https://artifactory.silabs.net/artifactory/api/conan/platform-mcu-conan-ci",
+    "https://artifactory.silabs.net/artifactory/api/conan/platform-mcu-conan-dev",
+    "https://artifactory-local.silabs.net/artifactory/api/conan/silabs-conan-production",
+  ]
+

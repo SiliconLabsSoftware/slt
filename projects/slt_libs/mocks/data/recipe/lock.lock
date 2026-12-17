@@ -1,0 +1,54 @@
+version = "0"
+
+[dependency]
+  base_sdk = [{ installer = "conan", ref = "base_sdk/2026.6.0@silabs#6831c114adc5d11d7649acddbe324bb7", type = "sdk", version = "2026.6.0" }]
+  board_drivers = [{ installer = "conan", ref = "board_drivers/1.1.0@silabs#409887f5fa09f3892852cf5a560dce06", type = "sdk", version = "1.1.0" }]
+  boards = [{ installer = "conan", ref = "boards/1.1.0@silabs#5d528ee6bedca7db34c7187970532e5e", type = "sdk", version = "1.1.0" }]
+  bootloader = [{ installer = "conan", ref = "bootloader/1.1.0@silabs#fa0b5a461028a2dbeb671c6e1648114f", type = "sdk", version = "1.1.0" }]
+  bootloader_interface = [{ installer = "conan", ref = "bootloader_interface/1.1.0@silabs#e0c714b32a0d243161dfead10094fb22", type = "sdk", version = "1.1.0" }]
+  bootloader_interface_trustzone = [{ installer = "conan", ref = "bootloader_interface_trustzone/1.1.0@silabs#8a7ad8b2da816c638b67b12bf2914fd4", type = "sdk", version = "1.1.0" }]
+  cmsis = [{ installer = "conan", ref = "cmsis/1.1.0@silabs#c7441f9037f08ebf54d381351e9945c1", type = "sdk", version = "1.1.0" }]
+  cmsis_common = [{ installer = "conan", ref = "cmsis_common/1.1.0@silabs#b010eadd048bf63eb4061f7689df3cc9", type = "sdk", version = "1.1.0" }]
+  commander = [{ installer = "archive", type = "apack", version = "1.23.0" }]
+  common_15_4 = [{ installer = "conan", ref = "common_15_4/1.1.0-alpha.2@silabs#6e9255974fc2c7d6a01185c1723fdcc0c0bb9321", type = "sdk", version = "1.1.0-alpha.2" }]
+  coremark = [{ installer = "conan", ref = "coremark/1.0.0@silabs#343a2e008990521d9be761680522b4ea", type = "sdk", version = "1.0.0" }]
+  delta_dfu = [{ installer = "conan", ref = "delta_dfu/1.1.0@silabs#1ebba4a316f35b36228125a8942d772c72943ec6", type = "sdk", version = "1.1.0" }]
+  devices = [{ installer = "conan", ref = "devices/1.1.0@silabs#44e0a9603e8062ace8383fb8cf3ffc14", type = "sdk", version = "1.1.0" }]
+  freertos = [{ installer = "conan", ref = "freertos/1.1.0@silabs#2a4f36d7b1bc0d09f3b8209610d66be0", type = "sdk", version = "1.1.0" }]
+  gcc-arm-none-eabi = [{ installer = "conan", ref = "gcc-arm-none-eabi/14.2.rel1@silabs#25ee5698e2abaa8ff44527f687bbcb54", type = "toolchain", version = "14.2.rel1" }]
+  glib = [{ installer = "conan", ref = "glib/1.1.0@silabs#047a06a862905cfbcf3256ad1102b84b", type = "sdk", version = "1.1.0" }]
+  java21 = [{ installer = "archive", type = "tools", version = "21.0.5" }]
+  micriumos = [{ installer = "conan", ref = "micriumos/6.1.0@silabs#527d8f26b1bf6d7f34502585315494cc", type = "sdk", version = "6.1.0" }]
+  pintool = [{ installer = "conan", ref = "pintool/1.1.0@silabs#68972f8315d3fae69d3cbe41afbe686c", type = "sdk", version = "1.1.0" }]
+  platform = [{ installer = "conan", ref = "platform/6.1.0-alpha.23@silabs#9b92214f491e4f461ba8b4f771a3bc44", type = "sdk", version = "6.1.0-alpha.23" }]
+  platform_common = [{ installer = "conan", ref = "platform_common/1.1.0@silabs#7071a5a1660347dc72c788ee6b87b57a", type = "sdk", version = "1.1.0" }]
+  platform_common_apps = [{ installer = "conan", ref = "platform_common_apps/1.1.0@silabs#a7d858eed25ede16c10b9b9cf7c70bf7", type = "sdk", version = "1.1.0" }]
+  platform_core = [{ installer = "conan", ref = "platform_core/1.1.0@silabs#64b4a71eca4a13921315e10815ca45cf", type = "sdk", version = "1.1.0" }]
+  printf = [{ installer = "conan", ref = "printf/1.1.0@silabs#964270b8c8aae14a7373e2a17ce2a0c0", type = "sdk", version = "1.1.0" }]
+  python = [{ installer = "archive", type = "apack", version = "3.10.1" }]
+  rail_library = [{ installer = "conan", ref = "rail_library/3.1.0-alpha.60@silabs#d6c10f48f4233063526bfe6f4f12b0379aeb83b2", type = "sdk", version = "3.1.0-alpha.60" }]
+  security_libcryptosoc = [{ installer = "conan", ref = "security_libcryptosoc/1.0.0@silabs#8cb05dfad408387f87d20937b51ae748", type = "sdk", version = "1.0.0" }]
+  security_mbedtls = [{ installer = "conan", ref = "security_mbedtls/1.1.0@silabs#177869fa73cd1d7b8ee3a2f0d9b75e47", type = "sdk", version = "1.1.0" }]
+  security_mbedtls_source = [{ installer = "conan", ref = "security_mbedtls_source/1.1.0@silabs#581068fc94d850843ae04dbb0659385a", type = "sdk", version = "1.1.0" }]
+  security_se_cpc = [{ installer = "conan", ref = "security_se_cpc/1.1.0@silabs#cfb7b415aee408db77a9dedc1de08605", type = "sdk", version = "1.1.0" }]
+  security_se_manager = [{ installer = "conan", ref = "security_se_manager/1.1.0@silabs#dbb52365b4539a24384e7d56c77e4848", type = "sdk", version = "1.1.0" }]
+  security_sxsymcrypt = [{ installer = "conan", ref = "security_sxsymcrypt/1.1.0@silabs#fd2be2f28ee6873291d9db36cfc9c60d", type = "sdk", version = "1.1.0" }]
+  security_tfm = [{ installer = "conan", ref = "security_tfm/1.0.0@silabs#ee201c6fc20159d3a9bd894cf0cd9c77", type = "sdk", version = "1.0.0" }]
+  security_trustzone = [{ installer = "conan", ref = "security_trustzone/1.1.0@silabs#bff825148a368b671f177c3d66124057", type = "sdk", version = "1.1.0" }]
+  segger = [{ installer = "conan", ref = "segger/1.0.0@silabs#901f94a7ccbf625ff842620588fc97eb", type = "sdk", version = "1.0.0" }]
+  slc-cli = [{ installer = "archive", type = "tools", version = "6.0.17-beta2" }]
+  test_package_cross = [{ installer = "conan", ref = "test_package_cross/1.0.1@silabs#c4b212f8bfdb5c357d59972369e8b551", type = "sdk", version = "1.0.1" }]
+  unity_test_framework = [{ installer = "conan", ref = "unity_test_framework/1.1.0@silabs#c301a36cf0a88702840e5ad78abab591", type = "sdk", version = "1.1.0" }]
+  usb = [{ installer = "conan", ref = "usb/1.1.0@silabs#7bce7e8160d09c98e2b7f29e1a7a2834", type = "sdk", version = "1.1.0" }]
+  zap = [{ installer = "archive", type = "apack", version = "2025.12.02" }]
+  zigbee = [{ installer = "conan", ref = "zigbee/9.1.0-alpha.29@silabs#279791f83b738a4a70beaad6f89c8217ea7d613a", type = "sdk", version = "9.1.0-alpha.29" }]
+
+[engine]
+  conan-repos = [
+    "https://conan.silabs.net",
+    "https://artifactory.silabs.net/artifactory/api/conan/nwk-15-4-conan-dev",
+    "https://artifactory.silabs.net/artifactory/api/conan/silabs-conan-production",
+    "https://artifactory.silabs.net/artifactory/api/conan/platform-mcu-conan-ci",
+    "https://artifactory.silabs.net/artifactory/api/conan/sw-arch-conan-staging",
+    "https://artifactory-local.silabs.net/artifactory/api/conan/studio-conan-development",
+  ]

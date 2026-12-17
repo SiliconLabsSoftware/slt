@@ -1,0 +1,14 @@
+# Version defaults to "0" if not defined
+version = 2
+
+[dependency]
+slc_cli="~"
+wifi_everest_internal = {version = ">4.1.0-alpha.124 <4.1.0-alpha.125", user = "silabs", installer = "conan", prerelease = true, channel = "everest-bringup", force = true }
+
+[engine]
+  conan-repos = [
+    "https://artifactory.silabs.net/artifactory/api/conan/wiseconnect-conan-dev",
+    "https://artifactory.silabs.net/artifactory/api/conan/netstack-conan-dev",
+    "https://artifactory.silabs.net/artifactory/api/conan/silabs-conan-production",
+    "https://artifactory.silabs.net/artifactory/api/conan/platform-mcu-conan-dev",
+  ]

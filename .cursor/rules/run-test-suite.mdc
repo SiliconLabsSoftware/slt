@@ -1,0 +1,48 @@
+---
+description: Run localized Go tests during work; full suite before finishing Go tasks
+alwaysApply: true
+---
+
+# Testing during and after work
+
+## During a task (periodic / localized)
+
+While iterating, run focused tests for the packages you touched. Prefer the narrowest useful directory under `projects/`. Run every Go test through `build.py` from the repository root. Do not invoke `go test` directly.
+
+```bash
+python3 build.py --test --location slt_core/commands
+python3 build.py --test --location slt_cli/cmd
+python3 build.py --test --location slt_libs/util
+```
+
+`--location` is a directory under `projects/`. A `projects/` prefix or a trailing `/...` is accepted. The run tests that directory and its subpackages, writes a coverage profile, and does not apply the coverage gates.
+
+Re-run localized tests after meaningful edit batches so regressions surface early. You do not need a full `python3 build.py --test` after every small edit.
+
+## Before considering a coding task done (required)
+
+When a coding task changes Go code under `projects/`, run the full suite from the **repository root** before treating the task as complete:
+
+```bash
+python3 build.py --test
+```
+
+When the work is based on a branch or commit other than the default branch, including a feature branch or `production/rel`, pass that ref. Use the pull-request base when there is one; otherwise the branch this work was cut from. Do not pass `master`.
+
+```bash
+python3 build.py --test --coverage-base production/rel
+```
+
+- Fix any failures before reporting the work as done.
+- A localized `--location` run does not replace this run.
+- Docs-only or GUI-only changes may omit the full suite when no Go files under `projects/` changed.
+
+## Notes
+
+- `python3 build.py --test` resets `projects/target/test`, then runs tests from `projects/` for every module in `go.work` (including `wing`).
+- A single-location run is `python3 build.py --test --location <dir>`. Do not run `go test` directly.
+- A local full run fails when filtered statement coverage is not over 90%.
+- It also fails when coverage of the changed non-excluded Go lines is not over 90%. The diff is the working tree, including uncommitted changes, compared with the merge-base of `HEAD` and the coverage base. `--coverage-base` sets that ref. Otherwise the remote is the one configured for the local `main` branch (`branch.main.remote`), then that remote's `HEAD`, then `<remote>/main`. That follows the real upstream when `origin` is a fork, and it does not assume a remote name or repository URL. The diff check is waived when fewer than 10 non-excluded Go lines changed. `*_test.go`, `*_mock.go`, vendor, and other `sonar.exclusions` do not count. Comments and blank lines in those Go files count toward the 10, and only lines inside a coverage block count toward the percent.
+- `--location` skips both coverage gates and cannot be combined with `--coverage-base`. Runs that pass `--go-junit-bin` do not apply either coverage check. Do not combine `--go-junit-bin` with `--coverage-base`.
+- Tests must still use `slt_test_lib` sandbox helpers (`RunTests` / `TempDir` / `FakeHome`). Do not use OS temp or the real user home for fixtures — see `test-fixtures.mdc`.
+- GUI tests are separate (`slt_gui`); the Go suite does not cover them.

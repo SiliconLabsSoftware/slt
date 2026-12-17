@@ -1,0 +1,3 @@
+[settings]
+arch=armv8m
+compiler=iar-arm

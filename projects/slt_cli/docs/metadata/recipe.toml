@@ -1,0 +1,52 @@
+# Version defaults to 0 if not defined
+version = "0"
+ 
+[[dependency]]
+id = "zigbee"
+version = "1.2.3"
+ 
+[[dependency]]
+id = "matter"
+# This will pull anything equal to or greater at the patch version (e.g. 1.2.3, 1.2.4, 1.2.7, etc.)
+# 1.3.x will never be pulled in
+version = "~1.2.3"
+   
+[[dependency]]
+id = "thread"
+version = "1.2.0"
+# Pull from any available prerelease branches
+# For example this will pull in 1.2.0-alpha.1, 1.2.0-beta.2, 1.2.0-0.dev6, 1.2.0 GA version
+prerelease = true
+ 
+[[dependency]]
+id = "wiseconnect"
+version = "~2.5.2-beta.2"
+# Pull from any available prerelease branches greater than 2.5.2-beta.1
+# For example this will pull in 2.5.2-beta.2, 2.5.2-beta.3, 2.5.8-beta.1, 2.5.99 GA etc.
+prerelease = true
+ 
+# Explicitly locking to a prerelease build without specifying prerelease
+[[dependency]]
+id = "bluetooth"
+version = "3.2.4-0.dev1"
+ 
+[[dependency]]
+id = "rail"
+version = "4.0.0-0.dev5"
+# Force will ensure that we use this specific version of rail
+force = true
+ 
+[[dependency]]
+id = "slc"
+# Uses the latest released version of SLC
+version = "~"
+
+[[dependency]]
+id = "com.silabs.ss.tool.launcher"
+ 
+# Manifest does not define this package
+[[dependency]]
+id = "undefined_conan_pkg"
+version = "1.2.3"
+prerelease = true
+type = "conan"

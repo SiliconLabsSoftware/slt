@@ -1,0 +1,12 @@
+{
+  "gecko-sdk": [
+    {
+      "version": "2024.6.0-1",
+      "path": "path-gecko-sdk"
+    },
+    {
+      "version": "2024.6.0-2",
+      "path": "path-gecko-sdk"
+    }
+  ]
+}

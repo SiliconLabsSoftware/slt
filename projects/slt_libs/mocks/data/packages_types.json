@@ -1,0 +1,68 @@
+[
+    {
+        "id": "amazon-corretto",
+        "packageType": "tools"
+    },
+    {
+        "id": "gcc-arm-none-eabi",
+        "packageType": "tools"
+    },
+    {
+        "id": "simplicity-commander",
+        "packageType": "tools"
+    },
+    {
+        "id": "slc_cli",
+        "packageType": "tools"
+    },
+    {
+        "id": "zap",
+        "packageType": "tools"
+    },
+    {
+        "id": "commander",
+        "packageType": "tools"
+    },
+    {
+        "id": "sdm-cli",
+        "packageType": "tools",
+        "icon": "sdm-cli-icon"
+    },
+    {
+        "id": "sdm-service",
+        "packageType": "tools",
+        "icon": "sdm-service-icon"
+    },
+    {
+        "id": "gecko-sdk",
+        "packageType": "sdk"
+    },
+    {
+        "id": "matter_extension",
+        "packageType": "sdk"
+    },
+    {
+        "id": "simplicity-sdk",
+        "packageType": "sdk"
+    },
+    {
+        "id": "simplicity-sdk-full",
+        "packageType": "sdk"
+    },
+    {
+        "id": "wiseconnect",
+        "packageType": "sdk"
+    },
+    {
+        "id": "pkgB",
+        "packageType": "other"
+    },
+    {
+        "id": "pkgC",
+        "packageType": "other"
+    },
+    {
+        "id": "pkgD",
+        "packageType": "other"
+    }
+]

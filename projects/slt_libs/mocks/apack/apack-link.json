@@ -1,0 +1,11 @@
+{
+    "version":"2",
+    "link":
+    [
+        {
+            "type":"search",
+            "depth": "5",
+            "filePattern": "test-pattern"
+        }
+    ]
+}

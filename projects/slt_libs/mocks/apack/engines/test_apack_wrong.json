@@ -1,0 +1,7 @@
+{
+  "id": "test_apack",
+  "label": "Test apack",
+  "description": "Test apack to emulate SLT Installer Engines.",
+  "featureLevel": 1,
+  "requiredFeatureLevel": "apack.core:500"
+}

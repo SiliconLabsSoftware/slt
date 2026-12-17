@@ -1,0 +1,20 @@
+---
+description: Keep Go test fixtures under target/test_data; ban home/OS-temp/CWD pollution
+alwaysApply: true
+---
+
+# Go test fixture sandbox
+
+When writing or reviewing `*_test.go` files:
+
+- Put all disk fixtures under `<repo>/target/test_data/` via `tool_slt/slt_test_lib`.
+- Packages that create files or touch home paths must call `slttestlib.RunTests` from `TestMain`, or `slttestlib.BeginPackageTests()` at the start of an existing `TestMain`.
+- Prefer `slttestlib.TempDir(t)`, `slttestlib.FakeHome(t)`, and `slttestlib.CreateTestFile`.
+- For suite-level `Setup_Tests` fixtures that must outlive the setup test function, use `slttestlib.SharedDir(name)` (not `TempDir`, which cleans when the setup test ends).
+- Do **not** add fixtures that write to:
+  - real user home (`os.UserHomeDir`, `~/.silabs`, `~/slt-test`, `user.Current().HomeDir`)
+  - OS temp roots (`t.TempDir()`, `os.TempDir()`, `os.MkdirTemp("", ...)`, `os.CreateTemp("", ...)`)
+  - process CWD (`os.Create("relative.txt")`)
+  - writable scratch under `slt_libs/mocks/` (read-only fixtures OK)
+- Do **not** add unit tests that require live VPN/artifactory when a local or `httptest` fixture works.
+- Reject or rewrite changes that reintroduce those pollution patterns.

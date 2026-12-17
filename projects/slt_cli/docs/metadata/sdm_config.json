@@ -1,0 +1,69 @@
+{
+    "Id": "sdm",
+    "Config": 
+    [
+        {
+            "Version": "0.99.9",
+            "Packages": 
+            [
+                "Required": [ "sdm-cli", "sdm-cli", "commander" ],
+                "Recommended": [ "sdm-ui", "sdm-meta" ],
+                "Optional": [ "adapter-firmware", "sdm-shrike" ]
+            ]
+        },
+        {
+            "Version": "0.99.5",
+            "Packages": 
+            [
+                "Required": [ "sdm-cli", "sdm-cli", "commander" ],
+                "Recommended": [ "sdm-ui" ],
+                "Optional": [ "sdm-shrike" ]
+            ]
+        }
+    ]
+}
+
+{
+    "Groups": 
+    [
+        {
+            "Id": "sdm",
+            "Name": "Simplicity Device Manager",
+            "Version": "0.99.9",
+            "Required":
+            [
+                {
+                  "Id": "sdm-cli",
+                  "Version": "0.99.9"
+                },
+                {
+                  "Id": "sdm-service",
+                  "Version": "0.99.9"
+                },
+                {
+                  "Id": "sdm-ui",
+                  "Version": "0.99.9"
+                },
+                {
+                  "Id": "sdm-meta",
+                  "Version": "0.99.9"
+                },
+                {
+                  "Id": "commander",
+                  "Version": "0.99.9"
+                }
+            ],
+            "Recommended": 
+            [
+                {
+                  "Id": "sdm-shrike",
+                  "Version": "0.99.9"
+                },
+                {
+                  "Id": "adapter-firmware",
+                  "Version": "0.99.9"
+                },
+            ]
+        }
+    ]
+}

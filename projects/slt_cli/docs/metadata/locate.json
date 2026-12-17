@@ -1,0 +1,17 @@
+[
+     {
+        "Id": "gecko-sdk",
+        "Label": "Studio V6",
+        "Description": "Blah",
+        "Path": "c:\silabs\v6\gsdk",
+        "Version": "X.Y.Z",
+        "Content":
+        [
+            {
+                "Label": "Wisun extension",
+                "Id": "wisun extension",
+                "Version": "X.Y.Z",
+            }
+        ]
+    }
+]

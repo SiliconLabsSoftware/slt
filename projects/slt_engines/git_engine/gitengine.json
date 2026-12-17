@@ -1,0 +1,26 @@
+{
+  "id": "gitengine",
+  "label": "SLT Git installer engine",
+  "description": "SLT Git installer engine",
+  "featureLevel": 1,
+  "requiredFeatureLevel": "apack.core:1",
+  "path": [
+    "."
+  ],
+  "executable": {
+    "gitengine:linux.x86_64": {
+      "exe": "git_engine"
+    },
+    "gitengine:win32.x86_64": {
+      "exe": "git_engine.exe"
+    },
+    "gitengine:macosx.x86_64": {
+      "exe": "git_engine"
+    }
+  },
+  "function": {
+    "install": {
+      "cmd": "$(gitengine) install --url ${url} --path ${path}"
+    }
+  }
+}

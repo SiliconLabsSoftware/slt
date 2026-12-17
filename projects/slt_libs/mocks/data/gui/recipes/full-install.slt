@@ -1,0 +1,5 @@
+# This is the recipe file driving the full install flow in SLT GUI
+
+[dependency]
+sdm = "~"
+v6-full = "~"

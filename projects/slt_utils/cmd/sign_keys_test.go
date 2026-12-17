@@ -1,0 +1,27 @@
+package cmd
+
+// defaulPrivateKey and defaultPublicKey are test fixtures. They must never be
+// used to sign or validate production artifacts.
+const defaulPrivateKey = `-----BEGIN PRIVATE KEY-----
+MIICdgIBADANBgkqhkiG9w0BAQEFAASCAmAwggJcAgEAAoGBAL4I4xhZh6rCvhjE
+wsGmVLxRfhWgejGCcupt/jWrsKa+9O2eNGq9ZSo2mJMWvE8H7ZgFp//SQOgwuscp
+a8SGlUjIk9BzmBz80ZpnTOvJNm8MAHxulz0U9ttECeL0TRc36TMxHiLspo3+tkvW
+uoFzJMAN4FNDS9Sr3jenqV5GZGBlAgMBAAECgYAdLGYYnd369AyU5tfzPKKzilst
+3MYFhb44iQxGlwX2g0g8llX7sPmv4lPH+OyNwWzTMsMYveFjA+AYpR47PGH8V6rq
+aKEW9Ke8IjfHFM+4jCoQsgaPZTQd1kWLqHIcS5hVxoCTL8bHEwidW1031EZws1AH
+zjUhnM9aP1cHUXjZnQJBAOcXQWT1jgjkJoQEApOL5zoEBNutO/n8jEM4W2MrNOhR
+0MZMG9y5F1OUOr98sXwyOulDh1ewDjHzjB5clgzjAssCQQDShLmCuhR311i2yLzr
+tAMncIy9276ZRc1gqMTQEC5Y8GGBYYtKMnK6tpP6tAYfwQFR4rdAzJvBhOo29B2h
+SlOPAkA60MhsEbNcv/StlPey5eCr+2nhH24sagKo+ScJTm3g0zH3xlcxDkrJkuiA
+5BOoMICd7fn8b2qte/cloxrtnLmRAkBCzRMAxINSM+dWuQQZ1xlZHoHKjTxB7sBo
+96TcUQYj+sM2BvnoJXH6hY0XdKCs2tXMYiC8UzDpi3+2yGfOkoNJAkEA0CDykNvL
+0UkkTNaiyJoTxrpenZqpmyKaqQ6fYl9THtnyEAAh9oSEa9ZWMB0ql+ecCQwuVUB/
+nvjJoOqtxfHEpg==
+-----END PRIVATE KEY-----`
+
+const defaultPublicKey = `-----BEGIN PUBLIC KEY-----
+MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC+COMYWYeqwr4YxMLBplS8UX4V
+oHoxgnLqbf41q7CmvvTtnjRqvWUqNpiTFrxPB+2YBaf/0kDoMLrHKWvEhpVIyJPQ
+c5gc/NGaZ0zryTZvDAB8bpc9FPbbRAni9E0XN+kzMR4i7KaN/rZL1rqBcyTADeBT
+Q0vUq943p6leRmRgZQIDAQAB
+-----END PUBLIC KEY-----`

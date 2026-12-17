@@ -1,0 +1,137 @@
+//***************************************************************************
+// @file
+// @brief Style the installer application and its shared Quasar controls.
+//******************************************************************************
+// # License
+// <b>Copyright 2026 Silicon Laboratories Inc. www.silabs.com</b>
+//******************************************************************************
+//
+// SPDX-License-Identifier: LicenseRef-MSLA
+//
+// The licensor of this software is Silicon Laboratories Inc. Your use of this
+// software is governed by the terms of the Silicon Labs Master Software License
+// Agreement (MSLA) available at
+// www.silabs.com/about-us/legal/master-software-license-agreement
+// By installing, copying or otherwise using this software, you agree to the
+// terms of the MSLA.
+//
+//***************************************************************************
+
+// app global css in Sass form
+@import '@silabstools/quasar-ui-studio-library/src/css/branding-v6.sass'
+
+body
+    background-color: var(--background-1)
+
+.click-link
+  text-decoration: underline
+  color: var(--q-primary)
+  cursor: pointer
+
+
+.disabled
+  .q-checkbox__bg
+    background: #CCCCCC
+    border-color: #CCCCCC
+
+.packages-wrapper
+  display: flex
+  flex-wrap: wrap
+  align-content: flex-start
+  gap: 14px
+  padding: 0 24px 14px 24px
+  .package-expansion
+    width: 100%
+  .package-expansion-header
+    background: #EBEBEB
+    border-radius: 6px
+    border: 1px solid #CCCCCC
+    max-height: 40px
+    min-height: 40px
+    color: var(--text-2)
+    font-size: 15px
+    font-weight: 400
+    display: flex
+    align-items: center
+    padding: 11px 24px 11px 24px
+  .package-expansion-icon
+    height: 22px
+    padding-right: 11px !important
+    margin-left: auto
+    .q-icon
+      font-size: 22px
+  .packages-list
+    display: flex
+    flex-wrap: wrap
+    gap: 4px
+    padding: 12px 0px 0px 0px
+
+
+.pm-container
+  display: flex
+  flex-direction: column
+  height: 100%
+  .pm-header
+      height: 65px
+      min-height: 65px
+      background: var(--background-2)
+      display: flex
+      align-items: center
+      position: relative
+      box-shadow: 1px 2px 4px 0 rgba(0,0,0,0.12)
+      padding: 0 20px 0 20px
+      .pm-header-buttons
+        margin-left: auto
+        display: flex
+        column-gap: 24px
+        .close
+            color: #717171
+  .pm-body-scroll
+    height: calc(100% - 65px)
+  .pm-body
+    padding: 24px
+    display: flex
+    flex-wrap: wrap
+    gap: 14px
+    align-content: flex-start
+
+.pm-card
+  border: 1px solid #E0E0E0
+  border-radius: 4px
+  background-color: var(--background-2)
+  box-shadow: 1px 2px 4px 0 rgba(0,0,0,0.12)
+  display: grid
+  grid-row-start: 1
+  grid-row-end: 2
+  grid-template-rows: 50px auto
+  grid-auto-rows: auto
+  grid-template-columns: 100%
+  position: relative
+  width: 100%
+  height: fit-content
+  .pm-card-header-wrapper, .pm-card-content
+    padding-left: 16px
+    padding-right: 16px
+    width: 100%
+  .pm-card-header-wrapper
+    position: relative
+    display: flex
+    align-items: center
+    height: 100%
+    .pm-card-rectangle
+      position: absolute
+      height: 32px
+      width: 4px
+      background: var(--q-primary)
+      left: 0
+    .pm-card-header
+      font-size: 20px
+      font-weight: 500
+      letter-spacing: 0.25px
+      line-height: 26px
+    .pm-card-header-buttons
+      margin-left: auto
+      display: flex
+      column-gap: 24px
+  .pm-card-content
+    padding-bottom: 16px

@@ -1,0 +1,8 @@
+slt install zigbee/*@silabs => conan install --requieres zigbee/*@silabs
+
+conan list "gecko-sdk/*@silabs" -r gsdk-conan-development => 
+    gsdk-conan-development
+      gecko-sdk
+        gecko-sdk/4.4.0@silabs/slt-demo
+        gecko-sdk/4.5.0-0.dev@silabs
+        gecko-sdk/4.5.0-ifc1@silabs/develop

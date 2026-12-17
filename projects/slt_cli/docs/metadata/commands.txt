@@ -1,0 +1,243 @@
+PkgA depends on latest of PkgB,
+
+Installed:
+PkgA v1.2.3
+PkgB v2.3.4
+
+Available
+PkgA v2.2.3
+PkgB v3.3.4
+
+slt update PkgA =>
+slt install PkgA =>
+    PkgA v2.2.3 installed
+    PkgB v3.3.4 installed
+slt inunistall PkgA/1.2.3 =>
+    PkgA v1.2.3 removed
+    PkgB v2.3.4 removed
+
+=======================
+ commands:
+
+slt profiles list
+> developer (active), analyst, demo
+
+slt list --profile developer --json
+> {
+    "id": "developer-package"
+    "Required":
+    [
+        {
+            "Id": "studio-v6",
+            "Label": "Studio V6",
+            "Description": "Blah",
+            "Version": "1.0.1"
+        },
+        {
+            "Id": "sdm",
+            "Label": "Studio Device Manager",
+            "Description": "Blah",
+            "Version": "2.0.1"
+        }
+    ],
+    "Recommended":
+    [
+        {
+            "Id": "gecko-sdk",
+            "Label": "Gecko SDK github monorepo",
+            "Description": "Blah",
+            "Version": "3.4.1",
+        },
+        {
+            "Id": "matter-extension",
+            "Label": "Matter Extension",
+            "Description": "blah",
+            "Version": "5.1.9"
+        },
+        {
+            "Id": "wisun-extension",
+            "Label": "Wisun Extension",
+            "Description": "blah",
+            "Version": "7.1.9"
+        }
+    ],
+    "Optional":
+    [
+        {
+            "Id": "na",
+            "Label": "Network Analyzer standalone app",
+            "Description": "Blah",
+            "Version": "4.5.6"
+        }
+    ]
+}
+
+slt install developer-package --location "c:\silabs\v6" --recommended
+>
+
+slt install c:\user-made-recipe.json --location "c:\silabs\dev-tools"
+>
+
+slt install sdm --location "c:\silabs\gsdk"
+>
+
+slt list manifest
+> list out manifest
+
+====================================== prev: =================================================
+slt list dev-tools
+>
+    "Required": 
+    [
+        {
+            "Id": "studio-v6",
+            "Label": "Studio V6",
+            "Description": "Blah",
+            "Version": "1.0.1",
+            "ChildPackages": 
+            [
+                "Required" :
+                [
+                    {
+                        "Id": "v6-сore",
+                        "Label": "V6 Core",
+                        "Description": "blah",
+                        "Version": "0.0.9"
+                    },
+                    {
+                        "Id": "v6-sts",
+                        "Label": "V6 STS",
+                        "Description": "blah",
+                        "Version": "0.1.9"
+                    },
+                    {
+                        "Id": "sdm-service",
+                        "Label": "SDM Service",
+                        "Description": "blah",
+                        "Version": "2.1.9"
+                    },
+                    {
+                        "Id": "Commander-Suite",
+                        "Label": "Simplicity Commander Suite",
+                        "Description": "blah",
+                        "Version": "3.1.9"
+                    }
+                ],
+                "Recommended": 
+                [
+                    {
+                        "Id": "com.silabs.ss.tool.uc.feature",
+                        "Label": "Tool UC",
+                        "Description": "blah",
+                        "Version": "5.1.9"
+                    },
+                    {
+                        "Id": "com.silabs.ss.tool.zwave.feature",
+                        "Label": "ZWave Support",
+                        "Description": "blah",
+                        "Version": "7.1.9"
+                    }
+                ],
+                "Optional":
+                [
+                    {
+                        "Id": "com.silabs.ss.tool.zap.feature",
+                        "Label": "ZAP",
+                        "Description": "blah",
+                        "Version": "3.1.9"
+                    }
+                ]
+            ]
+        },
+    ],
+    "Recommended":
+    [
+        {
+            "Id": "gecko-sdk",
+            "Label": "Gecko SDK github monorepo",
+            "Description": "Blah",
+            "Version": "3.4.1",
+            "ChildPackages": 
+            [
+                "Recommended": 
+                [
+                    {
+                        "Id": "matter-extension",
+                        "Label": "Matter Extension",
+                        "Description": "blah",
+                        "Version": "5.1.9"
+                    },
+                    {
+                        "Id": "wisun-extension",
+                        "Label": "Wisun Extension",
+                        "Description": "blah",
+                        "Version": "7.1.9"
+                    }
+                ]
+            ]
+        }
+    ],
+    "Optional":
+    [
+        {
+            "Id": "vs-code",
+            "Label": "VS Code support for Simplicity Studio",
+            "Description": "Blah",
+            "Version": "3.4.1"
+        }
+    ]
+
+
+
+-slt list --technologies bt
+[
+  {
+        "Id": "studio-v6",
+        "Label": "Studio V6",
+        "Description": "Blah",
+        "Version": "1.0.1"
+    },
+    {
+        "Id": "sdm",
+        "Label": "Studio Device Manager",
+        "Description": "Blah",
+        "Version": "2.0.1"
+    },
+    {
+        "Id": "bt-1",
+        "Label": "Bluetooth comp",
+        "Description": "Blah",
+        "Version": "2.0.1"
+    }
+]
+
+
+SDK Explorer = backend.zip (sdk exlporer P2) + sts.zip (P2 pkgs)
+
+backend.zip: eclipse.exe - base installer
+    sdk exlporer P2
+    SLC config - p2
+    Java analysis
+
+sts.zip: ui
+
+RCP layout:
+
+https://updates.silabs.com/studio/backend6/updates/
+
+https://updates.silabs.com/studio/sts/updates/
+
+
+================= 10/17/23 =================
+
+slt install developer
+
+1. p2-enngine: download & unpack base-rcp.zip for V6-backend
+2. p2-enngine: install p2 features on top of V6-backend
+3. archive-engine: install sdm-service on top of V6-backend
+3. archive-engine: install commmander on top of V6-backend
+
+1. p2-enngine: download & unpack base-rcp.zip for STS-UI
+2. p2-enngine: install p2 features on top of STS-UI
+3. archive-engine: install sdm-service on top of STS-UI
+3. archive-engine: install commmander on top of STS-UI

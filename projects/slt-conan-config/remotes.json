@@ -1,0 +1,9 @@
+{
+    "remotes": [
+        {
+            "name": "public-conan-silabs-net",
+            "url": "https://conan.silabs.net",
+            "verify_ssl": true
+        }
+    ]
+}

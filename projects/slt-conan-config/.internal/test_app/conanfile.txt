@@ -1,0 +1,6 @@
+[requires]
+platform/0.0.3@silabs
+gcc-arm-none-eabi/12.2.rel1@silabs
+
+[generators]
+SLConf

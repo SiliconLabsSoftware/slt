@@ -1,0 +1,20 @@
+//made manually
+{
+    "Id": "analyst",
+    "Profile": "analyst",
+    "Decsription" : "Analyst profile",
+    "Type": "pre-installed",
+    "Packages":
+    [
+        {
+            "Id": "sdk-explorer",
+            "Required": "required"
+        },
+        {
+            "Id": "analytics-tools",
+            "Required": "required"
+        }
+    ]
+}
+
+

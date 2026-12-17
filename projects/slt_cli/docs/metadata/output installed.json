@@ -1,0 +1,96 @@
+[
+    {
+        "Id": "studio-v6",
+        "Label": "Studio V6",
+        "Description": "Blah",
+        "Version": "X.Y.Z",
+        "Path": "c:\silabs\v6",
+        "Packages":
+        [
+            "Required": 
+            [
+                {
+                    "Id": "v6_core",
+                    "Label": "Studio V6 Core",
+                    "Version" : "X.Y.Z"
+                    "Description": "Blah",
+                },
+                {
+                    "Label": "Studio Tools Suite",
+                    "Id": "v6_sts",
+                    "Description": "Blah",
+                    "Version": "X.Y.Z"
+                }
+            ],
+            "Recommended":
+            [
+                {
+                    "Id": "com.silabs.ss.tool.uc.feature",
+                    "Label": "Tool UC",
+                    "Description": "Blah",
+                    "Version": "X.Y.Z"
+                },
+            ]
+        ]
+    },
+    {
+        "Id": "gecko-sdk",
+        "Label": "Gecko SDK github monorepo",
+        "Description": "Blah",
+        "Location": "c:\silabs\v6\gsdk"
+        "Version": "X.Y.Z",
+        "Packages":
+        [
+            "Recommended": 
+            [
+                {
+                    "Label": "Matter extension",
+                    "Id": "matter-extension",
+                    "Description": "Blah",
+                    "Version": "X.Y.Z"
+                },
+                {
+                    "Label": "Wisun extension",
+                    "Id": "wisun-extension",
+                    "Description": "Blah",
+                    "Version": "X.Y.Z"
+                }
+            ]
+        ]
+    }
+]
+
+{
+    "Id": "studio-v6",
+    "Label": "Studio V6",
+    "Description": "Blah",
+    "Version": "X.Y.Z",
+    "Path": "c:\silabs\v6",
+    "Packages":
+    [
+        "Required": 
+        [
+            {
+                "Id": "v6_core",
+                "Label": "Studio V6 Core",
+                "Version" : "X.Y.Z"
+                "Description": "Blah",
+            },
+            {
+                "Label": "Studio Tools Suite",
+                "Id": "v6_sts",
+                "Description": "Blah",
+                "Version": "X.Y.Z"
+            }
+        ],
+        "Recommended":
+        [
+            {
+                "Id": "com.silabs.ss.tool.uc.feature",
+                "Label": "Tool UC",
+                "Description": "Blah",
+                "Version": "X.Y.Z"
+            }
+        ]
+    ]
+}  

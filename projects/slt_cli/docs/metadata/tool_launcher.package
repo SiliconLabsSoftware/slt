@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package id="com.silabs.ss.tool.launcher.product.id"
+        label="SDK Explorer Tool"
+        description="SDK Explorer Tool"
+        changelog="changelog"
+        partCompatibility=".*"
+        version="X.Y.Z" 
+        types="tool"
+        targetLayout="v6-backend">
+    <depenedency id="commander" />
+    <depenedency id="sdm"/>
+    <depenedency id="com.silabs.ss.ui.feature", type="p2"/>
+    <depenedency id="gecko-sdk/*@silabs", type="conan"/>
+</package>

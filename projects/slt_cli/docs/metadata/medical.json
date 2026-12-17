@@ -1,0 +1,17 @@
+{
+    "Id": "medical-recipe",
+    "Tag": "recipe",
+    "Description" : "Medical recipe",
+    "Type": "predefined",
+    "Packages":
+    [
+        {
+            "Id": "bt-recipe",
+            "Required": "required"
+        },
+        {
+            "Id": "matter-recipe",
+            "Required": "required"
+        }
+    ]
+}

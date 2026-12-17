@@ -1,0 +1,330 @@
+=====  12/20/24 ========= conversation with Eric ==============
+
+[
+ {
+  "id": "wirelessP2",
+  "installerType": "p2",
+  "label": "Wireless",
+  "version": "0.0.1",
+  "Target-layout": "v6",
+  "packageType": "tools",
+ },
+ {
+  "id": "FFD",
+  "installerType": "p2",
+  "label": "FFD",
+  "version": "0.0.1",
+  "Target-layout": "v6",
+  "packageType": "tools",
+ },
+]
+
+slt install wirelessP2 => 
+    download and unpack tool_suite_ui-combined-macosx.cocoa.aarch64.zip to <path>
+    call p2 engine install wirelessP2 to backend (!!!) <path>
+
+
+next day
+slt install ffd 
+ask user to update baase layout 
+user says yes - "update tool-suite-ui v6.0.0-78 + update all p2 pkgs" + install ffd
+user says no - install ffd into the new location: tool-suite-ui v6.0.0-78 + ffd v 0.0.1 (layout 6.0.0-54 is also available)
+slt install ffd <new path> 
+
+slt install ffd,wirelssP2,p2Pkg
+[
+ {
+  "id": "wirelessP2",
+  "installerType": "p2",
+  "label": "Wireless",
+  "version": "0.0.1",
+  "Target-layout": "v6",
+  ],
+  "packageType": "tools",
+ },
+ {
+  "id": "UI-P2",
+  "installerType": "p2",
+  "label": "UI",
+  "version": "0.0.1",
+  "Target-layout": "tool-suite-ui",
+  "packageType": "tools",
+ },
+]
+slt install UI-P2 => 
+    download and unpack tool_suite_ui-combined-macosx.cocoa.aarch64.zip to <path>
+    call p2 engine install UI-P2 to frontend (!!!) <path>
+
+
+
+slt install wirelessP2 => tool-suite-ui v6.0.0-54 + wirelessP2 v0.0.1
+next day - new manifest:
+[
+ {
+  "id": "wirelessP2",
+  "installerType": "p2",
+  "label": "Wireless",
+  "version": "0.0.2",
+  "Target-layout": "tool-suite-ui",
+  ],
+  "packageType": "tools",
+ },
+ {
+  "id": "FFD",
+  "installerType": "p2",
+  "label": "FFD",
+  "version": "0.0.1",
+  "Target-layout": "tool-suite-ui",
+  ],
+  "packageType": "tools",
+ },
+{
+  "id": "P2Pkg",
+  "installerType": "p2",
+  "label": "p2",
+  "version": "0.0.2",
+  "Target-layout": "front_end_tool_suite_ui",
+  ],
+  "packageType": "tools",
+ },
+ 
+]
+slt install ffd
+ask user to update baase layout 
+user says yes - update tool-suite-ui v6.0.0-78 + update all p2 pkgs + install ffd
+user says no - install ffd into the new location: tool-suite-ui v6.0.0-78 + ffd v 0.0.1 (layout 6.0.0-54 is also available)
+ 
+ 
+ {
+  "id": "ffd",
+  "installerType": "p2",
+  "label": "FFD",
+  "version": "0.0.1",
+  "eclipse-layout": [
+   {
+    "os": "darwin",
+    "arch": "arm64",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/v6_release/50/tool_suite_ui-combined-macosx.cocoa.aarch64.zip"
+   },
+   {
+    "os": "windows",
+    "arch": "amd64",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/v6_release/50/tool_suite_ui-combined-win32.win32.x86_64.zip"
+   },
+   {
+    "os": "linux",
+    "arch": "amd64",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/v6_release/50/tool_suite_ui-combined-linux.gtk.x86_64.zip"
+   },
+   {
+    "os": "linux",
+    "arch": "arm64",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/v6_release/50/tool_suite_ui-combined-linux.gtk.aarch64.zip"
+   },
+   {
+    "os": "darwin",
+    "arch": "amd64",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/v6_release/50/tool_suite_ui-combined-macosx.cocoa.x86_64.zip"
+   }
+  ],
+  "packageType": "tools",
+ },
+{
+  "id": "standalone",
+  "installerType": "archive",
+  "label": "FFD",
+  "version": "0.0.1",
+  "eclipse-layout": [
+   {
+    "os": "darwin",
+    "arch": "arm64",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/v6_release/50/tool_suite_ui-combined-macosx.cocoa.aarch64.zip"
+   },
+   {
+    "os": "windows",
+    "arch": "amd64",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/v6_release/50/tool_suite_ui-combined-win32.win32.x86_64.zip"
+   },
+   {
+    "os": "linux",
+    "arch": "amd64",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/v6_release/50/tool_suite_ui-combined-linux.gtk.x86_64.zip"
+   },
+   {
+    "os": "linux",
+    "arch": "arm64",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/v6_release/50/tool_suite_ui-combined-linux.gtk.aarch64.zip"
+   },
+   {
+    "os": "darwin",
+    "arch": "amd64",
+    "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/v6_release/50/tool_suite_ui-combined-macosx.cocoa.x86_64.zip"
+   }
+  ],
+  "packageType": "tools",
+ }, 
+]
+
+
+slt install wireless
+
+- slt archive will install tool_suite_ui-combined-linux.gtk.x86_64.zip 
+- slt will call P2 engine to install wirelless p2 pkg on top of path to unpacked tool_suite_ui-combined-linux.gtk.x86_64.zip 
+
+slt install ffd <path>
+- slt will recongnize tool_suite_ui-combined-linux.gtk.x86_64.zip is already present and skip it
+- slt will call P2 engine to install wirelless p2 pkg on top of path to unpacked tool_suite_ui-combined-linux.gtk.x86_64.zip 
+
+
+slt install wireless
+
+Jenknins calls "slt manifest":
+    slt calls "p2 list" -> p2-manifest.json
+    slt calls "conan list" -> conanf-manifest.json
+p2-manifest.json and conanf-manifest.json
+    
+
+
+UI: user selects pkgs to install
+
+slt install v6 and pkgs
+option 1
+- slt recoginize v6_eclipse layout is needed
+- slt downloads and installs v6_eclipse.zip
+- slt downloads and installs p2_engine.zip
+- slt call p2_engine to install P2 pkgs
+
+option 2
+- slt downloads and installs p2_engine.zip
+- slt call p2_engine to install P2 pkgs
+- p2_engine downloads and unzips v6_eclipse_layout.zip
+- p2 engine installs p2 pkgs
+
+
+slt manifest
+
+slt list => p2 engine
+
+
+=========================
+
+
+eclipsec.exe -application org.eclipse.equinox.p2.director -list -listFormat "${id},${version},${org.eclipse.equinox.p2.name}" -metadataRepository file:C:\SiLabs\rel.2362\SimplicityStudio_v5\p2\org.eclipse.equinox.p2.engine\profileRegistry\studio.profile
+Ceclipsec.exe -application org.eclipse.equinox.p2.director -list -metadataRepository file:C:\SiLabs\rel.2362\SimplicityStudio_v5\p2\org.eclipse.equinox.p2.engine\profileRegistry\studio.profile
+
+eclipsec.exe -application org.eclipse.equinox.p2.director -noSplash -list -metadataRepository file:C:\SiLabs\rel.2363\SimplicityStudio_v5\p2\org.eclipse.equinox.p2.engine\profileRegistry\studio.profile -listFormat "${id},${version}"
+
+eclipsec.exe -application org.eclipse.equinox.p2.director -noSplash -list -metadataRepository file:C:\SiLabs\rel.2363\SimplicityStudio_v5\p2\org.eclipse.equinox.p2.engine\profileRegistry\studio.profile -listFormat "${id}:${version}"
+
+eclipsec.exe -application org.eclipse.equinox.p2.director -noSplash -installIU com.silabs.metadata.efm32.feature.feature.group -repository https://devtools.silabs.com/studio/v5/updates/,https://devtools.silabs.com/studio/v5/control/stacks/PrivateGA/updates/,https://devtools.silabs.com/studio/v5/control/stacks/PublicGA/updates/
+
+
+eclipsec.exe -application org.eclipse.equinox.p2.director -noSplash -installIU com.silabs.metadata.efm32.feature.feature.group, com.silabs.metadata.efm32.feature.feature.jar,com.silabs.metadata.efm32.feature_root -repository https://devtools.silabs.com/studio/v5/updates/,https://devtools.silabs.com/studio/v5/control/stacks/PrivateGA/updates/,https://devtools.silabs.com/studio/v5/control/stacks/PublicGA/updates/
+
+
+com.silabs.metadata.efm32.feature.feature.jar:5.0.12.202112072229-412
+
+eclipsec.exe -application org.eclipse.equinox.p2.director -noSplash -installIU com.silabs.ss.tool.ide.arm.feature -repository https://devtools.silabs.com/studio/v5/updates/,https://devtools.silabs.com/studio/v5/control/stacks/PrivateGA/updates/,https://devtools.silabs.com/studio/v5/control/stacks/PublicGA/updates/
+
+eclipsec.exe -application org.eclipse.equinox.p2.director -noSplash -destination C:\SiLabs\rel.2362\SimplicityStudio_v5 -installIU com.silabs.ss.tool.ide.arm.feature -repository https://devtools.silabs.com/studio/v5/updates/,https://devtools.silabs.com/studio/v5/control/stacks/PrivateGA/updates/,https://devtools.silabs.com/studio/v5/control/stacks/PublicGA/updates/
+
+eclipsec.exe -application org.eclipse.equinox.p2.director -noSplash -repository https://download.eclipse.org/releases/helios/ -installIU org.eclipse.cdt.feature.group -tag AddCDT -destination C:\SiLabs\rel.2362\SimplicityStudio_v5 -profile studio
+
+eclipsec.exe -application org.eclipse.equinox.p2.director -noSplash -destination C:\SiLabs\rel.2362\SimplicityStudio_v5 -installIU com.silabs.metadata.efm32.feature.feature.group -repository https://devtools.silabs.com/studio/v5/updates/,https://devtools.silabs.com/studio/v5/control/stacks/PrivateGA/updates/,https://devtools.silabs.com/studio/v5/control/stacks/PublicGA/updates/ -tag studio -profile studio
+
+eclipsec.exe -application org.eclipse.equinox.p2.director -noSplash -destination C:\Egor\temp\Eclipse\eclipse_nl\eclipse -installIU org.eclipse.php.feature.group -repository https://download.eclipse.org/releases/2022-03 -tag epp.package.java -profile epp.package.java
+
+eclipsec.exe -application org.eclipse.equinox.p2.director -noSplash -installIU com.silabs.metadata.efm32.feature.feature.group -repository https://devtools.silabs.com/studio/v5/updates/,https://devtools.silabs.com/studio/v5/control/stacks/PrivateGA/updates/,https://devtools.silabs.com/studio/v5/control/stacks/PublicGA/updates/ -tag epp.package.java -profile epp.package.java -destination C:\Egor\temp\Eclipse\not_launched_eclipse\eclipse
+
+studioc.exe -application org.eclipse.equinox.p2.director -noSplash -installIU org.eclipse.php.feature.group -repository https://download.eclipse.org/releases/2022-03
+
+studioc.exe -application org.eclipse.equinox.p2.director -noSplash -destination C:\Egor\temp\Eclipse\not_launched -installIU org.eclipse.php.feature.group -repository https://download.eclipse.org/releases/2022-03 -tag epp.package.java -profile epp.package.java
+
+
+p2engine.exe -application org.eclipse.equinox.p2.director -noSplash -destination C:\SiLabs\rel.2362\SimplicityStudio_v5 -installIU com.silabs.metadata.efm32.feature.feature.group -repository https://devtools.silabs.com/studio/v5/updates/,https://devtools.silabs.com/studio/v5/control/stacks/PrivateGA/updates/,https://devtools.silabs.com/studio/v5/control/stacks/PublicGA/updates/ -tag studio -profile studio
+
+
+
+combined.zip
+ v6 build
+ - post build -> publish <assets>
+ id: version
+ v6-core: 
+ {
+    latest-GA -  https://webause02.silabs.com/studio/v5/SimplicityStudio-5.zip  //public
+    //qa
+    {
+        "id": "v6-master"
+        "version" : "2925"
+        "url": "https://jnkaus016.silabs.com/job/v5.master.Staging/2925/artifact/output/updates/zip.zip"
+    }
+    latest-master https://webause02.silabs.com/studio/v5/SimplicityStudio-5.zip 
+    # https://jnkaus016.silabs.com/job/v5.master.Staging/2925/artifact/output/updates/ - tool_uc 1.3.3
+    latest-rel -  https://webause02.silabs.com/studio/v5/SimplicityStudio-5.zip 
+
+slt list pkgs --versions
+v6:
+    id-ga - 1.0.1
+    //qa
+    id-master - 1.3.4
+    id-rel - X.Y.Z
+    
+slt install latest-rel c:\v6\master
+slt install latest-master c:\v6\master
+
+slt install studio-v6 --path c:\silabs
+    1. go https://webause02.silabs.com/studio/v5/SimplicityStudio-5.zip download  combined.zip; url
+    2. unpack .zip -> eclipse app
+    3. install p2 package for eclipse app
+    
+    
+# Simplicity Studio v6
+p2
+# STS 
+p2
+# NA 
+p2
+
+https://devtools.silabs.com/studio/v6/updates/
+
+slt list pkgs v6
+
+v6 -> "slt check-updates c:\silabs\v6" -> SLT UI "updates yes/ no" -> slt update "c:\silabs\v6"
+
+slt instal v6 <master.345>
+slt instal v6 <rel.345>
+
+
+# Simplicity Studio v5
+https://devtools.silabs.com/studio/v5/updates/ - GA tool_uc 3.2.4
+https://devtools.silabs.com/studio/v5/control/ea/alpha/updates/ - GA
+
+
+https://devtools.silabs.com/studio/v5/control/stacks/PrivateGA/updates/
+https://devtools.silabs.com/studio/v5/control/stacks/PublicGA/updates/
+
+# PyDev
+# WARNING PyDev cannot be installed headlessly with scripting becasue PyDev requires accepting a license.
+# https://jnkaus016.silabs.com/job/ea.Studio_Pydev/lastSuccessfulBuild/artifact/output/control/ea/studio_pydev/updates/
+# https://jnkaus016.silabs.com:job/Eclipse_Extensions/lastSuccessfulBuild/artifact/output/updates/ 
+# http://dl.bintray.com/fabioz/pydev/5.0.0/
+
+# Staging Update Site
+# https://jnkaus016.silabs.com/job/v5.master.Staging/2925/artifact/output/updates/ - tool_uc 1.3.3
+
+
+
+
+slt install v5-master c:\silabs\v5-master-2925
+- download master-2925.zip 
+- slt unzip 
+- p2engine - 
+
+
+studioc.exe 
+    -application org.eclipse.equinox.p2.director 
+    -noSplash -destination C:\SiLabs\rel-2644\SimplicityStudio_v5 
+    -installIU "com.silabs.ss.tool.launcher.feature.group 
+    -repository <urls>
+
+    

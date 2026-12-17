@@ -1,0 +1,14 @@
+version = 2
+
+[dependency]
+radio_config_generator = { type = "tools", version = "~1.0", prerelease= true, installer = "conan" }
+cpc = { version = "~4.10", prerelease= true, installer = "conan" }
+wisun = { user = "silabs", version = "~2", prerelease = true, installer = "conan" }
+
+[engine]
+  conan-repos = [
+    "https://artifactory.silabs.net/artifactory/api/conan/silabs-conan-production",
+    "https://artifactory.silabs.net/artifactory/api/conan/wisun-conan-dev",
+    "https://artifactory.silabs.net/artifactory/api/conan/wisun-conan-sqa",
+    "https://conan.silabs.net"
+  ]

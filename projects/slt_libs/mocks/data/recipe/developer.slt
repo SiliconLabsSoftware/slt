@@ -1,0 +1,6 @@
+# Version defaults to 0 if not defined
+version = "0"
+
+[dependency]
+slc_cli = { version = "~", installer = "archive" }
+matter = { version = "~", installer = "conan" }

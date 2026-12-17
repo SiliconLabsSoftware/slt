@@ -1,0 +1,37 @@
+{
+  "name": "SimplicityInstaller",
+  "version": "1.0.0",
+  "description": "Simplicity Installer",
+  "main": "main.js",
+  "homepage": "https://www.silabs.com",
+  "scripts": {
+    "build-start": "cd ../slt_gui/node_modules/.bin && quasar build && cd ../../../slt_cli && go build && cd ../slt_app && npm run start",
+    "start": "cross-env APP_DEV=true electron .",
+    "test": "node --test test/native-directory-dialog.test.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "author": {
+    "name": "Silicon Labs",
+    "email": "haakon.bugge@silabs.com"
+  },
+  "license": "MSLA",
+  "devDependencies": {
+    "@electron/fuses": "^1.8.0",
+    "@electron/notarize": "^3.0.1",
+    "cross-env": "^7.0.3",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-log": "^5.4.0",
+    "electron-settings": "^4.0.4",
+    "electron-updater": "^6.8.11"
+  },
+  "overrides": {
+    "minimatch@9": "11.0.10",
+    "minimatch@10": "11.0.10",
+    "semver@~7.7.3": "7.8.6",
+    "tar@7": "^8.1.9"
+  }
+}

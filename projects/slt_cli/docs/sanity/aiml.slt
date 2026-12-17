@@ -1,0 +1,12 @@
+version = 2
+[dependency]
+ aiml = {version = ">=3.1.0 <3.2.0", installer = "conan", prerelease = true}
+ base_sdk = {version = "2026.12.0", installer = "conan", type = "sdk"}
+
+[engine]
+  conan-repos = [
+    "https://artifactory.silabs.net/artifactory/api/conan/silabs-conan-production",
+    "https://artifactory.silabs.net/artifactory/api/conan/mlsw-conan-sqa",
+    "https://artifactory.silabs.net/artifactory/api/conan/mlsw-conan-dev",
+    "https://conan.silabs.net"
+  ]

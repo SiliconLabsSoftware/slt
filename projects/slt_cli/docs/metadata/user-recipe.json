@@ -1,0 +1,4 @@
+{
+    "Description": "user made recipe"
+    "Packages":  [ "studio-v6-core", "gsdk-git", "na"]
+}

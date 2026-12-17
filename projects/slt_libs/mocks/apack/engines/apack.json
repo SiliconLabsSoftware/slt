@@ -1,0 +1,78 @@
+{
+  "id": "test_apack",
+  "label": "Test apack",
+  "description": "Test apack to emulate SLT Installer Engines.",
+  "featureLevel": 1,
+  "requiredFeatureLevel": "apack.core:1",
+  "path": [
+    "."
+  ],
+  "option": {
+    "log": {
+      "name": "Enable log",
+      "description": "Turns on the complete logging of traffic into a silink_<PID>.log file.",
+      "type": "boolean",
+      "default": "false"
+    },
+    "pollDelay": {
+      "name": "EMUCOM Polling Delay (uSec)",
+      "description": "Sets the polling delay in microseconds, for how regularly the EMUCOM port is polled for data.",
+      "type": "integer",
+      "default": "5000"
+    }
+  },
+  "executable": {
+    "test_apack:linux.x86_64": {
+      "exe": "test_apack",
+      "optional": true
+    },
+    "test_apack:win32.x86_64": {
+      "exe": "test_apack.exe",
+      "optional": true,
+      "lib": [
+        "JLinkARM.dll",
+        "emdll0.dll",
+        "libapack.dll"
+      ]
+    },
+    "test_apack:macosx.x86_64": {
+      "exe": "test_apack",
+      "optional": true
+    }
+  },
+  "ui": {
+    "launchItem:mcu.arm.e.*32.*,mcu.8051.efm8.*,mcu.arm.wfm.si917.*": {
+      "category": "tools",
+      "icon": "icon.png",
+      "label": "label",
+      "launchUiFunction": "launchUiFn",
+      "id": "test_apack",
+      "toolTip": "tooltip-1"
+    },
+    "launchItem:.*": {
+      "category": "tools",
+      "icon": "icon.png",
+      "label": "label-2",
+      "launchUiFunction": "launchUiFn",
+      "id": "test_apack-2",
+      "toolTip": "tooltip-2"
+    }
+  },
+  "function": {
+    "list": {
+      "cmd": "$(test_apack) list [ --sites ${sites} ]"
+    },
+    "check": {
+      "cmd": "$(test_apack) check ( --id ${id} )"
+    },
+    "install": {
+      "cmd": "$(test_apack) install [ --id ${id} ] [ --path ${path} ]"
+    },
+    "test": {
+      "cmd": "$(test_apack) --apack ${external?extflash:flash} ${external?write:} ( --serialno ${sn} | --ip ${addr} ) [ --tif ${tif} ] [ --address ${start}] [ ${run?:--halt} ] [ ${erasemode==full?--masserase:} ] [ --speed ${jlinkspeedkhz} ] [ -d ${part} ] [ --tokengroup znet --tokenfile ${encryptionKey} ] [ --tokenfile ${signingKey} ] ${file} [ ${bootImage} ]"
+    },
+    "launchUiFn": {
+      "cmd": "$(test_apack)"
+    }
+  }
+}

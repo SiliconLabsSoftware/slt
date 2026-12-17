@@ -1,0 +1,16 @@
+#comment - 1
+
+include = [
+  "autogen\\pkg_02.slconf",           #test comment -2
+  "autogen\\pkg.slconf"
+  "autogen\\pkg_01.slconf",
+]
+
+
+[slc]
+sdk-package-path = [
+  "C:\\Users\\egbaykov\\.silabs\\slt\\installs\\conan\\p\\platf9b098fc55da16\\p"   # platform_common/0.0.4
+]
+
+
+#comment - 3

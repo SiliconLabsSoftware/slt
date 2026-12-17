@@ -1,0 +1,8 @@
+# Version defaults to "0" if not defined
+version = "0"
+ 
+ 
+[dependency]
+platform = {version = "0.0.3", installer = "conan", prerelease = true}
+slc_cli="~"
+gcc-arm-none-eabi = { version = "12.2.rel1", user="silabs"}

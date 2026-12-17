@@ -1,0 +1,18 @@
+//made manually
+{
+    "Id": "zigbee",
+    "Decsription" : "Zigbee technology package",
+    "Packages":
+    [
+        {
+            "Id": "conan-id",
+            "version": "X.Y.Z"
+        },
+        {
+            "Id": "p2-id",
+        },
+        {
+            "Id": "p2-id",
+        },
+    ]
+}

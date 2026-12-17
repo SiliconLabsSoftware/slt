@@ -1,0 +1,21 @@
+{
+  "id": "main",
+  "description": "Main distribution site",
+  "featureLevel": 0,
+  "sites": [
+    {
+      "id": "sdm",
+      "description": "Simplicity Device Manager Site",
+      "featureLevel": 0,
+      "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/site.json",
+      "availability": "public"
+    },
+    {
+      "id": "slt",
+      "description": "SLT Site",
+      "featureLevel": 0,
+      "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/slt-site.json",
+      "availability": "public"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+1.1
+    Update 'slt uninstall' command logic
+    Fixes for 'slt install' command
+    Fixes for 'slt localte' command
+    Add 'slt download' command
+    Update 'slt manifest' command
+    Add additional logic to 'slt install' command
+    Add UNC support for Windows
+    Update logic for Conan Engine initialization
+    Fix for SLT initialization
+
+1.2
+    Add support for LLVM compiler settings from recipe file
+    Add 'slt register' command
+    Various fixes for 'slt install' command
+    'slt install' command logic update
+    Fix issues in adapter pack logic
+    Add user input validation
+    Fix issue in archive packages installation flow
+    Add post-install hook feature
+    Add support for Conan Editable packages
+    Improve Error messages for 'slt install' command
+    Add 'slt log export' command
+    Fix issue in Conan Engine config files update
+    Go lang version update
+    Remove preferred CLI logic
+    Add HW DB support
+    Fix for 'slt locate --slconf' command
+    Uninstall command logic update
+    Add SLT Extensible Command line feature
+    Fix for 'slt uninstall' command
+    Add SDK creation feature
+    Fix for shortcuts on Mac OS
+    Fix for assets downloading
+    'slt locate' command update
+    'slt list' command update
+    Group the `slt list` output by package type
+1.3
+    Add lock-file installation workflow
+    Add release stream support
+    Add application shortcut management
+    Add support for managing multiple SLT installation locations
+    Fix some inconsistencies in the package version sorting between conan and SLT
+    'slt download' accepts multiple packages in one call
+    Bug fix: find latest release or prerelease package version during install when no package version specified
+    Dependencies command: by default resolve the latest release version only
+    Dependencies command: include prereleases when '|prerelease' is specified (e.g. aiml|prerelease)
+    Do not split args on commas in `apack run`
+    Fix bug where SLT does not set channel for duplicated versions
+    Correctly support spaces in conditional apack parameters
+    Conan Engine - List cmd - Include Packages With And Without Channels
+    Fix potential issues with 'slt list' showing incomplete data with no error message
+    `slt list <id> --versions` now sorts versions correctly
+    `slt launch --list` text output aligns launchId, packageId, packageVersion, label, and packagePath into shared columns.
+    Preserve site.json shortcutConfigs in generated archive-manifest.json files.
+    Enhance slt lock create with release-stream-aware dependency resolution
+    Enhance slt lock update with release-stream-aware resolution and full-reference dry-run changes
+    Fixed `slt install` of group packages such as `slc-cli` installing into an unversioned folder when their dependencies were already installed.
+    Fix repeated archive installs dropping package metadata and subpackage relationships
+    Preserve cached manifests and remote definitions when a manifest refresh fails
+    Update third-party dependencies to address known vulnerabilities
+1.4
+    Fix some cases where conan errors were not correctly presented when there are version conflicts
+    Preserve line breaks in error messages when --json is used
+    Conan Engine - derive CONAN_HOME directory path from conan_engine executable file in SLT installation directory.
+    Package Manager now displays and copies the install path for launchable applications.

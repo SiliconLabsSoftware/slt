@@ -1,0 +1,36 @@
+//made manually
+{
+    "Id": "sdm-recipe",
+    "Tag": "recipe",
+    "Decsription" : "SDM recipe",
+    "Type": "pre-installed",
+    "Packages":
+    [
+        {
+            "Id": "sdm-service",
+            "Required": "required"
+        },
+        {
+            "Id": "sdm-cli",
+            "Required": "recommended"
+        },
+        {
+            "Id": "sdm-ui",
+            "Required": "optional"
+        },
+        {
+            "Id": "sdm-shrike",
+            "Required": "optional"
+        },
+        {
+            "Id": "commander",
+            "Required": "required"
+        },
+        {
+            "Id": "adapter-firmware",
+            "Required": "required"
+        }
+    ]
+}
+
+

@@ -1,0 +1,18 @@
+---
+description: Update the dev note in the same change as the behavior it describes
+alwaysApply: true
+---
+
+# Behavior notes stay with the code
+
+When a change in `slt_cli`, `slt_core`, `slt_libs`, or `slt_engines` changes user-visible behavior, an stderr or stdout message, or an invariant that is easy to miss, update the dev note in the same change.
+
+- Bug-fix invariant: add or update a note under `projects/slt_cli/docs/dev/fixes/` and a row in `fixes.md`.
+- Behavior area: add or update the note linked from `features.md`. If you add a new note, add its row too.
+- A plan for that change includes the doc update as its own step. Do not treat the plan as finished while the note still describes the old behavior.
+- Leave the docs alone when the change does not alter behavior, messages, or an invariant.
+- Add a changlog line to the changelog for user visible changes. The user must explicitly sign off on this message.
+
+```markdown
+| A failed manifest refresh must keep an already downloaded manifest and print the matching stderr line. | [manifest-refresh-cache.md](fixes/manifest-refresh-cache.md) |
+```

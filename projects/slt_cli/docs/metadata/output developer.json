@@ -1,0 +1,220 @@
+{
+    "Id": "developer-recipe"
+    "Description" : "Developer Recipe",
+    "Type": "predefined",
+    "Required":
+    [
+        {
+            "Id": "sdk-explorer",
+            "Label": "SDK Explorer",
+            "Description": "Blah",
+            "Version": "X.Y.Z",
+            "Content":
+            [
+                {
+                    "Id": "sdm-service",
+                    "Label": "Simplicity Device Manager Service",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                },
+                {
+                    "Id": "Commander",
+                    "Label": "Commander Suite",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                },
+                {
+                    "Id": "core-1",
+                    "Label": "Core pkg 1",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-backend"
+                },
+                {
+                    "Id": "core-2",
+                    "Label": "Core pkg 2",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-backend"
+                },
+                {
+                    "Id": "sts-1",
+                    "Label": "STS pkg 1",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-ui"
+                },
+                
+                {
+                    "Id": "sts-2",
+                    "Label": "STS pkg 2",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-ui"
+                }
+            ]
+        },
+        {
+            "Id": "slc-config-tools",
+            "Label": "SLC Config Tools",
+            "Description": "Blah",
+            "Version": "X.Y.Z",
+            "Content":
+            [
+                {
+                    "Id": "Commander",
+                    "Label": "Commander Suite",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                },
+                {
+                    "Id": "core-3",
+                    "Label": "Core pkg 1",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-backend"
+                },
+                {
+                    "Id": "core-5",
+                    "Label": "Core pkg 2",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-backend"
+                },
+                {
+                    "Id": "sts-1",
+                    "Label": "STS pkg 1",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-ui"
+                },
+                {
+                    "Id": "sts-2",
+                    "Label": "STS pkg 2",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-ui"
+                }
+            ]
+        },
+    ],
+    "Recommended": 
+    [
+        {
+            "Id": "gsdk-git",
+            "Label": "Gecko SDK github monorepo",
+            "Description": "Blah",
+            "Version": "X.Y.Z"
+        }
+    ]
+}
+
+{
+    "Id": "developer-recipe"
+    "Description" : "Developer Recipe",
+    "Type": "predefined",
+    "Required":
+    [
+        {
+            "Id": "sdk-explorer",
+            "Label": "SDK Explorer",
+            "Description": "Blah",
+            "Version": "X.Y.Z",
+            "Content":
+            [
+                {
+                    "Id": "sdm-service",
+                    "Label": "Simplicity Device Manager Service",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                },
+                {
+                    "Id": "Commander",
+                    "Label": "Commander Suite",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                },
+                {
+                    "Id": "core-1",
+                    "Label": "Core pkg 1",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-backend"
+                },
+                {
+                    "Id": "core-2",
+                    "Label": "Core pkg 2",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-backend"
+                },
+                {
+                    "Id": "sts-1",
+                    "Label": "STS pkg 1",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-ui"
+                },
+                {
+                    "Id": "sts-2",
+                    "Label": "STS pkg 2",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-ui"
+                }
+            ]
+        },
+        {
+            "Id": "slc-config-tools",
+            "Label": "SLC Config Tools",
+            "Description": "Blah",
+            "Version": "X.Y.Z",
+            "Content":
+            [
+                {
+                    "Id": "Commander",
+                    "Label": "Commander Suite",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                },
+                {
+                    "Id": "core-3",
+                    "Label": "Core pkg 1",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-backend"
+                },
+                {
+                    "Id": "core-5",
+                    "Label": "Core pkg 2",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-backend"
+                },
+                {
+                    "Id": "sts-1",
+                    "Label": "STS pkg 1",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-ui"
+                },
+                {
+                    "Id": "sts-2",
+                    "Label": "STS pkg 2",
+                    "Description": "blah",
+                    "Version" : "X.Y.Z",
+                    "Install-type": "v6-ui"
+                }
+            ]
+        },
+    ],
+    "Recommended": 
+    [
+        {
+            "Id": "gsdk-git",
+            "Label": "Gecko SDK github monorepo",
+            "Description": "Blah",
+            "Version": "X.Y.Z"
+        }
+    ]
+}

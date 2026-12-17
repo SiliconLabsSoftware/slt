@@ -1,0 +1,21 @@
+{
+    "Id": "gecko-sdk",
+    "Label": "Gecko SDK github monorepo",
+    "Description": "Blah",
+    "Version": "X.Y.Z",
+    "Recommended":
+    [
+        {
+            "Label": "Matter extension",
+            "Id": "matter-extension",
+            "Description": "Blah",
+            "Version": "X.Y.Z"
+        },
+        {
+            "Label": "Wisun extension",
+            "Id": "wisun-extension",
+            "Description": "Blah",
+            "Version": "X.Y.Z"
+        }
+    ]
+}

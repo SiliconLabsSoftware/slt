@@ -1,0 +1,30 @@
+{
+    "Id": "gecko-sdk",
+    "Label": "Gecko SDK - 32-bit and Wireless MCUs",
+    "Description": "Silicon Labs Gecko SDK, GitHub based",
+    "Installer-type": "gsdk-monorepo",
+    "Sites": [ "https://github.com/SiliconLabs/gecko_sdk.git" ],
+    "Content": 
+    {
+        {
+            "Version": "X.Y.Z",
+            "Packages": 
+            [
+                {
+                    "Id": "matter-extension",
+                    "Label": "Matter Extension",
+                    "Description": "Blah",
+                    "Version": "X.Y.Z",
+                    "Install-type": "gsdk"
+                },
+                {
+                    "Id": "wisun-extension",
+                    "Label": "Wisun Extension",
+                    "Description": "Blah",
+                    "Version": "X.Y.Z",
+                    "Install-type": "gsdk"
+                }
+            ]
+        }
+    }
+}

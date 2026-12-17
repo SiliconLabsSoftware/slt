@@ -1,0 +1,11 @@
+version = 2
+
+[dependency]
+platform_everest_internal = {version = "1.1.0", installer = "conan", prerelease = true, user = "silabs", channel = "everest-bringup", force = true}
+
+[engine]
+  conan-repos = [
+    "https://artifactory.silabs.net/artifactory/api/conan/platform-mcu-conan-ci",
+    "https://artifactory.silabs.net/artifactory/api/conan/platform-mcu-conan-dev",
+    "https://artifactory.silabs.net/artifactory/api/conan/silabs-conan-production"
+  ]

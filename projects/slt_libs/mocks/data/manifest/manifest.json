@@ -1,0 +1,817 @@
+[
+    {
+        "id": "sdm",
+        "installerType": "archive",
+        "packageType": "tools",
+        "label": "Simplicity Device Manager",
+        "version": "0.99.20",
+        "sltPropertyMap": {
+            "releaseStream": "2026-12"
+        },
+        "dependencies": [
+            {
+                "id": "sdm-cli",
+                "version": "0.99.20"
+            },
+            {
+                "id": "sdm-service",
+                "version": "0.99.20"
+            },
+            {
+                "id": "sdm-ui",
+                "version": "0.99.20"
+            },
+            {
+                "id": "sdm-meta",
+                "version": "0.99.20"
+            },
+            {
+                "id": "commander",
+                "version": "1.16.5"
+            }
+        ],
+        "archives": [
+            {
+                "os": "*",
+                "arch": "*",
+                "url": "*",
+                "forceClean": true
+            }
+        ]
+    },
+    {
+        "id": "commander",
+        "installerType": "archive",
+        "packageType": "tools",
+        "label": "Simplicity Commander",
+        "version": "1.16.5",
+        "archives": [
+            {
+                "os": "windows",
+                "arch": "amd64",
+                "dir": "commander",
+                "content": "apack.json",
+                "build": "1567",
+                "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p5/Commander_win32_x64_1v16p5b1567.zip"
+            },
+            {
+                "os": "windows",
+                "arch": "arm64",
+                "dir": "commander",
+                "content": "apack.json",
+                "build": "1567",
+                "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p5/Commander_win32_x64_1v16p5b1567.zip"
+            },
+            {
+                "os": "linux",
+                "arch": "amd64",
+                "dir": "commander",
+                "content": "apack.json",
+                "build": "1567",
+                "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p5/Commander_linux_x86_64_1v16p5b1567.tar.bz"
+            },
+            {
+                "os": "linux",
+                "arch": "arm64",
+                "dir": "commander",
+                "content": "apack.json",
+                "build": "1567",
+                "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p5/Commander_linux_aarch64_1v16p5b1567.tar.bz"
+            },
+            {
+                "os": "darwin",
+                "arch": "amd64",
+                "dir": "commander",
+                "content": "Contents/Resources/apack.json",
+                "build": "1567",
+                "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p5/Commander_osx_1v16p5b1567.zip"
+            },
+            {
+                "os": "darwin",
+                "arch": "arm64",
+                "dir": "commander",
+                "content": "Contents/Resources/apack.json",
+                "build": "1567",
+                "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p5/Commander_osx_1v16p5b1567.zip"
+            }
+        ],
+        "shortcutConfigs": {
+            "configs": [
+                {
+                    "os": "darwin",
+                    "targetPath": "",
+                    "locations": [
+                        "userAppDir"
+                    ],
+                    "iconPath": "Resources/Commander.icns"
+                },
+                {
+                    "os": "linux",
+                    "targetPath": "commander",
+                    "label": "Simplicity Commander",
+                    "locations": [
+                        "userLocalAppVirtualDir"
+                    ],
+                    "iconPath": "icons/commander256.png"
+                },
+                {
+                    "os": "linux",
+                    "targetPath": "MultiCommander",
+                    "label": "MultiCommander",
+                    "locations": [
+                        "userLocalAppVirtualDir"
+                    ],
+                    "iconPath": "icons/MultiCommander256.png"
+                },
+                {
+                    "os": "windows",
+                    "targetPath": "commander.exe",
+                    "label": "Simplicity Commander",
+                    "locations": [
+                        "startMenu"
+                    ]
+                },
+                {
+                    "os": "windows",
+                    "targetPath": "MultiCommander.exe",
+                    "label": "MultiCommander",
+                    "locations": [
+                        "startMenu"
+                    ]
+                }
+            ]
+        }
+    },
+    {
+        "id": "sdm-cli",
+        "installerType": "archive",
+        "packageType": "tools",
+        "label": "Simplicity Device Manager Command Line",
+        "version": "0.99.20",
+        "subPackage": true,
+        "sltPropertyMap": {
+           "releaseNotesUrl": "release-notes-url",
+           "releaseStream": "2025-6-1"
+          },
+        "compatibleVersion": "1.2.3",
+        "archives": [
+            {
+                "os": "windows",
+                "arch": "amd64",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-cli-0.99.20-20240301-windows-x64.zip",
+                "dir": "sdm-0.99.20-20240301-windows-x64",
+                "content": "sdm.exe",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "sdm-cli-0.99.20-20240301-windows-x64.zip",
+                "readmeUrl": "_get_started.html"
+            },
+            {
+                "os": "windows",
+                "arch": "arm64",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-cli-0.99.20-20240301-windows-arm64.zip",
+                "dir": "sdm-0.99.20-20240301-windows-arm64",
+                "content": "sdm.exe",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "sdm-cli-0.99.20-20240301-windows-arm64.zip",
+                "readmeUrl": "_get_started.html"
+            },
+            {
+                "os": "linux",
+                "arch": "amd64",
+                "dir": "sdm-0.99.20-20240301-linux-x64",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-cli-0.99.20-20240301-linux-x64.zip",
+                "content": "sdm",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "sdm-cli-0.99.20-20240301-linux-x64.zip",
+                "readmeUrl": "_get_started.html"
+            },
+            {
+                "os": "linux",
+                "arch": "arm64",
+                "dir": "sdm-0.99.20-20240301-linux-arm64",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-cli-0.99.20-20240301-linux-arm64.zip",
+                "content": "sdm",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "sdm-cli-0.99.20-20240301-linux-arm64.zip",
+                "readmeUrl": "_get_started.html"
+            },
+            {
+                "os": "darwin",
+                "arch": "amd64",
+                "dir": "sdm-0.99.20-20240301-darwin-x64",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-cli-0.99.20-20240301-darwin-x64.zip",
+                "content": "sdm",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "sdm-cli-0.99.20-20240301-darwin-x64.zip",
+                "readmeUrl": "_get_started.html"
+            },
+            {
+                "os": "darwin",
+                "dir": "sdm-0.99.20-20240301-darwin-arm64",
+                "arch": "arm64",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-cli-0.99.20-20240301-darwin-arm64.zip",
+                "content": "sdm",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "sdm-cli-0.99.20-20240301-darwin-arm64.zip",
+                "readmeUrl": "_get_started.html"
+            }
+        ]
+    },
+    {
+        "id": "sdm-service",
+        "installerType": "archive",
+        "packageType": "tools",
+        "label": "Simplicity Device Manager Service",
+        "version": "0.99.20",
+        "subPackage": true,
+        "archives": [
+            {
+                "os": "windows",
+                "arch": "amd64",
+                "dir": "sdm-0.99.20-20240301-windows-x64",
+                "content": "sdm-service.exe",
+                "version": "0.99.20",
+                "build": "20240301",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-service-0.99.20-20240301-windows-x64.zip"
+            },
+            {
+                "os": "windows",
+                "arch": "arm64",
+                "dir": "sdm-0.99.20-20240301-windows-arm64",
+                "content": "sdm-service.exe",
+                "version": "0.99.20",
+                "build": "20240301",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-service-0.99.20-20240301-windows-arm64.zip"
+            },
+            {
+                "os": "linux",
+                "arch": "amd64",
+                "dir": "sdm-0.99.20-20240301-linux-x64",
+                "content": "sdm-service",
+                "version": "0.99.20",
+                "build": "20240301",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-service-0.99.20-20240301-linux-x64.zip"
+            },
+            {
+                "os": "linux",
+                "arch": "arm64",
+                "dir": "sdm-0.99.20-20240301-linux-arm64",
+                "content": "sdm-service",
+                "version": "0.99.20",
+                "build": "20240301",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-service-0.99.20-20240301-linux-arm64.zip"
+            },
+            {
+                "os": "darwin",
+                "arch": "amd64",
+                "dir": "sdm-0.99.20-20240301-darwin-x64",
+                "content": "sdm-service",
+                "version": "0.99.20",
+                "build": "20240301",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-service-0.99.20-20240301-darwin-x64.zip"
+            },
+            {
+                "os": "darwin",
+                "arch": "arm64",
+                "dir": "sdm-0.99.20-20240301-darwin-arm64",
+                "content": "sdm-service",
+                "version": "0.99.20",
+                "build": "20240301",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-service-0.99.20-20240301-darwin-arm64.zip"
+            }
+        ]
+    },
+    {
+        "id": "sdm-ui",
+        "installerType": "archive",
+        "packageType": "tools",
+        "label": "Simplicity Device Manager UI",
+        "version": "0.99.20",
+        "subPackage": true,
+        "archives": [
+            {
+                "os": "windows",
+                "arch": "amd64",
+                "dir": "sdm-0.99.20-20240301-windows-x64",
+                "content": "simplicity-device-manager",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "sdm-ui-0.99.20-20240301-windows-x64.zip",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-ui-0.99.20-20240301-windows-x64.zip"
+            },
+            {
+                "os": "windows",
+                "arch": "arm64",
+                "dir": "sdm-0.99.20-20240301-windows-arm64",
+                "content": "simplicity-device-manager",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "sdm-ui-0.99.20-20240301-windows-arm64.zip",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-ui-0.99.20-20240301-windows-arm64.zip"
+            },
+            {
+                "os": "linux",
+                "arch": "amd64",
+                "dir": "sdm-0.99.20-20240301-linux-x64",
+                "content": "simplicity-device-manager",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "sdm-ui-0.99.20-20240301-linux-x64.zip",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-ui-0.99.20-20240301-linux-x64.zip"
+            },
+            {
+                "os": "linux",
+                "arch": "arm64",
+                "dir": "sdm-0.99.20-20240301-linux-arm64",
+                "content": "simplicity-device-manager",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "sdm-ui-0.99.20-20240301-linux-arm64.zip",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-ui-0.99.20-20240301-linux-arm64.zip"
+            },
+            {
+                "os": "darwin",
+                "arch": "amd64",
+                "dir": "sdm-0.99.20-20240301-darwin-x64",
+                "content": "simplicity-device-manager",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "sdm-ui-0.99.20-20240301-darwin-x64.zip",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-ui-0.99.20-20240301-darwin-x64.zip"
+            },
+            {
+                "os": "darwin",
+                "arch": "arm64",
+                "dir": "sdm-0.99.20-20240301-darwin-arm64",
+                "content": "simplicity-device-manager",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "sdm-ui-0.99.20-20240301-darwin-arm64.zip",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-ui-0.99.20-20240301-darwin-arm64.zip"
+            }
+        ],
+        "shortcutConfigs": {
+            "configs": [
+                {
+                    "os": "darwin",
+                    "targetPath": "simplicity-device-manager/Simplicity Device Manager.app",
+                    "locations": [
+                        "userAppDir"
+                    ],
+                    "iconPath": "icon.png"
+                },
+                {
+                    "os": "linux",
+                    "targetPath": "simplicity-device-manager/sdm-gui",
+                    "locations": [
+                        "userLocalAppVirtualDir"
+                    ],
+                    "iconPath": "icon.png"
+                },
+                {
+                    "os": "windows",
+                    "targetPath": "simplicity-device-manager/sdm-gui.exe",
+                    "locations": [
+                        "startMenu"
+                    ],
+                    "iconPath": "simplicity-device-manager/resources/app/img/wing.png"
+                }
+            ]
+        }
+    },
+    {
+        "id": "sdm-shrike",
+        "installerType": "archive",
+        "packageType": "tools",
+        "label": "Shrike Test Adapter",
+        "version": "0.99.20",
+        "archives": [
+            {
+                "os": "windows",
+                "arch": "amd64",
+                "dir": "sdm-0.99.20-20240301-windows-x64",
+                "content": "shrike.exe",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "shrike-0.99.20-20240301-windows-x64.zip",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/shrike-0.99.20-20240301-windows-x64.zip"
+            },
+            {
+                "os": "windows",
+                "arch": "arm64",
+                "dir": "sdm-0.99.20-20240301-windows-arm64",
+                "content": "shrike.exe",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "shrike-0.99.20-20240301-windows-arm64.zip",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/shrike-0.99.20-20240301-windows-arm64.zip"
+            },
+            {
+                "os": "linux",
+                "arch": "amd64",
+                "dir": "sdm-0.99.20-20240301-linux-x64",
+                "content": "shrike",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "shrike-0.99.20-20240301-linux-x64.zip",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/shrike-0.99.20-20240301-linux-x64.zip"
+            },
+            {
+                "os": "linux",
+                "arch": "arm64",
+                "dir": "sdm-0.99.20-20240301-linux-arm64",
+                "content": "shrike",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "shrike-0.99.20-20240301-linux-arm64.zip",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/shrike-0.99.20-20240301-linux-arm64.zip"
+            },
+            {
+                "os": "darwin",
+                "arch": "amd64",
+                "dir": "sdm-0.99.20-20240301-darwin-x64",
+                "content": "shrike",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "shrike-0.99.20-20240301-darwin-x64.zip",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/shrike-0.99.20-20240301-darwin-x64.zip"
+            },
+            {
+                "os": "darwin",
+                "arch": "arm64",
+                "dir": "sdm-0.99.20-20240301-darwin-arm64",
+                "content": "shrike",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "shrike-0.99.20-20240301-darwin-arm64.zip",
+                "readmeUrl": "_get_started.html",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/shrike-0.99.20-20240301-darwin-arm64.zip"
+            }
+        ]
+    },
+    {
+        "id": "sdm-meta",
+        "installerType": "archive",
+        "packageType": "tools",
+        "label": "Simplicity Device Manager Metadata",
+        "version": "0.99.20",
+        "subPackage": true,
+        "archives": [
+            {
+                "dir": "sdm-0.99.20-20240301",
+                "content": "meta/hardware.json",
+                "version": "0.99.20",
+                "build": "20240301",
+                "url": "sdm-meta-0.99.20-20240301.zip",
+                "readmeUrl": "_get_started.html",
+                "os": "*",
+                "arch": "*",
+                "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-meta-0.99.20-20240301.zip"
+            }
+        ]
+    },
+    {
+        "id": "slt-cli",
+        "installerType": "archive",
+        "packageType": "tools",
+        "label": "SLT CLI",
+        "version": "0.0.2",
+        "archives": [
+            {
+                "os": "windows",
+                "arch": "amd64",
+                "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/master/0.0.2/slt-cli-0.0.2-windows-x64.zip"
+            },
+            {
+                "os": "linux",
+                "arch": "amd64",
+                "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/master/0.0.2/slt-cli-0.0.2-linux-x64.zip"
+            },
+            {
+                "os": "darwin",
+                "arch": "amd64",
+                "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/master/0.0.2/slt-cli-0.0.2-mac-x64.zip"
+            },
+            {
+                "os": "darwin",
+                "arch": "arm64",
+                "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/master/0.0.2/slt-cli-0.0.2-mac-x64.zip"
+            }
+        ]
+    },
+    {
+        "id": "slt-cli",
+        "installerType": "archive",
+        "packageType": "tools",
+        "label": "SLT CLI",
+        "version": "0.0.3",
+        "archives": [
+            {
+                "os": "windows",
+                "arch": "amd64",
+                "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/master/0.0.3/slt-cli-0.0.3-windows-x64.zip"
+            },
+            {
+                "os": "linux",
+                "arch": "amd64",
+                "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/master/0.0.2/slt-cli-0.0.3-linux-x64.zip"
+            },
+            {
+                "os": "darwin",
+                "arch": "amd64",
+                "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/master/0.0.3/slt-cli-0.0.2-mac-x64.zip"
+            },
+            {
+                "os": "darwin",
+                "arch": "arm64",
+                "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/master/0.0.3/slt-cli-0.0.2-mac-x64.zip"
+            }
+        ]
+    },
+    {
+        "id": "zigbee",
+        "installerType": "conan",
+        "packageType": "tools",
+        "label": "Zigbee technology package",
+        "version": "3.2.1-include-prerelease",
+        "conanRef": "zigbee/[\u003e1 \u003c2.0 || ^3.2,include_prerelease]@silabs",
+        "conanUser": "silabs",
+        "sltPropertyMap": {
+            "releaseStream": "2027-6"
+        }
+    },
+    {
+        "id": "slc_cli",
+        "installerType": "conan",
+        "packageType": "tools",
+        "label": "SLC CLI",
+        "version": "5.8.1-1",
+        "conanRef": "slc_cli/5.8.0.0@silabs/slt-demo",
+        "conanUser": "silabs",
+        "conanChannel": "slt-demo",
+        "sltPropertyMap": {
+            "releaseStream": "   "
+        }
+    },
+    {
+        "id": "slc_cli",
+        "installerType": "conan",
+        "packageType": "tools",
+        "label": "SLC CLI",
+        "version": "5.7.3-1",
+        "conanRef": "slc_cli/5.7.3.0@silabs/slt-demo",
+        "conanUser": "silabs",
+        "conanChannel": "slt-demo",
+        "sltPropertyMap": {
+            "releaseStream": ""
+        }
+    },
+    {
+        "id": "matter",
+        "installerType": "conan",
+        "packageType": "sdk",
+        "label": "Matter Extension",
+        "conanRef": "matter",
+        "version": "1.2.3",
+        "sltPropertyMap": {
+            "releaseStream": "2026-12"
+        }
+    },
+    {
+        "id": "com.silabs.ss.tool.launcher",
+        "installerType": "p2",
+        "packageType": "tools",
+        "label": "sdk explorer",
+        "description": "blah",
+        "version": "1.2.3",
+        "targetLayout": "v6-backend",
+        "dependencies": [
+            {
+                "id": "com.silabs.ss.ui.feature",
+                "packageType": "tools",
+                "version": "1.2.3"
+            },
+            {
+                "id": "sdm",
+                "packageType": "tools",
+                "version": "1.2.3"
+            },
+            {
+                "id": "commander",
+                "packageType": "tools",
+                "version": "1.2.3"
+            }
+        ]
+    },
+    {
+        "id": "com.silabs.ss.ui.feature",
+        "installerType": "p2",
+        "packageType": "tools",
+        "label": "some ui feature",
+        "version": "1.2.3",
+        "targetLayout": "v6-ui"
+    },
+    {
+        "id": "com.silabs.ss.backend.new.feature",
+        "installerType": "p2",
+        "packageType": "tools",
+        "label": "some new user selectable backend feature",
+        "version": "1.2.3",
+        "targetLayout": "v6-backend"
+    },
+    {
+        "id": "com.silabs.ss.backend.new.feature",
+        "installerType": "p2",
+        "packageType": "tools",
+        "label": "some new user selectable backend feature",
+        "version": "3.4.5",
+        "targetLayout": "v6-backend"
+    },
+    {
+        "id": "com.silabs.ss.ui.new.feature",
+        "installerType": "p2",
+        "packageType": "tools",
+        "label": "some new user selectable ui feature",
+        "version": "1.2.3",
+        "targetLayout": "v6-ui",
+	"compatibleVersion": "1.2.3"
+    },
+    {
+        "id": "git-repo",
+        "installerType": "git",
+        "packageType": "sdk",
+        "label": "some git feature",
+        "version": "1.2.3",
+        "gitRepo": "git-repo",
+        "sltPropertyMap": {
+            "releaseStream": "2025-6-1"
+        }
+    },
+    {
+        "id": "systemPkg",
+        "installerType": "archive",
+        "packageType": "system",
+        "label": "some system pkg",
+        "version": "1.2.3",
+        "archives": [
+            {
+                "os": "windows",
+                "arch": "amd64",
+                "url": "url-win-amd64"
+            },
+            {
+                "os": "windows",
+                "arch": "arm64",
+                "url": "url-win-arm64"
+            },
+            {
+                "os": "linux",
+                "arch": "amd64",
+                "url": "url-lin-amd64"
+            },
+            {
+                "os": "linux",
+                "arch": "arm64",
+                "url": "url-lin-arm64"
+            },
+            {
+                "os": "darwin",
+                "arch": "amd64",
+                "url": "url-mac-amd64"
+            },
+            {
+                "os": "darwin",
+                "arch": "arm64",
+                "url": "url-mac-arm64"
+            }
+        ]
+    },
+    {
+        "id": "conan",
+        "installerType": "archive",
+        "version": "0.0.3-146",
+        "archives": [
+            {
+            "os": "windows",
+            "arch": "amd64",
+            "url": "conan_engine-url"
+            },
+            {
+            "os": "linux",
+            "arch": "amd64",
+            "url": "conan_engine-url"
+            },
+            {
+            "os": "darwin",
+            "arch": "arm64",
+            "url": "conan_engine-url"
+            },
+            {
+            "os": "darwin",
+            "arch": "amd64",
+            "url": "conan_engine-url"
+            }
+        ],
+        "packageType": "system"
+    },
+     {
+      "id": "slc_cli",
+      "installerType": "archive",
+      "label": "SLC CLI Base Package",
+      "description": "SLC CLI Base packages",
+      "version": "6.0.9",
+      "dependencies": [
+       {
+        "id": "java21",
+        "version": "21.0.5"
+       }
+      ],
+      "archives": [
+       {
+        "os": "windows",
+        "arch": "amd64",
+        "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/sbs_artifacts/develop/v6/1813_202507032000/uc_cli/slc-cli.win32.win32.x86_64.zip"
+       },
+       {
+        "os": "linux",
+        "arch": "amd64",
+        "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/sbs_artifacts/develop/v6/1813_202507032000/uc_cli/slc-cli.linux.gtk.x86_64.zip"
+       },
+       {
+        "os": "linux",
+        "arch": "arm64",
+        "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/sbs_artifacts/develop/v6/1813_202507032000/uc_cli/slc-cli.linux.gtk.aarch64.zip"
+       },
+       {
+        "os": "darwin",
+        "arch": "arm64",
+        "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/sbs_artifacts/develop/v6/1813_202507032000/uc_cli/slc-cli.macosx.cocoa.aarch64.zip"
+       },
+       {
+        "os": "darwin",
+        "arch": "amd64",
+        "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/sbs_artifacts/develop/v6/1813_202507032000/uc_cli/slc-cli.macosx.cocoa.x86_64.zip"
+       }
+      ],
+      "packageType": "tools"
+     },
+      {
+      "id": "java21",
+      "installerType": "archive",
+      "label": "Base java21 Package",
+      "description": "SLC CLI Base packages",
+      "version": "21.0.5",
+      "archives": [
+       {
+        "os": "windows",
+        "arch": "amd64",
+        "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/java21/win32-x86_64.zip"
+       },
+       {
+        "os": "linux",
+        "arch": "amd64",
+        "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/java21/linux-x86_64.zip"
+       },
+       {
+        "os": "linux",
+        "arch": "arm64",
+        "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/java21/linux-aarch64.zip"
+       },
+       {
+        "os": "darwin",
+        "arch": "arm64",
+        "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/java21/macosx-aarch64.zip"
+       },
+       {
+        "os": "darwin",
+        "arch": "amd64",
+        "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-production/java21/macosx-x86_64.zip"
+       }
+      ],
+      "packageType": "software",
+      "subPackage": true
+     }
+]

@@ -1,0 +1,114 @@
+{
+  "cmake": [
+    {
+      "version": "3.27.6",
+      "path": "C:/ts_rel_5/SimplicityStudio-6/sts_back_end/developer/adapter_packs/cmake/bin/cmake.exe"
+    },
+    {
+      "version": "3.27.6",
+      "path": "C:/ts_788/SimplicityStudio-6/sts_back_end/developer/adapter_packs/cmake/bin/cmake.exe"
+    },
+    {
+      "version": "3.27.6",
+      "path": "C:/ts_lite/SimplicityStudio-6/sts_back_end/developer/adapter_packs/cmake/bin/cmake.exe"
+    }
+  ],
+  "commander": [
+    {
+      "version": "4.0.57",
+      "path": "C:/ts_rel_5/SimplicityStudio-6/sts_back_end/developer/adapter_packs/commander/commander.exe"
+    },
+    {
+      "version": "4.0.6",
+      "path": "C:/ts_788/SimplicityStudio-6/sts_back_end/developer/adapter_packs/commander/commander.exe"
+    },
+    {
+      "version": "4.0.60",
+      "path": "cmd-path"
+    }
+  ],
+  "gecko-sdk": [
+    {
+      "version": "2024.6.0-1",
+      "path": "path-gecko-sdk-1"
+    },
+    {
+      "version": "2024.6.0-2",
+      "path": "path-gecko-sdk-2"
+    }
+  ],
+  "make": [
+    {
+      "version": "1.0.0",
+      "path": "C:/Projects/SiLabs/ts/studio_dev/repos/framework_ide/features/com.silabs.ss.framework.ide.feature/build-support/win32/x86_64/msys/1.0/bin/make.exe"
+    },
+    {
+      "version": "1.0.0",
+      "path": "C:/ts_rel_5/SimplicityStudio-6/sts_back_end/support/common/build/msys/1.0/bin/make.exe"
+    },
+    {
+      "version": "1.0.0",
+      "path": "C:/ts_788/SimplicityStudio-6/sts_back_end/support/common/build/msys/1.0/bin/make.exe"
+    },
+    {
+      "version": "1.0.0",
+      "path": "C:/ts_lite/SimplicityStudio-6/sts_back_end/support/common/build/msys/1.0/bin/make.exe"
+    }
+  ],
+  "ninja": [
+    {
+      "version": "1.1.1",
+      "path": "C:/ts_rel_5/SimplicityStudio-6/sts_back_end/developer/adapter_packs/ninja/ninja.exe"
+    },
+    {
+      "version": "1.1.1",
+      "path": "C:/ts_788/SimplicityStudio-6/sts_back_end/developer/adapter_packs/ninja/ninja.exe"
+    },
+    {
+      "version": "1.1.1",
+      "path": "C:/ts_lite/SimplicityStudio-6/sts_back_end/developer/adapter_packs/ninja/ninja.exe"
+    }
+  ],
+  "segger": [
+    {
+      "version": "4.0.57",
+      "path": "C:/ts_rel_5/SimplicityStudio-6/sts_back_end/developer/adapter_packs/exx32/JLinkGDBServerCL.exe"
+    },
+    {
+      "version": "4.0.58",
+      "path": "C:/ts_788/SimplicityStudio-6/sts_back_end/developer/adapter_packs/exx32/JLinkGDBServerCL.exe"
+    },
+    {
+      "version": "4.0.58",
+      "path": "C:/ts_lite/SimplicityStudio-6/sts_back_end/developer/adapter_packs/exx32/JLinkGDBServerCL.exe"
+    }
+  ],
+  "studio": [],
+  "toolchain": [
+    {
+      "version": "12.2.1.20221205",
+      "path": "C:/Projects/SiLabs/ts/studio_dev/repos/toolchain_arm_gnu/12.2.rel1_2023.7/win32-x86/"
+    },
+    {
+      "version": "12.2.1.20221205",
+      "path": "C:/ts_rel_5/SimplicityStudio-6/sts_back_end/developer/toolchains/gnu_arm/12.2.rel1_2023.7/"
+    },
+    {
+      "version": "12.2.1.20221205",
+      "path": "C:/ts_788/SimplicityStudio-6/sts_back_end/developer/toolchains/gnu_arm/12.2.rel1_2023.7/"
+    }
+  ],
+  "slt-cli": [
+    {
+      "version": "0.0.1",
+      "path": "preferred-slt-location",
+      "type": "system"
+    }
+  ],
+  "javelin": [
+    {
+      "version": "0.7.0",
+      "path": "test/javelin/path"
+    }
+  ]
+}

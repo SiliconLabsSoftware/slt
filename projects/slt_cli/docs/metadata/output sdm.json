@@ -1,0 +1,96 @@
+{
+    "Id": "sdm"
+    "Description" : "Silabs Device Manager",
+    "Content":
+    [
+        {
+            "Id": "sdm-service",
+            "Label": "Simplicity Device Manager Service",
+            "Description": "blah",
+            "Version" : "X.Y.Z"
+        },
+        {
+            "Id": "commander",
+            "Label": "Commander Suite",
+            "Description": "blah",
+            "Version" : "X.Y.Z"
+        },
+        {
+            "Id": "adapter-firmware",
+            "Label": "Adapter Firmware",
+            "Description": "blah",
+            "Version" : "X.Y.Z"
+        },
+        {
+            "Id": "sdm-cli",
+            "Label": "Simplicity Device Manager Command Line",
+            "Description": "blah",
+            "Version" : "X.Y.Z"
+        },
+        {
+            "Id": "sdm-ui",
+            "Label": "Simplicity Device Manager UI",
+            "Description": "blah",
+            "Version" : "X.Y.Z"
+        },
+        {
+            "Id": "sdm-shrike",
+            "Label": "Simplicity Adapter Emulator",
+            "Description": "blah",
+            "Version" : "X.Y.Z"
+        }
+    ]
+}
+
+{
+    "Id": "sdm"
+    "Description" : "Silabs Device Manager Recipe",
+    "Content":
+    [
+        "Required":
+        [
+            {
+                "Id": "sdm-service",
+                "Label": "Simplicity Device Manager Service",
+                "Description": "blah",
+                "Version" : "X.Y.Z"
+            },
+            {
+                "Id": "commander",
+                "Label": "Commander Suite",
+                "Description": "blah",
+                "Version" : "X.Y.Z"
+            }
+            {
+                "Id": "adapter-firmware",
+                "Label": "Adapter Firmware",
+                "Description": "blah",
+                "Version" : "X.Y.Z"
+            }
+        ],
+        "Recommended":
+        [
+            {
+                "Id": "sdm-cli",
+                "Label": "Simplicity Device Manager Command Line",
+                "Description": "blah",
+                "Version" : "X.Y.Z"
+            }
+        ],
+        "Optional":
+        [
+            {
+                "Id": "sdm-ui",
+                "Label": "Simplicity Device Manager UI",
+                "Description": "blah",
+                "Version" : "X.Y.Z"
+            },
+            {
+                "Id": "sdm-shrike",
+                "Label": "Simplicity Adapter Emulator",
+                "Description": "blah",
+                "Version" : "X.Y.Z"
+            }
+        ]
+    ]
+}

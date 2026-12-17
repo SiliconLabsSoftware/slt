@@ -1,0 +1,26 @@
+//made manually
+{
+    "Id": "gsdk-git",
+    "Installer-type": "gsdk-monorepo",
+    "Packages" :
+    [
+        "Required": 
+        [
+            {
+                "Id" : "com.silabs.gsdk.family.product.feature",
+                "url": "asset://sdk/repos.sdk"
+            }
+        ],
+        "Recommended":
+        [
+            {
+                "Id" : "com.silabs.sdk.sidewalk",
+                "url": "asset://sdk/repos.sdk.extensions"
+            },
+            {
+                "Id" : "com.silabs.sdk.matter",
+                "url": "asset://sdk/repos.sdk.extensions"
+            }
+        ]
+    ]
+}

@@ -1,0 +1,9 @@
+{
+  "remotes": [
+    {
+      "name": "silabs-conan-production",
+      "url": "https://artifactory-local.silabs.net/artifactory/api/conan/silabs-conan-production",
+      "verify_ssl": true
+    }
+  ]
+}

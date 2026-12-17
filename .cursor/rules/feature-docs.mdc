@@ -1,0 +1,22 @@
+---
+description: Index major feature documents in projects/slt_cli/docs/dev/features.md
+alwaysApply: true
+---
+
+# Feature document index
+
+When you add a major feature document, add a row to `projects/slt_cli/docs/dev/features.md` in the same change.
+
+A major feature document is a longer note for a behavior area under `projects/slt_cli/docs/dev/` (including `features/<area>/`). Bug-fix notes belong in `fixes.md`, not this index.
+
+The table has two columns:
+
+| If you are changing… | Note |
+|----------------------|------|
+| The code, commands, or concepts that should send a reader to the note | Relative markdown link to the document |
+
+```markdown
+| Download or cmd_slt.py | [download_metadata.md](download_metadata.md) |
+```
+
+Link paths are relative to `projects/slt_cli/docs/dev/`.

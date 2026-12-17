@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package id="com.silabs.ss.tool.uc.feature" 
+         label="SLC Project Configurator" 
+		 description="Project Configurator (SLC Tools)" 
+		 changelog="changelog"
+		 icon="slc_tool_install.png"
+		 partCompatibility="mcu.arm.*" 
+		 types="tool"
+		 version="5.2.9"
+         />
+         <depenedency
+         id=
+         />
+        <depenedency
+         id=
+         />
+
+		 

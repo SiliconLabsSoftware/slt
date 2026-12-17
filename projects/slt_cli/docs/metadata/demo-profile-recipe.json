@@ -1,0 +1,16 @@
+//made manually
+{
+    "Id": "demo",
+    "Profile": "demo",
+    "Decsription" : "Demo profile",
+    "Type": "pre-installed",
+    "Packages":
+    [
+        {
+            "Id": "sdk-explorer",
+            "Required": "required"
+        }
+    ]
+}
+
+

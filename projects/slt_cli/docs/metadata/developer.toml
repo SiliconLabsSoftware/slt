@@ -1,0 +1,21 @@
+#Made manually
+
+id = "developer-recipe"
+label = "blah"
+
+[conan]
+    requires = [
+        { id = "zigbee/1.2.3@silabs", include_prerelease = true },
+        { id = "bluetooth/[~2.2]@silabs" },
+        { id = "matter/2.3.1@silabs", include_prerelease = true },
+    ]
+
+[p2]
+    requires = [
+        { id = "com.silabs.ss.tool.launcher" },
+    ]
+
+[archive]
+    requires = [
+        { id = "sdm" },
+    ]

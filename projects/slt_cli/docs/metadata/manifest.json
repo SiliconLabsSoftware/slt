@@ -1,0 +1,322 @@
+[
+    {
+        "id": "com.silabs.ss.tool.launcher",
+        "installerType": "p2"
+        "label": "sdk explorer",
+        "description": "blah",
+        "version": "x.y.z",
+        "targetLayout": "v6-backend",
+        "dependencies": 
+        [
+            {
+                "id": "com.silabs.ss.ui.feature",
+                "version" : "x.y.z"
+            },
+            {
+                "id": "sdm",
+                "version" : "x.y.z"
+            },
+            {
+                "id": "commander",
+                "version" : "x.y.z"
+            }
+        ]
+    },
+    {
+        "label": "Zigbee technology package",
+        "id": "zigbee/1.2.3@silabs#c5069f611632772e0842a5666739b448054976d6",
+        "installerType": "conan",
+        "topics": "",
+        "description": "wild card version for the latest zigbee",
+        "hidden": "true"
+    },
+    {
+        "label": "Zigbee technology package",
+        "id": "zigbee/1.2.3",
+        "installerType": "conan",
+        "remote": "gsdk-conan-development"
+    },
+    {
+        "label": "Zigbee technology package",
+        "id": "zigbee/*@silabs",
+        "installerType": "conan",
+    },
+    {
+        "label": "Zigbee technology package",
+        "id": "zigbee/1.2.5@silabs#c5069f611632772e0842a5666739b448054976d6",
+        "installerType": "conan",
+    },
+    {
+        "label": "Bluetooth technology package",
+        "id": "bluetooth/17@silabs/slt-demo",
+        "installerType": "conan",
+    },
+    {
+        "label": "SLC CLI",
+        "id": "slc_cli/5.8.0.0@silabs/slt-demo",
+        "installerType": "conan",
+    },
+    {
+        "version": "x.y.z",
+        "label": "some ui feature",
+        "id": "com.silabs.ss.ui.feature",
+        "installerType": "p2",
+        "targetLayout": "v6-ui",
+    },
+    {
+        "version": "x.y.z",
+        "label": "some user selectable backend feature",
+        "id": "com.silabs.ss.backend.new.feature",
+        "installerType": "p2",
+        "targetLayout": "v6-backend",
+    },
+    {
+        "version": "x.y.z",
+        "label": "some new user selectable backend feature",
+        "id": "com.silabs.ss.backend.new.feature",
+        "installerType": "p2",
+        "targetLayout": "v6-backend",
+    },
+    {
+        "version": "x.y.z",
+        "label": "some new user selectable ui feature",
+        "id": "com.silabs.ss.ui.new.feature",
+        "installerType": "p2",
+        "targetLayout": "v6-ui",
+    },
+    {
+        "label": "gecko sdk github monorepo",
+        "description": "blah",
+        "installerType": "git",
+        "version": "4.3.1",
+        "id": "gecko-sdk",
+        "description": "blah",
+        "gitRepo": "https://github.com/siliconlabs/gecko_sdk.git"
+    },
+    {
+        "label": "Gecko SDK - 32-bit and Wireless MCUs",
+        "description": "Silicon Labs Gecko SDK, GitHub based"",
+        "installerType": "git",
+        "version": "4.4.0"
+        "gitTag": "v4.4.0",
+        "id": "gsdk-git",
+        "description": "blah",
+        "gitRepo": "https://github.com/siliconlabs/gecko_sdk.git"
+    },
+    {
+        "label": "Silicon Labs Matter",
+        "description": "Matter extension for Gecko SDK Suite",
+        "installerType": "git",
+        "version": "2.1.0",
+        "gitTag": "2.1.0",
+        "id": "matter_extension",
+        "gitRepo": "https://github.com/siliconlabs/matter_extension.git",
+        "gitExtensionFolder": "extension",
+        "targetLayout": "gsdk-git",
+        "gitSdkVersions": ["4.3.1","4.3.2"]
+    },
+    {
+        "label": "peripheral examples",
+        "description": "this repo contains simple peripheral examples based on emlib for series 0, series 1, and series 2 devices."
+        "installerType": "git",
+        "gitBranch": "master",
+        "id": "peripheral_examples",
+        "gitRepo": "https://github.com/siliconlabs/peripheral_examples.git",
+    },
+    {
+        "id": "sdm",
+        "installerType": "archive"
+        "label": "sdm",
+        "description": "blah",
+        "version": "x.y.z",
+        "dependencies": 
+        [
+            {
+                "id": "sdm-ui",
+                "version" : "x.y.z"
+            },
+            {
+                "id": "sdm-service",
+                "version" : "x.y.z"
+            },
+            {
+                "id": "commander",
+                "version" : "x.y.z"
+            }
+        ]
+    },
+    {
+        "label": "Simplicity device manager service",
+        "description": "blah",
+        "version": "x.y.z",
+        "id": "sdm-service",
+        "installerType": "archive",
+        "archives": 
+        [
+            {
+                "os": "windows",
+                "arch": "amd64",
+                "url": "https://jenkins-cbs-iot-misc.silabs.net/job/wing/job/main/lastsuccessfulbuild/artifact/dist/sdm-service-0.99.12-20231207-windows.zip"
+            },
+            {
+                "os": "linux",
+                "arch": "amd64",
+                "url": "https://jenkins-cbs-iot-misc.silabs.net/job/wing/job/main/lastsuccessfulbuild/artifact/dist/sdm-service-0.99.12-20231207-linux.zip"
+            },
+            {
+                "os": "darwin",
+                "arch": "amd64",
+                "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/software/simplicity-commander/1v16p2/commander_osx_1v16p2b1504.zip"
+            }
+        ]
+    },
+    {
+        "label": "Simplicity commander",
+        "description": "blah",
+        "version": "x.y.z",
+        "id": "commander",
+        "installerType": "archive",
+        "archives": 
+        [
+            {
+                "os": "windows",
+                "arch": "amd64",
+                "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/software/simplicity-commander/1v16p2/commander_win32_x64_1v16p2b1504.zip"
+            },
+            {
+                "os": "linux",
+                "arch": "amd64",
+                "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/software/simplicity-commander/1v16p2/commander_linux_x86_64_1v16p2b1504.tar.bz",
+            },
+            {
+                "os": "darwin",
+                "arch": "amd64",
+                "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p4/Commander_osx_1v16p4b1564.zip"
+            }
+        ]
+    }
+]
+
+=======================================================
+
+{
+    "label": "simplicity device manager",
+    "description": "blah",
+    "version": "x.y.z",
+    "id": "sdm",
+    "installerType": "archive",
+    "dependencies": 
+    [
+        {
+            "id": "sdm-cli",
+            "version" : "x.y.z"
+        },
+        {
+            "id": "sdm-service",
+            "version" : "x.y.z"
+        },
+        {
+            "id": "sdm-ui",
+            "version" : "x.y.z"
+        },
+        {
+            "id": "sdm-meta",
+            "version" : "x.y.z"
+        },
+        {
+            "id": "commander",
+            "version" : "x.y.z"
+        }
+    ]
+},
+{
+    "label": "simplicity device manager",
+    "description": "blah",
+    "version": "x.y.z",
+    "id": "sdm",
+    "installerType": "archive",
+    "archive-windows-x86": "https://jenkins-cbs-iot-misc.silabs.net/job/wing/job/main/877/artifact/dist/sdm0.99.12-20231204-windows.zip",
+    "archive-linux-x86": "https://jenkins-cbs-iot-misc.silabs.net/job/wing/job/main/877/artifact/dist/sdm0.99.12-20231204-linux.zip",
+    "archive-mac-x86": "https://jenkins-cbs-iot-misc.silabs.net/job/wing/job/main/877/artifact/dist/sdm0.99.12-20231204-mac.zip",
+},
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    {
+        "version": "5.2.5.202305312132-285",
+        "id": "com.silabs.ss.tool.uc.feature",
+        "installer_type": "p2",
+        "reference": "https://devtools.silabs.com/studio/v6/updates/"
+    },
+    {
+        "version": "1.0.0.202305251646-139",
+        "id": "com.silabs.ss.tool.zwave.feature",
+        "installer_type": "p2"
+        "reference": "https://devtools.silabs.com/studio/v6/updates/"
+    },
+    {
+        "version": "8.17.0.202306011229-5",
+        "id": "com.silabs.wireless.zap.feature",
+        "installer_type": "p2"
+        "reference": "https://devtools.silabs.com/studio/v6/updates/"
+    },
+    {
+        "label": "gecko sdk github monorepo",
+        "description": "blah",
+        "installer_type": "gsdk-monorepo",
+        "version": "4.3.1",
+        "id": "gecko-sdk",
+        "description": "blah",
+        "reference": "https://github.com/siliconlabs/gecko_sdk.git"
+    },
+    {
+        "label": "matter extension",
+        "description": "blah",
+        "installer_type": "gsdk-monorepo",
+        "version": "4.2.0",
+        "id": "matter-sdk",
+        "reference": "https://github.com/siliconlabs/matter_extension.git"
+    },
+    {
+        "label": "commander",
+        "description": "blah",
+        "version": "x.y.z",
+        "id": "commander",
+        "installer_type": "archive",
+        "reference": "https://artifactory.silabs.net/artifactory/hwtools-releases/software/simplicity-commander/1v16p0/commander_win32_x64_1v16p0b1441.zip",
+        "os": "windows",
+    },
+    {
+        "label": "commander",
+        "description": "blah",
+        "version": "x.y.z",
+        "id": "commander",
+        "installer_type": "archive",
+        "reference": "https://artifactory.silabs.net/artifactory/hwtools-releases/software/simplicity-commander/1v16p0/commander_linux_x64_1v16p0b1441.zip",
+        "os": "linux"
+    },
+    {
+        "label": "commander",
+        "description": "blah",
+        "version": "x.y.z",
+        "id": "commander",
+        "installer_type": "archive",
+        "reference": "https://artifactory.silabs.net/artifactory/hwtools-releases/software/simplicity-commander/1v16p0/commander_macos_x64_1v16p0b1441.zip",
+        "os": "mac"
+    }
+
+]

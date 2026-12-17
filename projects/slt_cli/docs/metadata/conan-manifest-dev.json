@@ -1,0 +1,233 @@
+conanEngine list
+input: none
+output:
+[
+ {
+  "id": "zigbee",
+  "label": "zigbee",
+  "version": "1.2.3",
+ },
+ {
+  "id": "matter",
+  "label": "matter",
+  "version": "1.2.3",
+ }, 
+ {
+  "id": "thread",
+  "version": "1.2.0",
+ },
+ {
+  "id": "wiseconnect",
+  "version":"2.5.2-beta.2",
+
+ }
+]
+
+slt install wiseconnect
+
+conanEngine install --dependencies
+input: 
+[
+  {
+    "id:" "zigbee",
+    "version": "1.2.3"
+  },
+  {
+    "id:" "wiseconnect",
+    "version":"~2.5.2-beta.2",
+    "conanPrerelease": true
+  }
+]
+output:
+[
+  {
+    "id": "zigbee",
+    "version": "1.2.3",
+    "dependencies": 
+    [
+        {
+            "id": "slc",
+            "version" : "1.2.3",
+            "crossboundary": true
+        },
+        {
+            "id": "rail",
+            "version" : "4.0.0-0.dev5",
+            "dependencies": 
+            [
+                {
+                    "id": "pkgA",
+                    "version" : "2.3.4"
+                    "crossboundary": true
+                },
+                {
+                    "id": "pkgB",
+                    "version" : "1.3.4"
+                },
+            ]
+        },
+        {
+            "id": "commander",
+            "version" : "2.3.4"
+            "crossboundary": true
+        }
+    ]
+  },
+  {
+    "id": "wiseconnect",
+    "version": "1.2.3",
+    "dependencies": 
+    [
+        {
+            "id": "slc",
+            "version" : "1.2.3"
+            "crossboundary": true
+        },
+        {
+            "id": "zap",
+            "version" : "1.2.3"
+            "crossboundary": true
+        },
+        {
+            "id": "commander",
+            "version" : "2.3.4"
+            "crossboundary": true
+        },
+    ]
+  }
+ ]
+****************************
+//var 1
+Conan:
+[
+ {
+    "id": "zigbee",
+    "version": "1.2.3",
+    "dependencies": 
+    [
+        {
+            "id": "pkgA",
+            "version" : "1.2.3"
+        },
+        {
+            "id": "pkgB",
+            "version" : "1.2.3"
+        }
+    ]
+  }
+]
+User:
+[
+ {
+    "id": "zigbee",
+    "version": "1.2.3",
+    "installerType": "conan"
+    "dependencies": 
+    [
+        {
+            "id": "pkgA",
+            "version" : "1.2.3",
+            "installerType": "conan"
+        },
+        {
+            "id": "pkgB",
+            "version" : "1.2.3",
+            "installerType": "conan"
+        }
+    ]
+  }
+]
+****************************
+//var 2
+ {
+    "id": "zigbee",
+    "version": "1.2.3",
+    "dependencies": 
+    [
+        {
+            "id": "pkgA",
+            "version" : "1.2.3",
+            "crossboundary": true
+        },
+        {
+            "id": "pkgB",
+            "version" : "1.2.3",
+        },
+    ]
+  },
+User:
+[
+ {
+    "id": "zigbee",
+    "version": "1.2.3",
+    "installerType": "conan"
+    "dependencies": 
+    [
+        {
+            "id": "pkgA",
+            "version" : "1.2.3",
+            "installerType": "archive"
+        },
+        {
+            "id": "pkgB",
+            "version" : "1.2.3",
+            "installerType": "conan"
+        }
+    ]
+  }
+]
+*****************************
+
+//var 2
+ {
+    "id": "zigbee",
+    "version": "1.2.3",
+    "dependencies": 
+    [
+        {
+            "id": "pkgA",
+            "version" : "1.2.3",
+            "dependencies": 
+            [
+                {
+                    "id": "pkgA1",
+                    "version" : "1.2.3",
+                },
+                {
+                    "id": "pkgA1",
+                    "version" : "1.2.3",
+                },
+            ]
+        },
+        {
+            "id": "pkgB",
+            "version" : "1.2.3",
+        },
+    ]
+  },
+  
+
+==================
+[
+ {
+  "id": "pkgA",
+  "installerType": "p2",
+  "version": "1.2.3.full-qualifier_with-both"
+ },
+ {
+  "id": "pkgA",
+  "installerType": "conan",
+  "version": "1.2.4-beta.2"
+ }
+]
+
+slt install pkgA
+
+
+
+=============
+conan graph-info pkgA\~1.2
+conan graph-info pkgA\~1.2 pkgA\3.4.5 pkgC\1.16.6
+
+
+

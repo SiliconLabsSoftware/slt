@@ -1,0 +1,15 @@
+# Ignore timestamp files
+*.timestamp
+
+# Ignore ZIP files 
+*.zip
+
+# Ignore macOS system files
+*.DS_Store
+
+# Ignore Conan files
+conan.slconf
+conanbuild*.sh
+conanrun*.sh
+deactivate_conanbuild.sh
+deactivate_conanrun.sh

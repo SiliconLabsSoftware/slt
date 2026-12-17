@@ -1,0 +1,37 @@
+{
+    "Updates": 
+    [
+        {
+            "Id": "studio-v6",
+            "Label": "Studio V6",
+            "Description": "Blah",
+            "Current-version": "1.0.1",
+            "Location": "c:\silabs\v6",
+            "Packages":
+            [
+                {
+                    "Label": "Studio Tools Suite",
+                    "Id": "v6_sts",
+                    "Description": "blah",
+                    "Current-version": "2.0.1",
+                    "Lates-version": "2.0.2",
+                },
+                {
+                    "Id": "com.silabs.ss.tool.uc.feature",
+                    "Label": "Tool UC",
+                    "Description": "blah",
+                    "Current-version": "3.3.1",
+                    "Lates-version": "4.0.0",
+                },
+            ]
+        },
+        {
+            "Id": "gecko-sdk",
+            "Label": "Studio V6",
+            "Description": "Blah",
+            "Location": "c:\silabs\v6\gsdk"
+            "Current-version": "4.3.2",
+            "Lates-version": "4.3.3",
+        }
+    ]
+}

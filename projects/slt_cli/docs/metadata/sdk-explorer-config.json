@@ -1,0 +1,63 @@
+//auto generated during studio v6 build
+
+{
+    "Id": "sdk-exlplorer-config",
+    "Installer-type": "p2",
+    "Label": "SDK Explorer",
+    "Description": "Blah",
+    "Version": "X.Y.Z",
+    "Site-properties": [ "https://artifactory.silabs.net/artifactory/studio-generic-production/v6/325/site.properties" ],
+    "Packages" :
+    [
+        {
+            "Id" : "v6-backend",
+            "Package_type": "p2-layout",
+            "url": "https://artifactory.silabs.net/artifactory/studio-generic-production/v6/base/eclipse-base.zip"
+        },
+        {
+            "Id" : "v6-ui",
+            "Package_type": "p2-layout",
+            "url": "https://artifactory.silabs.net/artifactory/studio-generic-production/v6/base/eclipse-base.zip"
+        },
+        {
+            "Id" : "sdm-service",
+            "Installer_type": "archive",
+            "Site": ["sdm"]
+        },
+        {
+            "Id" : "commander",
+            "Installer_type": "archive",
+            "Site": ["sdm"]
+        }
+    ]
+}
+
+
+{
+    "Id": "sdk-exlplorer-config",
+    "Installer-type": "p2",
+    "Label": "SDK Explorer",
+    "Description": "Blah",
+    "Site-properties": [ "https://artifactory.silabs.net/artifactory/studio-generic-production/v6/325/site.properties" ],
+    "Packages" :
+    [
+        {
+            "Id" : "v6-backend",
+            "Package_type": "p2-layout",
+        },
+        {
+            "Id" : "v6-ui",
+            "Package_type": "p2-layout",
+        },
+        {
+            "Id" : "sdm-service",
+            "Installer_type": "archive",
+            "Site": ["sdm"]
+        },
+        {
+            "Id" : "commander",
+            "Installer_type": "archive",
+            "Site": ["sdm"]
+        }
+    ]
+}

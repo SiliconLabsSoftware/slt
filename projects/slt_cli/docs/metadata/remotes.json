@@ -1,0 +1,69 @@
+{
+    "remotes": [
+        {
+            "name": "public-conan-silabs-net",
+            "url": "https://conan.silabs.net",
+            "verify_ssl": true
+        },
+        {
+            "name": "silabs-conan-production",
+            "url": "https://artifactory-local.silabs.net/artifactory/api/conan/silabs-conan-production",
+            "verify_ssl": true
+        },
+        {
+            "name": "studio-conan-development",
+            "url": "https://artifactory-local.silabs.net/artifactory/api/conan/studio-conan-development",
+            "verify_ssl": true
+        },
+        {
+            "name": "nwk-15-4-conan-dev",
+            "url": "https://artifactory-local.silabs.net/artifactory/api/conan/nwk-15-4-conan-dev",
+            "verify_ssl": true
+        },
+        {
+            "name": "platform-mcu-conan-ci",
+            "url": "https://artifactory-local.silabs.net/artifactory/api/conan/platform-mcu-conan-ci",
+            "verify_ssl": true
+        },
+        {
+            "name": "sw-arch-conan-staging",
+            "url": "https://artifactory-local.silabs.net/artifactory/api/conan/sw-arch-conan-staging",
+            "verify_ssl": true
+        },
+        {
+            "name": "wisun-conan-sqa",
+            "url": "https://artifactory-local.silabs.net/artifactory/api/conan/wisun-conan-sqa",
+            "verify_ssl": true
+        },
+        {
+            "name": "bluetooth-le-conan-dev",
+            "url": "https://artifactory-local.silabs.net/artifactory/api/conan/bluetooth-le-conan-dev",
+            "verify_ssl": true
+        },
+        {
+            "name": "bluetooth-le-sdk-conan-dev",
+            "url": "https://artifactory-local.silabs.net/artifactory/api/conan/bluetooth-le-sdk-conan-dev",
+            "verify_ssl": true
+        },
+        {
+            "name": "wiseconnect-conan-dev",
+            "url": "https://artifactory-local.silabs.net/artifactory/api/conan/wiseconnect-conan-dev",
+            "verify_ssl": true
+        },
+        {
+            "name": "btmesh-stack-conan-dev",
+            "url": "https://artifactory-local.silabs.net/artifactory/api/conan/btmesh-stack-conan-dev",
+            "verify_ssl": true
+        },       
+        {
+            "name": "wisun-conan-dev",
+            "url": "https://artifactory-local.silabs.net/artifactory/api/conan/wisun-conan-dev",
+            "verify_ssl": true
+        },
+        {
+            "name": "cpc-conan-sqa",
+            "url": "https://artifactory-local.silabs.net/artifactory/api/conan/cpc-conan-sqa",
+            "verify_ssl": true
+        }
+    ]
+}

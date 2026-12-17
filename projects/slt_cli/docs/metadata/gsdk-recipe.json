@@ -1,0 +1,49 @@
+{
+    "Id": "gsdk-git-recipe",
+    "Tag": "recipe",
+    "Description" : "GSDK on GitHub with extension recipe",
+    "Packages" :
+    [
+        {
+            "Id": "gecko-sdk",
+            "Version": "X1.Y1.Z1"
+        },
+        {
+            "Id": "matter-extension",
+            "Version": "X2.Y2.Z2"
+        {
+            "Id": "wisun-extension",
+            "Version": "X3.Y3.Z3"
+        }
+    ]
+}
+
+slt list gsdk-git-recipe
+{
+    "Id": "gsdk-git-recipe"
+    "Description" : "GSDK on GitHub recipe",  
+    "Type": "custom",
+    "Required":
+    [
+        {
+            "Id": "gsdk-git",
+            "Label": "Gecko SDK github monorepo",
+            "Description": "Blah",
+            "Version": "X1.Y1.Z1"
+        },
+        {
+            "Id": "matter-extension",
+            "Label": "Matter Extension",
+            "Description": "Blah",
+            "Version": "X2.Y2.Z2",
+            "Install-type": "gsdk"
+        },
+        {
+            "Id": "wisun-extension",
+            "Label": "Wisun Extension",
+            "Description": "Blah",
+            "Version": "X3.Y3.Z3",
+            "Install-type": "gsdk"
+        }
+    ]
+}

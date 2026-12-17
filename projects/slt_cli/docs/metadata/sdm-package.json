@@ -1,0 +1,142 @@
+{
+    "Id": "sdm",
+    "Label": "Simplicity Device Manager",
+    "Description": "blah",
+    "Installer-type": "archive",
+    "Content": 
+    [
+        {
+            "Version" : "0.99.9",
+            "Packages": 
+            [
+                "Required": 
+                [
+                    {
+                        "Id": "sdm-cli",
+                        "Label": "Device Manager CLI",
+                        "Installer_type": "archive",
+                        "Description": "blah",
+                        "Version" : "1.1.1",
+                        "Sites": [ "sdm" ]
+                    },
+                    {
+                        "Id": "commander",
+                        "Label": "Commander",
+                        "Description": "blah",
+                        "Installer_type": "archive",
+                        "Version" : "1.1.1",
+                        "Sites": [ "sdm" ]
+                    },
+                    {
+                        "Id": "sdm-service",
+                        "Label": "Device Manager Service",
+                        "Description": "blah",
+                        "Installer_type": "archive",
+                        "Version" : "1.1.1",
+                        "Sites": [ "sdm" ]
+                    }
+                ],
+                "Recommended": 
+                [
+                    {
+                        "Id": "sdm-ui",
+                        "Label": "Device Manager UI",
+                        "Description": "blah",
+                        "Installer_type": "archive",
+                        "Version" : "1.1.1"
+                    },
+                    {
+                        "Id": "sdm-meta",
+                        "Label": "Device Manager Meta",
+                        "Description": "blah",
+                        "Installer_type": "archive",
+                        "Version" : "1.1.1"
+                    }
+                ],
+                "Optional":
+                [
+                    {
+                        "Id": "adapter-firmware",
+                        "Label": "Adapter Firmware",
+                        "Description": "blah",
+                        "Installer_type": "archive",
+                        "Version" : "1.1.1"
+                    },
+                    {
+                        "Id": "sdm-shrike",
+                        "Label": "Adapter Firmware",
+                        "Description": "blah",
+                        "Installer_type": "archive",
+                        "Version" : "1.1.1"
+                    }
+                ]
+            ]
+        },
+        {
+            "Version" : "0.99.8",
+            "packages": 
+            [
+                "Required": 
+                [
+                    {
+                        "Id": "sdm-cli",
+                        "Label": "Device Manager CLI",
+                        "Installer_type": "archive",
+                        "Description": "blah",
+                        "Version" : "1.1.1"
+                    },
+                    {
+                        "Id": "commander",
+                        "Label": "Commander",
+                        "Description": "blah",
+                        "Installer_type": "archive",
+                        "Version" : "1.1.1",
+                        "Sites": [ "sdm" ]
+                    },
+                    {
+                        "Id": "sdm-service",
+                        "Label": "Device Manager Service",
+                        "Description": "blah",
+                        "Installer_type": "archive",
+                        "Version" : "1.1.1",
+                        "Sites": [ "sdm" ]
+                    }
+                ],
+                "Recommended": 
+                [
+                    {
+                        "Id": "sdm-ui",
+                        "Label": "Device Manager UI",
+                        "Description": "blah",
+                        "Installer_type": "archive",
+                        "Version" : "1.1.1"
+                    },
+                    {
+                        "Id": "sdm-meta",
+                        "Label": "Device Manager Meta",
+                        "Description": "blah",
+                        "Installer_type": "archive",
+                        "Version" : "1.1.1"
+                    }
+                ],
+                "Optional":
+                [
+                    {
+                        "Id": "adapter-firmware",
+                        "Label": "Adapter Firmware",
+                        "Description": "blah",
+                        "Installer_type": "archive",
+                        "Version" : "1.1.1"
+                    },
+                    {
+                        "Id": "sdm-shrike",
+                        "Label": "Adapter Firmware",
+                        "Description": "blah",
+                        "Installer_type": "archive",
+                        "Version" : "1.1.1"
+                    }
+                ]
+            ]
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+version = 1
+release-stream = "2027-06"
+
+[dependency]
+   rail = { version = "3.2.0", user = "silabs", escape = true, installer = "conan", prerelease = true }
+
+[engine]
+  conan-repos = [
+    "https://artifactory-local.silabs.net/artifactory/api/conan/sw-arch-channels-conan-development",
+    "https://artifactory.silabs.net/artifactory/api/conan/silabs-conan-production",
+    "https://artifactory.silabs.net/artifactory/api/conan/mlsw-conan-sqa",
+    "https://artifactory.silabs.net/artifactory/api/conan/mlsw-conan-dev",
+    "https://conan.silabs.net",
+  ]
+

@@ -1,0 +1,480 @@
+slt list
+
+slt daemon
+
+
+============== studio v6 =====================
+studio-v6-recipe.json:
+{
+    "id": "studio-v6-recipe",
+    "tag": "recipe",
+    "description" : "studio v6",
+    "type": "predefined",
+    "packages":
+    [
+        {
+            "id": "com.silabs.ss.tool.launcher",
+            "required": "required"
+        },
+        {
+            "id": "com.silabs.ss.tool.uc",
+            "required": "required"
+        }
+    ]
+}
+
+slt list studio-v6-recipe --json:
+{
+    "id": "studio-v6-recipe",
+    "label": "studio-v6",
+    "description": "blah",
+    "version": "x.y.z",
+    "source": "recipe",
+    "content":
+    [
+        {
+            "id": "com.silabs.ss.tool.launcher",
+            "label": "sdk explorer",
+            "description": "blah",
+            "version": "x.y.z",
+            "content":
+            [
+                {
+                    "id": "sdm",
+                    "label": "simplicity device manager",
+                    "description": "blah",
+                    "version" : "x.y.z"
+                },
+                {
+                    "id": "commander",
+                    "label": "commander suite",
+                    "description": "blah",
+                    "version" : "x.y.z"
+                },
+                {
+                    "id": "com.silabs.ss.ui.feature",
+                    "label": "some ui feature",
+                    "description": "blah",
+                    "version" : "x.y.z"
+                }
+            ]
+        },
+        {
+           "id": "com.silabs.ss.tool.uc",
+            "label": "slc config tools",
+            "description": "blah",
+            "version": "x.y.z",
+            "content":
+            [
+                {
+                    "id": "commander",
+                    "label": "commander suite",
+                    "description": "blah",
+                    "version" : "x.y.z"
+                },
+                {
+                    "id": "com.silabs.ss.ui-2.feature",
+                    "label": "some ui user installable feature",
+                    "description": "blah",
+                    "version" : "x.y.z"
+                }
+            ]
+        }
+    ]
+}
+
+slt isntall studio-v6-recipe
+
+slt locate studio-v6-recipe -> nothing
+
+slt locate --json
+[
+    {
+        "path": "c:\silabs\v6\backend",
+        "packages": 
+        [
+            {
+                "id": "com.silabs.ss.tool.sdk-explorer",
+                "label": "sdk-explorer",
+                "description": "blah",
+                "version": "x.y.z",
+            },
+            {
+                "id": "com.silabs.ss.tool.slc-config-tools",
+                "label": "sdk-explorer",
+                "description": "blah",
+                "version": "x.y.z",
+            },
+            {
+                "id": "com.silabs.ss.backend-1.feature",
+                "label": "some backend feature",
+                "description": "blah",
+                "version" : "x.y.z",
+            },
+            {
+                "id": "com.silabs.ss.backend-2.feature",
+                "label": "some backend feature",
+                "description": "blah",
+                "version" : "x.y.z",
+            }
+        ]
+    },
+    {
+        "path": "c:\silabs\v6\ui",
+        "packages": 
+        [
+            {
+                "id": "com.silabs.ss.ui-2.feature",
+                "label": "some ui feature",
+                "description": "blah",
+                "version" : "x.y.z"
+            },
+            {
+                "id": "com.silabs.ss.ui-2.feature",
+                "label": "some ui feature",
+                "description": "blah",
+                "version" : "x.y.z"
+            }
+        ]
+    },
+    {
+        "path": "c:\silabs\v6\ui",
+        "packages": 
+        [
+            {
+                "id": "com.silabs.ss.ui-2.feature",
+                "label": "some ui feature",
+                "description": "blah",
+                "version" : "x.y.z"
+            },
+            {
+                "id": "com.silabs.ss.ui-2.feature",
+                "label": "some ui feature",
+                "description": "blah",
+                "version" : "x.y.z"
+            }
+        ]
+    }
+]
+
+slt install sdm
+slt list sdm
+
+===========================
+
+slt locate gecko-sdk
+[
+     {
+
+        "Id": "gecko-sdk",
+        "Label": "Studio V6",
+        "Description": "Blah",
+        "Path": "c:\silabs\v6\gsdk",
+        "Version": "X.Y.Z",
+        "Content":
+        [
+            {
+                "Label": "Wisun extension",
+                "Id": "wisun extension",
+                "Version": "X.Y.Z",
+            }
+        ]
+    }
+]
+
+slt com.silabs.ss.tool.launcher.product.id
+
+uninstall?
+
+===========================
+{
+    "id": "developer-recipe",
+    "tag": "recipe",
+    "description" : "generic developer",
+    "type": "predefined",
+    "packages":
+    [
+        {
+            "id": "studio-v6-recipe",
+            "required": "required"
+        },
+        {
+            "id": "gsdk-git",
+            "recommended": "recommended"
+        }
+    ]
+}
+========================
+
+
+=============================
+slt list developer-recipe
+{
+    "id": "developer-recipe"
+    "description": "developer recipe",
+    "type": "predefined",
+    "required":
+    [
+        {
+            "id": "studio-v6-recipe",
+            "label": "studio-v6",
+            "description": "blah",
+            "version": "x.y.z",
+            "source": "recipe",
+            "content":
+            [
+                {
+                    "id": "com.silabs.ss.tool.launcher.product.id",
+                    "label": "sdk explorer",
+                    "description": "blah",
+                    "version": "x.y.z",
+                    "content":
+                    [
+                        {
+                            "id": "sdm",
+                            "label": "simplicity device manager",
+                            "description": "blah",
+                            "version" : "x.y.z"
+                        },
+                        {
+                            "id": "commander",
+                            "label": "commander suite",
+                            "description": "blah",
+                            "version" : "x.y.z"
+                        }
+                    ]
+                },
+                {
+                    "id": "com.silabs.ss.tool.slc-config.feature",
+                    "label": "slc config tools",
+                    "description": "blah",
+                    "version": "x.y.z",
+                    "content":
+                    [
+                        {
+                            "id": "v6-ui",
+                            "label": "v6 ui",
+                            "description": "blah",
+                            "version" : "x.y.z"
+                        },
+                        {
+                            "id": "v6-backend",
+                            "label": "v6 service",
+                            "description": "blah",
+                            "version" : "x.y.z"
+                        },
+                        {
+                            "id": "commander",
+                            "label": "commander suite",
+                            "description": "blah",
+                            "version" : "x.y.z",
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "recommended":
+    [
+        {
+            "id": "gsdk-git",
+            "label": "gecko sdk github monorepo",
+            "description": "blah",
+            "version": "x.y.z"
+        }
+    ]
+}
+
+=======================================
+
+{
+    "id": "matter-recipe",
+    "tag": "recipe",
+    "description" : "generic developer",
+    "type": "pre-installed",
+    "packages":
+    [
+        {
+            "id": "studio-v6-recipe",
+            "required": "required"
+        },
+        {
+            "id": "com.silabs.gsdk.family.product.feature",
+            "recommended": "recommended"
+        },
+        {
+            "id": "matter-sdk",
+            "recommended": "recommended"
+        }
+    ]
+}
+
+=======================================
+
+{
+    "id": "developer-recipe",
+    "tag": "recipe",
+    "description" : "generic developer",
+    "type": "pre-installed",
+    "packages":
+    [
+        {
+            "id": "studio-v6-recipe",
+            "required": "required"
+        },
+        {
+            "id": "gsdk-git",
+            "recommended": "recommended"
+        }
+    ]
+}
+
+{
+    "id": "studio-v6-recipe",
+    "tag": "recipe",
+    "description" : "studio v6",
+    "type": "predefined",
+    "packages":
+    [
+        {
+            "id": "sdk-explorer",
+            "required": "required"
+        },
+        {
+            "id": "slc-config-tools",
+            "required": "required"
+        }
+    ]
+}
+
+
+slt list developer-recipe
+{
+    "id": "developer-recipe"
+    "description": "developer recipe",
+    "type": "predefined",
+    "required":
+    [
+        {
+            "id": "studio-v6-recipe",
+            "label": "studio-v6",
+            "description": "blah",
+            "version": "x.y.z",
+            "source": "recipe",
+            "content":
+            [
+                {
+                    "id": "sdk-explorer",
+                    "label": "sdk explorer",
+                    "description": "blah",
+                    "version": "x.y.z",
+                    "content":
+                    [
+                        {
+                            "id": "v6-ui",
+                            "label": "v6 ui",
+                            "description": "blah",
+                            "version" : "x.y.z"
+                        },
+                        {
+                            "id": "v6-backend",
+                            "label": "v6 service",
+                            "description": "blah",
+                            "version" : "x.y.z"
+                        },
+                        {
+                            "id": "sdm-service",
+                            "label": "simplicity device manager service",
+                            "description": "blah",
+                            "version" : "x.y.z"
+                        },
+                        {
+                            "id": "commander",
+                            "label": "commander suite",
+                            "description": "blah",
+                            "version" : "x.y.z"
+                        }
+                    ]
+                },
+                {
+                    "id": "slc-config-tools",
+                    "label": "slc config tools",
+                    "description": "blah",
+                    "version": "x.y.z",
+                    "content":
+                    [
+                        {
+                            "id": "v6-ui",
+                            "label": "v6 ui",
+                            "description": "blah",
+                            "version" : "x.y.z"
+                        },
+                        {
+                            "id": "v6-backend",
+                            "label": "v6 service",
+                            "description": "blah",
+                            "version" : "x.y.z"
+                        },
+                        {
+                            "id": "commander",
+                            "label": "commander suite",
+                            "description": "blah",
+                            "version" : "x.y.z",
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "recommended":
+    [
+        {
+            "id": "gsdk-git",
+            "label": "gecko sdk github monorepo",
+            "description": "blah",
+            "version": "x.y.z"
+        }
+    ]
+}
+
+{
+    "id": "developer-matter-recipe",
+    "tag": "recipe",
+    "description" : "generic developer",
+    "type": "pre-installed",
+    "packages":
+    [
+        {
+            "id": "studio-v6-matter-support",
+            "required": "required"
+        },
+        {
+            "id": "studio-v6-recipe",
+            "required": "required"
+        },
+        {
+            "id": "gsdk-git",
+            "recommended": "recommended"
+        },
+    ]
+}
+
+
+{
+    "id": "studio-v6-recipe",
+    "tag": "recipe",
+    "description" : "studio v6",
+    "type": "predefined",
+    "packages":
+    [
+        {
+            "id": "sdk-explorer",
+            "required": "required"
+        },
+        {
+            "id": "slc-config-tools",
+            "required": "required"
+        }
+    ]
+}
+

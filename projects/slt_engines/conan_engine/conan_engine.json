@@ -1,0 +1,69 @@
+{
+  "id": "conan_engine",
+  "label": "Conan Engine",
+  "description": "SLT Conan Installer Engine",
+  "featureLevel": 1,
+  "requiredFeatureLevel": "apack.core:1",
+  "path": [
+    ".",
+    "conan"
+  ],
+  "executable": {
+    "conan_engine:linux.x86_64": {
+      "exe": "conan_engine"
+    },
+    "conan_engine:linux.aarch64": {
+      "exe": "conan_engine"
+    },
+    "conan_engine:macosx.x86_64": {
+      "exe": "conan_engine"
+    },
+    "conan_engine:macosx.aarch64": {
+      "exe": "conan_engine"
+    },
+    "conan_engine:win32.x86": {
+      "exe": "conan_engine.exe"
+    },
+    "conan_engine:win32.x86_64": {
+      "exe": "conan_engine.exe"
+    }
+  },
+  "function": {
+    "remotelist": {
+      "cmd": "$(conan_engine) remote list"
+    },
+    "dependencies": {
+      "cmd": "$(conan_engine) dependencies [ --arch ${arch} ] [ ${checkupdates?--check-updates:} ] [ --id ${id} ] [ --id-file ${idfile} ] [ ${initialize?--initialize:} ] [ ${insecure?--insecure:} ] [ --os ${os} ] [ --ref ${ref} ] [ --release-stream ${relstream} ] [ ${pretty-print?--pretty-print:} ] [ --remotes ${remotes} ] [ ${--remote-files array:remoteFiles} ] [ ${showprogress?--show-progress:} ] [ ${update?--update:} ] [ --of ${conf} ] [ ${--compiler-settings array:compiler} ] [ --output-file ${outputfile} ] [ ${offline?--offline:} ] [ --deps ${deps} ]"
+    },
+    "initialize": {
+      "cmd": "$(conan_engine) initialize [ --source ${source} ] [ ${silent?--silent:} ]"
+    },
+    "install": {
+      "cmd": "$(conan_engine) install [ --arch ${arch} ] [ --g ${SLConf} ] [ --id ${id} ] [ --id-file ${idfile} ] [ ${initialize?--initialize:} ] [ ${insecure?--insecure:} ] [ --of ${conf} ] [ --os ${os} ] [ ${pretty-print?--pretty-print:} ] [ --ref ${ref} ] [ --release-stream ${relstream} ] [ --remotes ${remotes} ] [ ${--remote-files array:remoteFiles} ] [ ${showprogress?--show-progress:} ] [ ${update?--update:} ] [ ${--compiler-settings array:compiler} ] [ --output-file ${outputfile} ]"
+    },
+    "list": {
+      "cmd": "$(conan_engine) list [ ${allpkgs?--all-pkgs:} ] --id ${id} [ ${insecure?--insecure:} ] [ ${latest?--latest-pkgs:} ] [ ${local?--local-cache:} ] [ ${osarch?--os-arch:} ] [ ${pretty-print?--pretty-print:} ] [ ${props?--props:} ] [ ${release-notes?--release-notes:} ] [ ${release-stream?--release-stream:} ] [ --remote ${remote} ] [ ${--remote-files array:remoteFiles} ] [ ${showprogress?--show-progress:} ] [ --output-file ${outputfile} ]"
+    },
+    "uninstall": {
+      "cmd": "$(conan_engine) uninstall --id ${id} [ --release-stream ${relstream} ] [ ${showprogress?--show-progress:} ] [ ${dryrun?--dry-run:} ] [ --format ${format} ] [ ${pretty-print?--pretty-print:} ]"
+    },
+    "version": {
+      "cmd": "$(conan_engine) --version"
+    },
+    "download": {
+      "cmd": "$(conan_engine) download [ --ref ${ref} ] [ --release-stream ${relstream} ] [ --metadata ${metadata} ] [ ${checkupdates?--check-updates:} ] [ ${--remote-files array:remoteFiles} ] [ ${showprogress?--show-progress:} ]"
+    },
+    "editableAdd": {
+      "cmd": "$(conan_engine) editable add --id ${id} [ --release-stream ${relstream} ] --path ${path} [ ${showprogress?--show-progress:} ] [ ${pretty-print?--pretty-print:} ]"
+    },
+    "editableRemove": {
+      "cmd": "$(conan_engine) editable remove --id ${id} [ --release-stream ${relstream} ] [ ${showprogress?--show-progress:} ] [ ${pretty-print?--pretty-print:} ]"
+    },
+    "remote-login": {
+      "cmd": "$(conan_engine) remote login [ ${--remote-files array:remoteFiles} ] --user ${user}"
+    },
+    "remote-clear-auth": {
+      "cmd": "$(conan_engine) remote clear-auth [ ${--remote-files array:remoteFiles} ]"
+    }
+  }
+}

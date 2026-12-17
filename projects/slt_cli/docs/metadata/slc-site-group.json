@@ -1,0 +1,131 @@
+{
+  "id": "slc-site",
+  "description": "SLC CLI packages",
+  "featureLevel": 0, 
+  "packageType": "tools",
+  "groups": [
+    {
+      "id": "slc_group",
+      "name": "SLC",
+      "version": "6.0.1",
+      "groupPackages": [
+        {
+          "id": "slc_cli",
+          "version": "6.0.1"
+        },
+        {
+          "id": "commander",
+          "version": "1.16.10"
+        }
+      ]
+    }
+  ],
+  "packages": [
+  {
+      "id": "commander",
+      "name": "Simplicity Commander",
+      "os": "windows",
+      "arch": "amd64",
+      "dir": "Simplicity Commander",
+      "content": "apack-link.json",
+      "version": "1.16.10",
+      "build": "1648",
+      "url": "https://artifactory-local.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p10/Commander_win32_x64_1v16p10b1648.zip"
+    },
+    {
+      "id": "commander",
+      "name": "Simplicity Commander",
+      "os": "windows",
+      "arch": "arm64",
+      "dir": "Simplicity Commander",
+      "content": "apack-link.json",
+      "version": "1.16.10",
+      "build": "1648",
+      "url": "https://artifactory-local.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p10/Commander_win32_x64_1v16p10b1648.zip"
+    },
+    {
+      "id": "commander",
+      "name": "Simplicity Commander",
+      "os": "linux",
+      "arch": "amd64",
+      "dir": "commander",
+      "content": "apack-link.json",
+      "version": "1.16.10",
+      "build": "1648",
+      "url": "https://artifactory-local.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p10/Commander_linux_x86_64_1v16p10b1648.tar.bz"
+    },
+    {
+      "id": "commander",
+      "name": "Simplicity Commander",
+      "os": "linux",
+      "arch": "arm64",
+      "dir": "commander",
+      "content": "apack-link.json",
+      "version": "1.16.10",
+      "build": "1648",
+      "url": "https://artifactory-local.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p10/Commander_linux_aarch64_1v16p10b1648.tar.bz"
+    },
+    {
+      "id": "commander",
+      "name": "Simplicity Commander",
+      "os": "darwin",
+      "arch": "amd64",
+      "dir": "Commander.app",
+      "content": "Contents/Resources/apack-link.json",
+      "version": "1.16.10",
+      "build": "1648",
+      "url": "https://artifactory-local.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p10/Commander_osx_1v16p10b1648.zip"
+    },
+    {
+      "id": "commander",
+      "name": "Simplicity Commander",
+      "os": "darwin",
+      "arch": "arm64",
+      "dir": "Commander.app",
+      "content": "Contents/Resources/apack-link.json",
+      "version": "1.16.10",
+      "build": "1648",
+      "url": "https://artifactory-local.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p10/Commander_osx_1v16p10b1648.zip"
+    },
+    {
+      "id": "slc_cli",
+      "name": "SLC CLI",
+      "os": "windows",
+      "arch": "amd64",
+      "version": "6.0.1",
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/sbs_artifacts/feature/slt-slc-sidewinder/32_202407032248/uc_cli/slc-cli.win32.win32.x86_64.zip"
+    },
+    {
+      "id": "slc_cli",
+      "name": "SLC CLI",
+      "os": "linux",
+      "arch": "amd64",
+      "version": "6.0.1",
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/sbs_artifacts/feature/slt-slc-sidewinder/32_202407032248/uc_cli/slc-cli.linux.gtk.x86_64.zip"
+    },
+    {
+      "id": "slc_cli",
+      "name": "SLC CLI",
+      "os": "linux",
+      "arch": "arm64",
+      "version": "6.0.1",
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/sbs_artifacts/feature/slt-slc-sidewinder/32_202407032248/uc_cli/slc-cli.linux.gtk.aarch64.zip"
+    },
+    {
+      "id": "slc_cli",
+      "name": "SLC CLI",
+      "os": "darwin",
+      "arch": "arm64",
+      "version": "6.0.1",
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/sbs_artifacts/feature/slt-slc-sidewinder/32_202407032248/uc_cli/slc-cli.macosx.cocoa.aarch64.zip"
+    },
+    {
+      "id": "slc_cli",
+      "name": "SLC CLI",
+      "os": "darwin",
+      "arch": "amd64",
+      "version": "6.0.1",
+      "url": "https://artifactory-local.silabs.net/artifactory/studio-generic-development/v5/sbs_artifacts/feature/slt-slc-sidewinder/32_202407032248/uc_cli/slc-cli.macosx.cocoa.x86_64.zip"
+    }
+  ]
+}

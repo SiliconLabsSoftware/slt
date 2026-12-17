@@ -1,0 +1,93 @@
+{
+    "id": "main",
+    "description": "main distribution site",
+    "sites": 
+    [
+        {
+            "installerType": "git",
+            "gitGsdk": "https://devtoolsdev.silabs.com/test_not_live/studio/v5/assets/sdk/repos.sdk"
+        },
+        {
+            "installerType": "git",
+            "gitExtensions": "https://devtoolsdev.silabs.com/test_not_live/studio/v5/assets/sdk/repos.sdk.extensions"
+        },
+        {
+            "installerType": "git",
+            "gitExamples": "https://devtoolsdev.silabs.com/test_not_live/studio/v5/assets/examples/template.repos
+        },
+        {
+            "installerType": "archive",
+            "archiveSdm": "https://jenkins-cbs-iot-misc.silabs.net/job/wing/job/main/lastsuccessfulbuild/artifact/dist/site.json"
+        },
+        {
+            "installerType": "p2",
+            "p2UpdateSite": "https://devtools.silabs.com/studio/v6/updates/"
+        },
+        {
+            "installerType": "p2",
+            "p2UpdateSite": "https://devtools.silabs.com/studio/v6/ga/updates/"
+        }
+    ]
+}
+
+{
+    "id": "main",
+    "description": "main distribution site",
+    "sites": 
+    [
+        {
+            "id": "gsdk-repo",
+            "installer_type": "gsdk-monorepo"
+            "assets": [ "asset://sdk/repos.sdk", "asset://sdk/repos.sdk.extensions"]
+        },
+        {
+            "id": "sdm",
+            "url": "https://jenkins-cbs-iot-misc.silabs.net/job/wing/job/main/lastsuccessfulbuild/artifact/dist/site.json",
+            "installer_type": "archive",
+        },
+        {
+            "id": "p2",
+            "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/v6-config",
+            "installer_type": "p2"
+        },
+        {
+            "id": "slc-config-tools",
+            "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/slc-tools-config.json",
+            "installer_type": "p2"
+        }
+    ]
+}
+
+
+{
+    "id": "main",
+    "description": "main distribution site",
+    "sites": 
+    [
+        {
+            "id": "gsdk-repo",
+            "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/gsdk-repo.json",
+            "installer_type": "gsdk-monorepo"
+        },
+        {
+            "id": "sdm",
+            "url": "https://jenkins-cbs-iot-misc.silabs.net/job/wing/job/main/lastsuccessfulbuild/artifact/dist/site.json",
+            "installer_type": "archive",
+        },
+        {
+            "id": "sdk-explorer",
+            "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/sdk-explorer-config.json",
+            "installer_type": "p2"
+        },
+        {
+            "id": "slc-config-tools",
+            "url": "https://artifactory.silabs.net/artifactory/studio-generic-development/slt/slc-tools-config.json",
+            "installer_type": "p2"
+        },
+        {
+            "id": "eclipse-base",
+            "url": "https://artifactory.silabs.net/artifactory/studio-generic-production/v6/base/eclipse-base.zip",
+            "installer_type": "p2-layout"
+        }
+    ]
+}

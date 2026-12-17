@@ -1,0 +1,89 @@
+version = "0"
+
+[dependency]
+  aiml = { installer = "conan", ref = "aiml/2.2.1-latest@silabs" }
+  simplicity-sdk = { installer = "conan", ref = "simplicity-sdk/2025.12.2-latest@silabs" }
+  wisun = { installer = "conan", ref = "wisun/2.12.0-alpha.35@silabs" }
+  wisun_cli_app = { installer = "conan", ref = "wisun_cli_app/2.12.0-alpha.35@silabs" }
+  wisun_internal = { installer = "conan", ref = "wisun_internal/2.12.0-alpha.35@silabs" }
+  zigbee = { installer = "conan", ref = "zigbee/9.1.0-alpha.35@silabs" }
+  zigbee_app = { installer = "conan", ref = "zigbee_app/9.1.0-alpha.35@silabs" }
+  sidewalk = { installer = "conan", ref = "sidewalk/2.9.0-alpha.24@silabs" }
+  sidewalk_sample_app = { installer = "conan", ref = "sidewalk_sample_app/1.1.0-alpha.19@silabs" }
+  bluetooth_mesh = { installer = "conan", ref = "bluetooth_mesh/11.0.0-0.dev@silabs" }
+  bluetooth_mesh_app = { installer = "conan", ref = "bluetooth_mesh_app/10.1.1-beta.3@silabs" }
+  openthread = { installer = "conan", ref = "openthread/3.1.0-alpha.25@silabs" }
+  openthread_app = { installer = "conan", ref = "openthread_app/3.1.0-alpha.25@silabs" }
+  openthread_internal = { installer = "conan", ref = "openthread_internal/3.1.0-alpha.25@silabs" }
+  rail_internal = { installer = "conan", ref = "rail_internal/3.1.0-alpha.66@silabs" }
+  rail_internal_app = { installer = "conan", ref = "rail_internal_app/3.0.1-alpha.24@silabs" }
+  rail_sdk = { installer = "conan", ref = "rail_sdk/3.1.0-alpha.5@silabs" }
+  platform = { installer = "conan", ref = "platform/6.1.0-alpha.20@silabs" }
+  platform_common = { installer = "conan", ref = "platform_common/1.1.0@silabs" }
+  platform_common_apps = { installer = "conan", ref = "platform_common_apps/1.1.0@silabs" }
+  platform_core = { installer = "conan", ref = "platform_core/1.1.0@silabs" }
+  platform_everest = { installer = "conan", ref = "platform_everest/1.1.0-alpha.20@silabs" }
+  platform_everest_internal = { installer = "conan", ref = "platform_everest_internal/1.1.0-alpha.20@silabs" }
+  platform_internal = { installer = "conan", ref = "platform_internal/6.1.0-alpha.20@silabs" }
+  platform_riscv_internal = { installer = "conan", ref = "platform_riscv_internal/1.1.0@silabs" }
+  test_package_cross = { installer = "conan", ref = "test_package_cross/1.0.1@silabs" }
+  security_libcryptosoc = { installer = "conan", ref = "security_libcryptosoc/1.0.0@silabs" }
+  security_mbedtls = { installer = "conan", ref = "security_mbedtls/1.1.0@silabs" }
+  security_mbedtls_source = { installer = "conan", ref = "security_mbedtls_source/1.1.0@silabs" }
+  security_se_cpc = { installer = "conan", ref = "security_se_cpc/1.0.0@silabs" }
+  security_se_manager = { installer = "conan", ref = "security_se_manager/1.1.0@silabs" }
+  security_sxsymcrypt = { installer = "conan", ref = "security_sxsymcrypt/1.1.0@silabs" }
+  security_tfm = { installer = "conan", ref = "security_tfm/1.0.0@silabs" }
+  security_trustzone = { installer = "conan", ref = "security_trustzone/1.0.0@silabs" }
+  devices_everest_internal = { installer = "conan", ref = "devices_everest_internal/1.1.0@silabs" }
+  bluetooth_le_app = { installer = "conan", ref = "bluetooth_le_app/11.1.0-alpha.34@silabs" }
+  bluetooth_le_internal_app = { installer = "conan", ref = "bluetooth_le_internal_app/11.1.0-0.dev@silabs" }
+  bluetooth_le_middleware = { installer = "conan", ref = "bluetooth_le_middleware/11.1.0-alpha.34@silabs" }
+  bluetooth_le_siwx91x_app = { installer = "conan", ref = "bluetooth_le_siwx91x_app/4.0.1-alpha.47@silabs" }
+  multiprotocol = { installer = "conan", ref = "multiprotocol/1.0.1-alpha.7@silabs" }
+  multiprotocol_app = { installer = "conan", ref = "multiprotocol_app/1.0.1-beta.1@silabs" }
+  multiprotocol_internal_app = { installer = "conan", ref = "multiprotocol_internal_app/1.0.1-beta.1@silabs" }
+  wifi = { installer = "conan", ref = "wifi/4.1.0-alpha.57@silabs" }
+  wifi_app = { installer = "conan", ref = "wifi_app/4.1.0-alpha.56@silabs" }
+  wifi_sqa_app_internal = { installer = "conan", ref = "wifi_sqa_app_internal/4.1.0-alpha.56@silabs" }
+  wifi_everest_internal = { installer = "conan", ref = "wifi_everest_internal/4.1.0-alpha.44@silabs" }
+  wifi_everest_app_internal = { installer = "conan", ref = "wifi_everest_app_internal/4.1.0-alpha.46@silabs" }
+  demo-sdk = { installer = "conan", ref = "demo-sdk/2025.12.2@silabs" }
+  matter_extension = { installer = "conan", ref = "matter_extension/2.8.1-latest@silabs" }
+  v6 = "~"
+  sdm = "~"
+  adapter-firmware = "~"
+  aox_analyzer = "~"
+  aox_viewer = "~"
+  cs_analyzer = "~"
+  energy_profiler = "~"
+  exx32 = "~"
+  hw-db-service = "~"
+  ml-profiler = "~"
+  ncpcommander = "~"
+  network-analyzer = "~"
+  positioning_tool = "~"
+  segger-driver = "~"
+  sml  = "~"
+  wifi_commander = "~"
+  wifi_memory_calculator = "~"
+  wifi_power_estimator = "~"
+  zwave_pc_controller = "~"
+  zwave_zniffer = "~"
+  slc-cli = "~"
+[engine]
+  conan-repos = [
+    "https://conan.silabs.net",
+    "https://artifactory-local.silabs.net/artifactory/api/conan/silabs-conan-production",
+    "https://artifactory-local.silabs.net/artifactory/api/conan/studio-conan-development",
+    "https://artifactory-local.silabs.net/artifactory/api/conan/nwk-15-4-conan-dev",
+    "https://artifactory-local.silabs.net/artifactory/api/conan/platform-mcu-conan-ci",
+    "https://artifactory-local.silabs.net/artifactory/api/conan/sw-arch-conan-staging",
+    "https://artifactory-local.silabs.net/artifactory/api/conan/wisun-conan-sqa",
+    "https://artifactory-local.silabs.net/artifactory/api/conan/bluetooth-le-conan-dev",
+    "https://artifactory-local.silabs.net/artifactory/api/conan/bluetooth-le-sdk-conan-dev",
+    "https://artifactory-local.silabs.net/artifactory/api/conan/wiseconnect-conan-dev",
+    "https://artifactory-local.silabs.net/artifactory/api/conan/btmesh-stack-conan-dev",
+    "https://artifactory-local.silabs.net/artifactory/api/conan/wisun-conan-dev",
+    "https://artifactory-local.silabs.net/artifactory/api/conan/cpc-conan-sqa"
+  ]

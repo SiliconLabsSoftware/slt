@@ -1,0 +1,169 @@
+[
+ {
+  "id": "sdm",
+  "installerType": "archive",
+  "label": "Simplicity Device Manager",
+  "version": "0.99.14",
+  "dependencies": [
+   {
+    "id": "sdm-cli",
+    "version": "0.99.14"
+   },
+   {
+    "id": "sdm-service",
+    "version": "0.99.14"
+   },
+   {
+    "id": "sdm-ui",
+    "version": "0.99.14"
+   },
+   {
+    "id": "sdm-meta",
+    "version": "0.99.14"
+   },
+   {
+    "id": "commander",
+    "version": "0.99.14"
+   }
+  ]
+ },
+ {
+  "id": "commander",
+  "installerType": "archive",
+  "label": "Simplicity Commander",
+  "version": "0.99.14",
+  "packageType": "tools",
+  "sltPropertyMap": {
+    "releaseNotesUrl": "release-notes-url"
+  },
+  "archives": [
+   {
+    "os": "windows",
+    "arch": "amd64",
+    "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p4/Commander_win32_x64_1v16p4b1564.zip"
+   },
+   {
+    "os": "linux",
+    "arch": "amd64",
+    "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p4/Commander_linux_x86_64_1v16p4b1564.tar.bz"
+   },
+   {
+    "os": "darwin",
+    "arch": "amd64",
+    "url": "https://artifactory.silabs.net/artifactory/hwtools-releases/Software/Simplicity-Commander/1v16p4/Commander_osx_1v16p4b1564.zip"
+   }
+  ]
+ },
+ {
+  "id": "sdm-cli",
+  "label": "Simplicity Device Manager Command Line",
+  "version": "0.99.14",
+  "sltPropertyMap": {
+    "compatibleVersion": "2.0.0",
+    "icon": "my-icon",
+    "packageType": "sdk",
+    "releaseNotesUrl": "https://github.com/SiliconLabs/simplicity_sdk/releases/tag/v2024.12.1-0",
+    "sdkLtsTag": "2024.12.1",
+    "subPackage": "True"
+  },
+  "archives": [
+   {
+    "os": "windows",
+    "arch": "amd64",
+    "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-cli-0.99.14-20240203-windows-amd64.zip"
+   },
+   {
+    "os": "linux",
+    "arch": "amd64",
+    "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-cli-0.99.14-20240203-linux-amd64.zip"
+   },
+   {
+    "os": "darwin",
+    "arch": "amd64",
+    "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-cli-0.99.14-20240203-darwin-amd64.zip"
+   }
+  ]
+ },
+ {
+  "id": "sdm-service",
+  "installerType": "archive",
+  "label": "Simplicity Device Manager Service",
+  "version": "0.99.14",
+  "archives": [
+   {
+    "os": "windows",
+    "arch": "amd64",
+    "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-service-0.99.14-20240203-windows-amd64.zip"
+   },
+   {
+    "os": "linux",
+    "arch": "amd64",
+    "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-service-0.99.14-20240203-linux-amd64.zip"
+   },
+   {
+    "os": "darwin",
+    "arch": "amd64",
+    "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-service-0.99.14-20240203-darwin-amd64.zip"
+   }
+  ]
+ },
+ {
+  "id": "sdm-ui",
+  "installerType": "archive",
+  "label": "Simplicity Device Manager UI",
+  "version": "0.99.14",
+  "archives": [
+   {
+    "os": "windows",
+    "arch": "amd64",
+    "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-ui-0.99.14-20240203-windows-amd64.zip"
+   },
+   {
+    "os": "linux",
+    "arch": "amd64",
+    "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-ui-0.99.14-20240203-linux-amd64.zip"
+   },
+   {
+    "os": "darwin",
+    "arch": "amd64",
+    "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-ui-0.99.14-20240203-darwin-amd64.zip"
+   }
+  ]
+ },
+ {
+  "id": "sdm-shrike",
+  "installerType": "archive",
+  "label": "Shrike Test Adapter",
+  "version": "0.99.14",
+  "archives": [
+   {
+    "os": "windows",
+    "arch": "amd64",
+    "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/shrike-0.99.14-20240203-windows-amd64.zip"
+   },
+   {
+    "os": "linux",
+    "arch": "amd64",
+    "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/shrike-0.99.14-20240203-linux-amd64.zip"
+   },
+   {
+    "os": "darwin",
+    "arch": "amd64",
+    "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/shrike-0.99.14-20240203-darwin-amd64.zip"
+   }
+  ]
+ },
+ {
+  "id": "sdm-meta",
+  "installerType": "archive",
+  "label": "Simplicity Device Manager Metadata",
+  "version": "0.99.14",
+  "archives": [
+   {
+    "os": "*",
+    "arch": "*",
+    "url": "https://artifactory.silabs.net/artifactory/gsdk-generic-development/wing/main/sdm-meta-0.99.14-20240203.zip"
+   }
+  ]
+ }
+]

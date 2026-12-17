@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package id="com.silabs.ss.tool.sdk-exlporer.feature"
+		label="Some user selectable backend feature"
+		description="Some user selectable backend feature"
+		changelog="changelog"
+		icon="slc_tool_install.png"
+		types="tool"
+		version="x.y.z"
+		userSelectable="true"
+		layout-type="v6-backend"/>
