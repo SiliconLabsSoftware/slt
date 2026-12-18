@@ -1154,6 +1154,78 @@ class WorkflowContractTests(unittest.TestCase):
             self.assertIn(action, release)
         self.assertIn("slt-fork-validation", workflow)
 
+    def test_main_release_workflow_builds_tests_analyzes_and_archives(self):
+        workflow = self.workflow("04-Main-Release-Validation.yml")
+        validation, release = workflow.split("\n  release:\n", 1)
+
+        self.assertIn("name: 04-Main-Release-Validation", workflow)
+        self.assertIn(
+            "push:\n"
+            "    branches:\n"
+            "      - main\n"
+            "      - release/**\n",
+            workflow,
+        )
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertIn("group: ${{ github.workflow }}-${{ github.ref }}", workflow)
+        self.assertIn("cancel-in-progress: true", workflow)
+        self.assertIn("permissions:\n  contents: read", workflow)
+        self.assertNotIn("contents: write", workflow)
+        self.assertNotIn("id-token: write", workflow)
+        self.assertIn("fetch-depth: 0", validation)
+        self.assertIn("persist-credentials: false", workflow)
+        self.assertIn("python3 -m unittest -v test_build.py", validation)
+        self.assertIn("python3 build.py\n", validation)
+        self.assertIn("python3 build.py --test", validation)
+        self.assertIn("--go-junit-bin", validation)
+        self.assertIn("SONAR_BRANCH: ${{ github.ref_name }}", validation)
+        self.assertIn("SONAR_HOST_URL: ${{ vars.SONAR_URL }}", validation)
+        self.assertIn(
+            "SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}", validation
+        )
+        self.assertIn(
+            "SONAR_GO_PROJECT_KEY: ${{ vars.SONAR_GO_PROJECT_KEY }}", validation
+        )
+        self.assertIn(
+            "SONAR_GUI_PROJECT_KEY: ${{ vars.SONAR_GUI_PROJECT_KEY }}", validation
+        )
+        self.assertEqual(
+            workflow.count("SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}"), 1
+        )
+        self.assertNotIn("SONAR_TOKEN", release)
+        self.assertIn("npm install --global @sonar/scan@5.1.0", validation)
+        self.assertIn("python3 build.py --sonar", validation)
+        self.assertIn("slt-branch-validation", validation)
+        self.assertIn("if: ${{ always() }}", validation)
+
+        self.assertIn("needs: [validation]", release)
+        self.assertIn("\n          - name: Linux\n", release)
+        self.assertIn("# - name: Windows", release)
+        self.assertIn("# - name: macOS", release)
+        self.assertNotIn("\n          - name: Windows\n", release)
+        self.assertNotIn("\n          - name: macOS\n", release)
+        self.assertIn("runs-on: ${{ matrix.runner }}", release)
+        self.assertIn(
+            'build.py --release --build-number "${{ github.run_number }}"',
+            release,
+        )
+        self.assertIn("name: slt-release-${{ matrix.artifact }}", release)
+        self.assertIn("projects/target/release/*.zip", release)
+        self.assertIn("projects/target/release/*.sha256", release)
+        self.assertIn("if-no-files-found: error", release)
+        self.assertEqual(workflow.count("retention-days: 14"), 2)
+        self.assertNotIn("softprops/action-gh-release", workflow)
+
+        for action in (
+            "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff",
+            "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        ):
+            self.assertIn(action, validation)
+            self.assertIn(action, release)
+
     def test_fork_consumer_uses_exact_run_and_trusted_control(self):
         workflow = self.workflow("05-Fork-PR-Sonar.yml")
 
