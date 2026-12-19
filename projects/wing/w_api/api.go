@@ -1,6 +1,9 @@
 /*******************************************************************************
  * @file
  * @brief Wing API endpoints, constants, and request and response types.
+ *
+ * NOTE: This file is generated upstream! Prefer not to edit manually;
+ * SLT-only fields are re-applied after sync.
  *******************************************************************************
  * # License
  * <b>Copyright 2023, 2026 Silicon Laboratories Inc. www.silabs.com</b>
@@ -23,141 +26,164 @@ const (
 	// Global
 	Port                           = 3129
 	FeatureLevel                   = 1
-	Version                        = "0.101.8"
+	ApiVersion                     = "0.105.0"
 	SilabsRootDirectory            = ".silabs"
 	SilabsRelativeInstallDirectory = "slt/installs/archive"
+	// Deprecated: use ApiVersion.
+	Version = ApiVersion
 
-	// HTTP methods: 135
-	AdapterBoardOverrideAddURI                    = "/api/adapter/:adapterId/board-override-add/:boardId/:boardRevision" // post
-	AdapterBoardOverrideAddInput_adapterId        = "adapterId"
-	AdapterBoardOverrideAddInput_boardId          = "boardId"
-	AdapterBoardOverrideAddInput_boardRevision    = "boardRevision"
-	AdapterBoardOverrideRemoveURI                 = "/api/adapter/:adapterId/board-override-remove/:boardId/:boardRevision" // post
-	AdapterBoardOverrideRemoveInput_adapterId     = "adapterId"
-	AdapterBoardOverrideRemoveInput_boardId       = "boardId"
-	AdapterBoardOverrideRemoveInput_boardRevision = "boardRevision"
-	AdapterBoardOverrideUnsetURI                  = "/api/adapter/:adapterId/board-override-unset/:boardId/:boardRevision" // delete
-	AdapterBoardOverrideUnsetInput_adapterId      = "adapterId"
-	AdapterBoardOverrideUnsetInput_boardId        = "boardId"
-	AdapterBoardOverrideUnsetInput_boardRevision  = "boardRevision"
-	AdapterCachedInfoURI                          = "/api/adapter-cached/:adapterId" // get
-	AdapterCachedInfoInput_adapterId              = "adapterId"
-	AdapterCaptureConfigurationSetURI             = "/api/adapter/:adapterId/capture-configuration" // put
-	AdapterCaptureConfigurationSetInput_adapterId = "adapterId"
-	AdapterCaptureConfigurationSetInput_jsonValue = "jsonValue"
-	AdapterCaptureInterfaceCreateURI              = "/api/adapter/:adapterId/ci-create" // put
-	AdapterCaptureInterfaceCreateInput_adapterId  = "adapterId"
-	AdapterCaptureInterfaceDeleteURI              = "/api/adapter/:adapterId/ci-delete" // delete
-	AdapterCaptureInterfaceDeleteInput_adapterId  = "adapterId"
-	AdapterCaptureInterfaceFindURI                = "/api/adapter/:adapterId/ci-find" // get
-	AdapterCaptureInterfaceFindInput_adapterId    = "adapterId"
-	AdapterClearAllURI                            = "/api/adapter/remove-all"                       // delete
-	AdapterClearAndScanURI                        = "/api/adapter/clear-and-scan"                   // post
-	AdapterConnectURI                             = "/api/adapter/:adapterId/connect/:connectionId" // put
-	AdapterConnectInput_adapterId                 = "adapterId"
-	AdapterConnectInput_connectionId              = "connectionId"
-	// This URI is deprecated: Use AdapterListConnections instead.
-	AdapterConnectionsURI                     = "/api/adapter/:adapterId/connections" // get
-	AdapterConnectionsInput_adapterId         = "adapterId"
-	AdapterCtuneAutosetURI                    = "/api/adapter/:adapterId/ctune-autoset" // put
-	AdapterCtuneAutosetInput_adapterId        = "adapterId"
-	AdapterCtuneGetURI                        = "/api/adapter/:adapterId/ctune-get" // get
-	AdapterCtuneGetInput_adapterId            = "adapterId"
-	AdapterCtuneSetURI                        = "/api/adapter/:adapterId/ctune-set" // put
-	AdapterCtuneSetInput_adapterId            = "adapterId"
-	AdapterCtuneSetInput_ctune                = "ctune"
-	AdapterDeleteLockStatusURI                = "/api/adapter/:adapterId/delete-lock-status" // delete
-	AdapterDeleteLockStatusInput_adapterId    = "adapterId"
-	AdapterDisconnectURI                      = "/api/adapter/:adapterId/disconnect/:connectionId" // put
-	AdapterDisconnectInput_adapterId          = "adapterId"
-	AdapterDisconnectInput_connectionId       = "connectionId"
-	AdapterFlashURI                           = "/api/adapter/flash/:adapterId/:imageFile" // post
-	AdapterFlashInput_adapterId               = "adapterId"
-	AdapterFlashInput_imageFile               = "imageFile"
-	AdapterFlashFullURI                       = "/api/adapter/flash-full/:adapterId" // post
-	AdapterFlashFullInput_adapterId           = "adapterId"
-	AdapterFlashFullInput_flashOptions        = "flashOptions"
-	AdapterGetAllURI                          = "/api/adapters"                    // get
-	AdapterGetAllCachedIdsURI                 = "/api/adapters-cached"             // get
-	AdapterGetInfoURI                         = "/api/adapter/:adapterId/get-info" // get
-	AdapterGetInfoInput_adapterId             = "adapterId"
-	AdapterGetLockStatusURI                   = "/api/adapter/:adapterId/lock-status" // get
-	AdapterGetLockStatusInput_adapterId       = "adapterId"
-	AdapterGetUndiscoveredInfoURI             = "/api/adapter/undiscovered-info/:rescan" // get
-	AdapterGetUndiscoveredInfoInput_rescan    = "rescan"
-	AdapterGetUpgradeInfoURI                  = "/api/adapter/:adapterId/upgrade-info" // get
-	AdapterGetUpgradeInfoInput_adapterId      = "adapterId"
-	AdapterHardwareInformationURI             = "/api/adapter/:adapterId/hardware" // get
-	AdapterHardwareInformationInput_adapterId = "adapterId"
-	// This URI is deprecated: Use AdapterGetInfo instead.
-	AdapterInfoURI                            = "/api/adapter/:adapterId/info" // get
-	AdapterInfoInput_adapterId                = "adapterId"
-	AdapterListConnectionsURI                 = "/api/adapter/:adapterId/list-connections" // get
-	AdapterListConnectionsInput_adapterId     = "adapterId"
-	AdapterLoadRpsURI                         = "/api/adapter/load-rps/:adapterId/:rpsFileId" // post
-	AdapterLoadRpsInput_adapterId             = "adapterId"
-	AdapterLoadRpsInput_rpsFileId             = "rpsFileId"
-	AdapterMassEraseURI                       = "/api/adapter/:adapterId/mass-erase" // put
-	AdapterMassEraseInput_adapterId           = "adapterId"
-	AdapterNewURI                             = "/api/adapter/new" // post
-	AdapterNewInput_host                      = "host"
-	AdapterNewInput_nickname                  = "nickname"
-	AdapterOverrideClearURI                   = "/api/adapter/:adapterId/override-clear" // delete
-	AdapterOverrideClearInput_adapterId       = "adapterId"
-	AdapterPartOverrideAddURI                 = "/api/adapter/:adapterId/part-override-add/:partId" // post
-	AdapterPartOverrideAddInput_adapterId     = "adapterId"
-	AdapterPartOverrideAddInput_partId        = "partId"
-	AdapterPartOverrideRemoveURI              = "/api/adapter/:adapterId/part-override-remove/:partId" // post
-	AdapterPartOverrideRemoveInput_adapterId  = "adapterId"
-	AdapterPartOverrideRemoveInput_partId     = "partId"
-	AdapterPartOverrideUnsetURI               = "/api/adapter/:adapterId/part-override-unset/:partId" // delete
-	AdapterPartOverrideUnsetInput_adapterId   = "adapterId"
-	AdapterPartOverrideUnsetInput_partId      = "partId"
-	AdapterPatchMemoryURI                     = "/api/adapter/patch-memory/:adapterId" // post
-	AdapterPatchMemoryInput_adapterId         = "adapterId"
-	AdapterPatchMemoryInput_patchOptions      = "patchOptions"
-	AdapterPauseCaptureURI                    = "/api/adapter/:adapterId/capture/pause" // put
-	AdapterPauseCaptureInput_adapterId        = "adapterId"
-	AdapterPortFramerSetURI                   = "/api/adapter/:adapterId/port/:connectionId/framer" // put
-	AdapterPortFramerSetInput_adapterId       = "adapterId"
-	AdapterPortFramerSetInput_connectionId    = "connectionId"
-	AdapterPortFramerSetInput_outgoingFramer  = "outgoingFramer"
-	AdapterPortFramerSetInput_incomingFramer  = "incomingFramer"
-	AdapterPortInfoURI                        = "/api/adapter/:adapterId/port/:connectionId/info" // get
-	AdapterPortInfoInput_adapterId            = "adapterId"
-	AdapterPortInfoInput_connectionId         = "connectionId"
-	AdapterPropertyGetURI                     = "/api/adapter/:adapterId/property/:propertyName" // get
-	AdapterPropertyGetInput_adapterId         = "adapterId"
-	AdapterPropertyGetInput_propertyName      = "propertyName"
-	AdapterPropertyListURI                    = "/api/adapter/:adapterId/properties" // get
-	AdapterPropertyListInput_adapterId        = "adapterId"
-	AdapterPropertyMetadataURI                = "/api/adapter/:adapterId/property-metadata/:propertyName" // get
-	AdapterPropertyMetadataInput_adapterId    = "adapterId"
-	AdapterPropertyMetadataInput_propertyName = "propertyName"
-	AdapterPropertyPresetsURI                 = "/api/adapter/:adapterId/property-presets/:propertyName" // get
-	AdapterPropertyPresetsInput_adapterId     = "adapterId"
-	AdapterPropertyPresetsInput_propertyName  = "propertyName"
-	AdapterPropertySetURI                     = "/api/adapter/:adapterId/property/:propertyName" // put
-	AdapterPropertySetInput_adapterId         = "adapterId"
-	AdapterPropertySetInput_propertyName      = "propertyName"
-	AdapterPropertySetInput_propertyValue     = "propertyValue"
-	AdapterResetURI                           = "/api/adapter/:adapterId/reset" // post
-	AdapterResetInput_adapterId               = "adapterId"
-	AdapterRunAbilityURI                      = "/api/adapter/run-ability/:adapterId/:ability" // post
-	AdapterRunAbilityInput_adapterId          = "adapterId"
-	AdapterRunAbilityInput_ability            = "ability"
-	AdapterScanAgainURI                       = "/api/adapter/scan-again"             // post
-	AdapterSetLockStatusURI                   = "/api/adapter/:adapterId/lock-status" // post
-	AdapterSetLockStatusInput_adapterId       = "adapterId"
-	AdapterSetLockStatusInput_source          = "source"
-	AdapterSetLockStatusInput_activity        = "activity"
-	AdapterSetLockStatusInput_mask            = "mask"
-	// This URI is deprecated: Use 'AdapterPropertySet' instead with property 'nickname'.
-	AdapterSetNicknameURI                                = "/api/adapter/:adapterId/nickname/:nickname" // put
-	AdapterSetNicknameInput_adapterId                    = "adapterId"
-	AdapterSetNicknameInput_nickname                     = "nickname"
+	// HTTP methods: 139
+	AdapterBoardOverrideAddURI                           = "/api/adapter/:adapterId/board-override-add/:boardId/:boardRevision" // post
+	AdapterBoardOverrideAddInput_adapterId               = "adapterId"
+	AdapterBoardOverrideAddInput_boardId                 = "boardId"
+	AdapterBoardOverrideAddInput_boardRevision           = "boardRevision"
+	AdapterBoardOverrideRemoveURI                        = "/api/adapter/:adapterId/board-override-remove/:boardId/:boardRevision" // post
+	AdapterBoardOverrideRemoveInput_adapterId            = "adapterId"
+	AdapterBoardOverrideRemoveInput_boardId              = "boardId"
+	AdapterBoardOverrideRemoveInput_boardRevision        = "boardRevision"
+	AdapterBoardOverrideUnsetURI                         = "/api/adapter/:adapterId/board-override-unset/:boardId/:boardRevision" // delete
+	AdapterBoardOverrideUnsetInput_adapterId             = "adapterId"
+	AdapterBoardOverrideUnsetInput_boardId               = "boardId"
+	AdapterBoardOverrideUnsetInput_boardRevision         = "boardRevision"
+	AdapterCachedInfoURI                                 = "/api/adapter-cached/:adapterId" // get
+	AdapterCachedInfoInput_adapterId                     = "adapterId"
+	AdapterCaptureConfigurationSetURI                    = "/api/adapter/:adapterId/capture-configuration" // put
+	AdapterCaptureConfigurationSetInput_adapterId        = "adapterId"
+	AdapterCaptureConfigurationSetInput_jsonValue        = "jsonValue"
+	AdapterCaptureInterfaceCreateURI                     = "/api/adapter/:adapterId/ci-create" // put
+	AdapterCaptureInterfaceCreateInput_adapterId         = "adapterId"
+	AdapterCaptureInterfaceDeleteURI                     = "/api/adapter/:adapterId/ci-delete" // delete
+	AdapterCaptureInterfaceDeleteInput_adapterId         = "adapterId"
+	AdapterCaptureInterfaceFindURI                       = "/api/adapter/:adapterId/ci-find" // get
+	AdapterCaptureInterfaceFindInput_adapterId           = "adapterId"
+	AdapterClearAllURI                                   = "/api/adapter/remove-all"                       // delete
+	AdapterClearAndScanURI                               = "/api/adapter/clear-and-scan"                   // post
+	AdapterConnectURI                                    = "/api/adapter/:adapterId/connect/:connectionId" // put
+	AdapterConnectInput_adapterId                        = "adapterId"
+	AdapterConnectInput_connectionId                     = "connectionId"
+	AdapterCtuneAutosetURI                               = "/api/adapter/:adapterId/ctune-autoset" // put
+	AdapterCtuneAutosetInput_adapterId                   = "adapterId"
+	AdapterCtuneGetURI                                   = "/api/adapter/:adapterId/ctune-get" // get
+	AdapterCtuneGetInput_adapterId                       = "adapterId"
+	AdapterCtuneSetURI                                   = "/api/adapter/:adapterId/ctune-set" // put
+	AdapterCtuneSetInput_adapterId                       = "adapterId"
+	AdapterCtuneSetInput_ctune                           = "ctune"
+	AdapterDeleteLockStatusURI                           = "/api/adapter/:adapterId/delete-lock-status" // delete
+	AdapterDeleteLockStatusInput_adapterId               = "adapterId"
+	AdapterDetectPartURI                                 = "/api/adapter/:adapterId/detect-part" // post
+	AdapterDetectPartInput_adapterId                     = "adapterId"
+	AdapterDetectPartInput_detectPartOptions             = "detectPartOptions"
+	AdapterDisconnectURI                                 = "/api/adapter/:adapterId/disconnect/:connectionId" // put
+	AdapterDisconnectInput_adapterId                     = "adapterId"
+	AdapterDisconnectInput_connectionId                  = "connectionId"
+	AdapterFlashURI                                      = "/api/adapter/flash/:adapterId/:imageFile" // post
+	AdapterFlashInput_adapterId                          = "adapterId"
+	AdapterFlashInput_imageFile                          = "imageFile"
+	AdapterFlashFullURI                                  = "/api/adapter/flash-full/:adapterId" // post
+	AdapterFlashFullInput_adapterId                      = "adapterId"
+	AdapterFlashFullInput_flashOptions                   = "flashOptions"
+	AdapterGetAllURI                                     = "/api/adapters"                    // get
+	AdapterGetAllCachedIdsURI                            = "/api/adapters-cached"             // get
+	AdapterGetInfoURI                                    = "/api/adapter/:adapterId/get-info" // get
+	AdapterGetInfoInput_adapterId                        = "adapterId"
+	AdapterGetLockStatusURI                              = "/api/adapter/:adapterId/lock-status" // get
+	AdapterGetLockStatusInput_adapterId                  = "adapterId"
+	AdapterGetUndiscoveredInfoURI                        = "/api/adapter/undiscovered-info/:rescan" // get
+	AdapterGetUndiscoveredInfoInput_rescan               = "rescan"
+	AdapterGetUpgradeInfoURI                             = "/api/adapter/:adapterId/upgrade-info" // get
+	AdapterGetUpgradeInfoInput_adapterId                 = "adapterId"
+	AdapterHardwareInformationURI                        = "/api/adapter/:adapterId/hardware" // get
+	AdapterHardwareInformationInput_adapterId            = "adapterId"
+	AdapterListConnectionsURI                            = "/api/adapter/:adapterId/list-connections" // get
+	AdapterListConnectionsInput_adapterId                = "adapterId"
+	AdapterLoadRpsURI                                    = "/api/adapter/load-rps/:adapterId/:rpsFileId" // post
+	AdapterLoadRpsInput_adapterId                        = "adapterId"
+	AdapterLoadRpsInput_rpsFileId                        = "rpsFileId"
+	AdapterMassEraseURI                                  = "/api/adapter/:adapterId/mass-erase" // put
+	AdapterMassEraseInput_adapterId                      = "adapterId"
+	AdapterMassEraseInput_massEraseOptions               = "massEraseOptions"
+	AdapterNewURI                                        = "/api/adapter/new" // post
+	AdapterNewInput_host                                 = "host"
+	AdapterNewInput_nickname                             = "nickname"
+	AdapterOverrideClearURI                              = "/api/adapter/:adapterId/override-clear" // delete
+	AdapterOverrideClearInput_adapterId                  = "adapterId"
+	AdapterPartOverrideAddURI                            = "/api/adapter/:adapterId/part-override-add/:partId" // post
+	AdapterPartOverrideAddInput_adapterId                = "adapterId"
+	AdapterPartOverrideAddInput_partId                   = "partId"
+	AdapterPartOverrideRemoveURI                         = "/api/adapter/:adapterId/part-override-remove/:partId" // post
+	AdapterPartOverrideRemoveInput_adapterId             = "adapterId"
+	AdapterPartOverrideRemoveInput_partId                = "partId"
+	AdapterPartOverrideUnsetURI                          = "/api/adapter/:adapterId/part-override-unset/:partId" // delete
+	AdapterPartOverrideUnsetInput_adapterId              = "adapterId"
+	AdapterPartOverrideUnsetInput_partId                 = "partId"
+	AdapterPatchMemoryURI                                = "/api/adapter/patch-memory/:adapterId" // post
+	AdapterPatchMemoryInput_adapterId                    = "adapterId"
+	AdapterPatchMemoryInput_patchOptions                 = "patchOptions"
+	AdapterPauseCaptureURI                               = "/api/adapter/:adapterId/capture/pause" // put
+	AdapterPauseCaptureInput_adapterId                   = "adapterId"
+	AdapterPortFramerSetURI                              = "/api/adapter/:adapterId/port/:connectionId/framer" // put
+	AdapterPortFramerSetInput_adapterId                  = "adapterId"
+	AdapterPortFramerSetInput_connectionId               = "connectionId"
+	AdapterPortFramerSetInput_outgoingFramer             = "outgoingFramer"
+	AdapterPortFramerSetInput_incomingFramer             = "incomingFramer"
+	AdapterPortInfoURI                                   = "/api/adapter/:adapterId/port/:connectionId/info" // get
+	AdapterPortInfoInput_adapterId                       = "adapterId"
+	AdapterPortInfoInput_connectionId                    = "connectionId"
+	AdapterPropertyGetURI                                = "/api/adapter/:adapterId/property/:propertyName" // get
+	AdapterPropertyGetInput_adapterId                    = "adapterId"
+	AdapterPropertyGetInput_propertyName                 = "propertyName"
+	AdapterPropertyListURI                               = "/api/adapter/:adapterId/properties" // get
+	AdapterPropertyListInput_adapterId                   = "adapterId"
+	AdapterPropertyMetadataURI                           = "/api/adapter/:adapterId/property-metadata/:propertyName" // get
+	AdapterPropertyMetadataInput_adapterId               = "adapterId"
+	AdapterPropertyMetadataInput_propertyName            = "propertyName"
+	AdapterPropertyPresetsURI                            = "/api/adapter/:adapterId/property-presets/:propertyName" // get
+	AdapterPropertyPresetsInput_adapterId                = "adapterId"
+	AdapterPropertyPresetsInput_propertyName             = "propertyName"
+	AdapterPropertySetURI                                = "/api/adapter/:adapterId/property/:propertyName" // put
+	AdapterPropertySetInput_adapterId                    = "adapterId"
+	AdapterPropertySetInput_propertyName                 = "propertyName"
+	AdapterPropertySetInput_propertyValue                = "propertyValue"
+	AdapterReadTargetMemoryURI                           = "/api/adapter/:adapterId/read-memory" // get
+	AdapterReadTargetMemoryInput_adapterId               = "adapterId"
+	AdapterReadTargetMemoryInput_region                  = "region"
+	AdapterReadTargetMemoryInput_start                   = "start"
+	AdapterReadTargetMemoryInput_end                     = "end"
+	AdapterResetURI                                      = "/api/adapter/:adapterId/reset" // post
+	AdapterResetInput_adapterId                          = "adapterId"
+	AdapterRunAbilityURI                                 = "/api/adapter/run-ability/:adapterId/:ability" // post
+	AdapterRunAbilityInput_adapterId                     = "adapterId"
+	AdapterRunAbilityInput_ability                       = "ability"
+	AdapterScanAgainURI                                  = "/api/adapter/scan-again"                     // post
+	AdapterSecurityDebugLockURI                          = "/api/adapter/:adapterId/security/debug-lock" // put
+	AdapterSecurityDebugLockInput_adapterId              = "adapterId"
+	AdapterSecurityDebugLockInput_acknowledge            = "acknowledge"
+	AdapterSecurityDisableDeviceEraseURI                 = "/api/adapter/:adapterId/security/disable-device-erase" // put
+	AdapterSecurityDisableDeviceEraseInput_adapterId     = "adapterId"
+	AdapterSecurityDisableDeviceEraseInput_acknowledge   = "acknowledge"
+	AdapterSecurityDisableTamperURI                      = "/api/adapter/:adapterId/security/disable-tamper" // put
+	AdapterSecurityDisableTamperInput_adapterId          = "adapterId"
+	AdapterSecurityDisableTamperInput_signedCommand      = "signedCommand"
+	AdapterSecurityUnlockURI                             = "/api/adapter/:adapterId/security/unlock" // put
+	AdapterSecurityUnlockInput_adapterId                 = "adapterId"
+	AdapterSecurityUnlockInput_signedCommand             = "signedCommand"
+	AdapterSecurityWriteConfigURI                        = "/api/adapter/:adapterId/security/write-config" // put
+	AdapterSecurityWriteConfigInput_adapterId            = "adapterId"
+	AdapterSecurityWriteConfigInput_otpConfig            = "otpConfig"
+	AdapterSecurityWriteConfigInput_dryRun               = "dryRun"
+	AdapterSecurityWriteConfigInput_acknowledge          = "acknowledge"
+	AdapterSecurityWriteKeyURI                           = "/api/adapter/:adapterId/security/write-key" // put
+	AdapterSecurityWriteKeyInput_adapterId               = "adapterId"
+	AdapterSecurityWriteKeyInput_writeKey                = "writeKey"
+	AdapterSecurityWriteKeyInput_acknowledge             = "acknowledge"
+	AdapterSetLockStatusURI                              = "/api/adapter/:adapterId/lock-status" // post
+	AdapterSetLockStatusInput_adapterId                  = "adapterId"
+	AdapterSetLockStatusInput_source                     = "source"
+	AdapterSetLockStatusInput_activity                   = "activity"
+	AdapterSetLockStatusInput_mask                       = "mask"
 	AdapterStartCaptureURI                               = "/api/adapter/:adapterId/capture/start" // put
 	AdapterStartCaptureInput_adapterId                   = "adapterId"
+	AdapterStartCaptureInput_refreshSources              = "refreshSources"
 	AdapterStopCaptureURI                                = "/api/adapter/:adapterId/capture/stop" // put
 	AdapterStopCaptureInput_adapterId                    = "adapterId"
 	AdapterTagsAddURI                                    = "/api/adapter/:adapterId/tag/add" // put
@@ -191,8 +217,6 @@ const (
 	ApackAllURI                                          = "/api/apacks"                            // get
 	ApackFunctionLocateURI                               = "/api/apack/function-locate/:functionId" // get
 	ApackFunctionLocateInput_functionId                  = "functionId"
-	ApackFunctionRunURI                                  = "/api/apack/function-run/:functionId" // post
-	ApackFunctionRunInput_functionId                     = "functionId"
 	ApackInfoURI                                         = "/api/apack/info/:apackId" // get
 	ApackInfoInput_apackId                               = "apackId"
 	ApackRemoveURI                                       = "/api/apack/remove/:apackId" // delete
@@ -276,7 +300,6 @@ const (
 	FileUploadInput_uploadName                           = "uploadName"
 	FirmwarePackageListURI                               = "/api/fwpackage/list"       // get
 	JlinkOpenInstallerURI                                = "/api/jlink/open-installer" // post
-	JlinkStatusInfoURI                                   = "/api/jlink/status"         // get
 	KitInfoURI                                           = "/api/kit/info/:kitId"      // get
 	KitInfoInput_kitId                                   = "kitId"
 	KitRevisionInfoURI                                   = "/api/kit/info/:kitId/:revisionId" // get
@@ -323,6 +346,7 @@ const (
 	TagUpdateInput_name                                  = "name"
 	TagUpdateInput_description                           = "description"
 	TagUpdateInput_color                                 = "color"
+	UiOpenURI                                            = "/api/ui/open"      // post
 	UtilNetmaskURI                                       = "/api/util/netmask" // get
 	UtilNetmaskInput_netmask                             = "netmask"
 	UtilRpsInfoURI                                       = "/api/util/rpsinfo/:fileId" // get
@@ -338,6 +362,7 @@ const (
 	WiresharkExtcapSetupURI                              = "/api/wireshark/extcap-setup"   // post
 	WiresharkInfoURI                                     = "/api/wireshark/info"           // get
 	WiresharkRunURI                                      = "/api/wireshark/run"            // post
+	WiresharkRunInput_pcapngPath                         = "pcapngPath"
 
 	// Websockets
 	CaptureInterfaceControlURI                = "/api/ci-control/:captureToken"
@@ -355,10 +380,11 @@ const (
 	TerminalInput_adapterId                   = "adapterId"
 	TerminalInput_connectionId                = "connectionId"
 	// System message types, category AdapterList
-	MessageType_System_AdapterList                    = 1
-	MessageSubtype_System_AdapterList_AdapterAdded    = 1
-	MessageSubtype_System_AdapterList_AdapterRemoved  = 2
-	MessageSubtype_System_AdapterList_AdapterModified = 3
+	MessageType_System_AdapterList                        = 1
+	MessageSubtype_System_AdapterList_AdapterAdded        = 1
+	MessageSubtype_System_AdapterList_AdapterRemoved      = 2
+	MessageSubtype_System_AdapterList_AdapterModified     = 3
+	MessageSubtype_System_AdapterList_AdapterUndiscovered = 4
 
 	// System message types, category Capture
 	MessageType_System_Capture                             = 2
@@ -395,28 +421,30 @@ const (
 	MessageSubtype_System_Server_Notify = 1
 )
 
-// Structs: 74
+// Structs: 84
 type WingAdapter struct {
-	Token             string
-	SerialNumber      string
-	Nickname          string
-	AdapterType       string
-	Label             string
-	HostLabel         string
-	IdLabel           string
-	ConnectivityType  string
-	Host              string
-	PreparationStatus string
-	IsTimeServer      bool
-	State             string
-	Boards            []*WingBoard
-	FirmwareType      string
-	FirmwareVersion   string
-	FirmwareBuild     string
-	Abilities         []string
-	Properties        []string
-	DebugMode         string
-	Features          []string
+	Token              string
+	Id                 string
+	SerialNumber       string
+	Nickname           string
+	AdapterType        string
+	Label              string
+	HostLabel          string
+	IdLabel            string
+	ConnectivityType   string
+	Host               string
+	PreparationStatus  string
+	IsTimeServer       bool
+	State              string
+	Boards             []*WingBoard
+	FirmwareType       string
+	FirmwareVersion    string
+	FirmwareBuild      string
+	IsInBootloaderMode bool
+	Abilities          []string
+	Properties         []string
+	DebugMode          string
+	Features           []string
 }
 type WingAdapterCached struct {
 	Adapter         *WingAdapter
@@ -434,6 +462,25 @@ type WingAdapterCaptureConfiguration struct {
 	IncludeExceptions            bool `json:"includeExceptions"`
 	ModifyProgramCounterSamples  bool `json:"modifyProgramCounterSamples"`
 	IncludeProgramCounterSamples bool `json:"includeProgramCounterSamples"`
+}
+type WingAdapterCertificate struct {
+	Role         string
+	CertVersion  string
+	SerialNumber string
+	IssuerName   string
+	SubjectName  string
+	IssuedOn     string
+	ExpiresOn    string
+	SignedUsing  string
+	EcKeySize    string
+	PublicKey    string
+	Pem          string
+}
+type WingAdapterCertificateChain struct {
+	CertificateType   string
+	Validated         bool
+	ValidationMessage string
+	Certificates      []*WingAdapterCertificate
 }
 type WingAdapterConnection struct {
 	PortName    string
@@ -463,6 +510,17 @@ type WingAdapterHardware struct {
 	RemovedParts   []*WingAdapterDetectedEntity
 	AddedParts     []*WingAdapterDetectedEntity
 }
+type WingAdapterMcuCertificate struct {
+	CertVersion  string
+	SerialNumber string
+	IssuerName   string
+	SubjectName  string
+	IssuedOn     string
+	ExpiresOn    string
+	SignedUsing  string
+	EcKeySize    string
+	PublicKey    string
+}
 type WingAdapterNetworkSettings struct {
 	Dhcp        bool
 	Cidraddress string
@@ -470,11 +528,11 @@ type WingAdapterNetworkSettings struct {
 	Dns         string
 }
 type WingAdapterPartInfo struct {
-	Part       string
-	FlashSize  string
-	SramSize   string
-	ProductRev string
-	UniqueId   string
+	Part       string `json:"part"`
+	FlashSize  string `json:"flashSize"`
+	SramSize   string `json:"sramSize"`
+	ProductRev string `json:"productRev"`
+	UniqueId   string `json:"uniqueId"`
 }
 type WingAdapterPortInfo struct {
 	IsConnected    bool   `json:"isConnected"`
@@ -505,6 +563,15 @@ type WingAdapterPtiConfig struct {
 	Mode            string
 	Bitrate         int
 }
+type WingAdapterReadTargetMemoryResult struct {
+	Range       string `json:"range,omitempty"`
+	RegionsJson string `json:"regionsJson,omitempty"`
+}
+type WingAdapterSecurityPublicKey struct {
+	KeyType      string
+	Installed    bool
+	PublicKeyPem string
+}
 type WingAdapterSecurityStatus struct {
 	FirmwareVersion          string
 	SerialNumber             string
@@ -517,6 +584,9 @@ type WingAdapterSecurityStatus struct {
 	SignKeyInstalled         bool
 	Errors                   []string
 	Warnings                 []string
+	TamperStatus             string
+	BootStatusCode           string
+	SecureBootStatus         string
 }
 type WingAdapterTimeSyncConfiguration struct {
 	IsTimeSyncEnabled bool   `json:"isTimeSyncEnabled"`
@@ -535,10 +605,6 @@ type WingAdapterUpgradeInfo struct {
 	AvailableVersion string
 	AvailableBuild   string
 	CanUpgrade       bool
-}
-type WingAdapterZwaveDeviceTokens struct {
-	QrCode string
-	Dsk    string
 }
 type WingApack struct {
 	Id           string
@@ -636,6 +702,10 @@ type WingDebugChannelSource struct {
 	ConnectionType string `json:"connectionType"`
 	CaptureStatus  string `json:"captureStatus"`
 }
+type WingDetectPartOptions struct {
+	Device string `json:"device"`
+	Tif    string `json:"tif"`
+}
 type WingDistro struct {
 	Id           string          `json:"id"`
 	FeatureLevel int             `json:"featureLevel"`
@@ -682,6 +752,7 @@ type WingFlashOptions struct {
 	Part            string `json:"part"`
 	EncryptionKey   string `json:"encryptionKey"`
 	SigningKey      string `json:"signingKey"`
+	Force           bool   `json:"force"`
 	ImageFileId     string `json:"imageFileId"`
 	BootImageFileId string `json:"bootImageFileId"`
 }
@@ -702,9 +773,6 @@ type WingJlinkOpenInstaller struct {
 	Launched bool
 	Path     string
 	Reason   string
-}
-type WingJlinkStatus struct {
-	Status string
 }
 type WingJob struct {
 	JobId         int
@@ -772,6 +840,9 @@ type WingLocalPackage struct {
 type WingLockMessage struct {
 	ResourceId string
 }
+type WingMassEraseOptions struct {
+	Part string `json:"part"`
+}
 
 // Support shortcut configs in site.json files. This allows cmd {slt manifest}
 // to copy shortcut configs from site.json to archive-manifest.json
@@ -810,13 +881,17 @@ type WingPackage struct {
 	ShortcutConfigs    *PackageShortcutConfigs `json:"shortcutConfigs,omitempty"`
 }
 type WingPart struct {
-	Id            string
-	Description   string
-	Pins          int
-	FlashSize     int
-	RamSize       int
-	SecurityType  string
-	HwAccelerator []string
+	Id               string
+	BroaderFamily    string
+	Family           string
+	Series           string
+	Description      string
+	Pins             int
+	FlashSize        int
+	RamSize          int
+	SecurityType     string
+	SecurityFeatures []string
+	HwAccelerator    []string
 }
 type WingPartManufacturingInfo struct {
 	Opn                string
@@ -880,6 +955,49 @@ type WingScenarioRequirement struct {
 	Compatibility      *WingCompatibility `json:"compatibility"`
 	AssignedNamePrefix string             `json:"assignedNamePrefix"`
 }
+type WingSecurityAcknowledgement struct {
+	Operation               string   `json:"operation"`
+	Message                 string   `json:"message"`
+	Consequences            []string `json:"consequences"`
+	TargetAdapterId         string   `json:"targetAdapterId"`
+	TargetConnectivityType  string   `json:"targetConnectivityType"`
+	TargetHost              string   `json:"targetHost"`
+	TargetSerialNumber      string   `json:"targetSerialNumber"`
+	TargetSeFirmwareVersion string   `json:"targetSeFirmwareVersion"`
+	AcknowledgeHint         string   `json:"acknowledgeHint"`
+}
+type WingSecurityOtpConfig struct {
+	Initialized                 bool                        `json:"initialized"`
+	SecureBootEnable            bool                        `json:"secureBootEnable"`
+	SecureBootVerifyCertificate bool                        `json:"secureBootVerifyCertificate"`
+	SecureBootAntiRollback      bool                        `json:"secureBootAntiRollback"`
+	SecureBootPageLockNarrow    bool                        `json:"secureBootPageLockNarrow"`
+	SecureBootPageLockFull      bool                        `json:"secureBootPageLockFull"`
+	FilterPeriod                int                         `json:"filterPeriod"`
+	FilterThreshold             int                         `json:"filterThreshold"`
+	ResetThreshold              int                         `json:"resetThreshold"`
+	AliveDuringSleep            bool                        `json:"aliveDuringSleep"`
+	DglitchAlwaysOn             bool                        `json:"dglitchAlwaysOn"`
+	TamperSources               []*WingSecurityTamperSource `json:"tamperSources"`
+}
+type WingSecuritySignedCommandOptions struct {
+	CertFileId             string `json:"certFileId"`
+	CertPrivkeyFileId      string `json:"certPrivkeyFileId"`
+	CommandKeyFileId       string `json:"commandKeyFileId"`
+	CertSignatureFileId    string `json:"certSignatureFileId"`
+	CommandSignatureFileId string `json:"commandSignatureFileId"`
+	AuthorizationFileId    string `json:"authorizationFileId"`
+	CertPubkeyFileId       string `json:"certPubkeyFileId"`
+	DisableParam           string `json:"disableParam"`
+}
+type WingSecurityTamperSource struct {
+	Name  string `json:"name"`
+	Level int    `json:"level"`
+}
+type WingSecurityWriteKeyOptions struct {
+	KeyType   string `json:"keyType"`
+	KeyFileId string `json:"keyFileId"`
+}
 type WingServerMemory struct {
 	Rss          int64
 	HeapTotal    int64
@@ -900,6 +1018,8 @@ type WingServerProcess struct {
 }
 type WingServerStatus struct {
 	Version      string
+	AppVersion   string
+	ApiVersion   string
 	FeatureLevel int
 	StartTime    *WingServerTime
 	Process      *WingServerProcess
@@ -977,7 +1097,7 @@ const WingDebugChannelConnectionType_direct WingDebugChannelConnectionType = "di
 type WingHttpHeaders string
 
 const WingHttpHeaders_wingClientVersion WingHttpHeaders = "x-wing-client-version"
-const WingHttpHeaders_wingClientFeatureLevel WingHttpHeaders = "x-wing-client-feature-level"
+const WingHttpHeaders_wingApiVersion WingHttpHeaders = "x-wing-api-version"
 const WingHttpHeaders_wingClientName WingHttpHeaders = "x-wing-client-name"
 
 type WingStaticUri string

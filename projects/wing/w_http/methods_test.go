@@ -39,6 +39,9 @@ func TestRestMethodsAndClientHeaders(t *testing.T) {
 		if got := r.Header.Get(string(w_api.WingHttpHeaders_wingClientVersion)); got != w_api.Version {
 			t.Errorf("client version header = %q, want %q", got, w_api.Version)
 		}
+		if got := r.Header.Get(string(w_api.WingHttpHeaders_wingApiVersion)); got != w_api.ApiVersion {
+			t.Errorf("API version header = %q, want %q", got, w_api.ApiVersion)
+		}
 		if got := r.Header.Get(string(w_api.WingHttpHeaders_wingClientFeatureLevel)); got != strconv.Itoa(w_api.FeatureLevel) {
 			t.Errorf("feature-level header = %q", got)
 		}
