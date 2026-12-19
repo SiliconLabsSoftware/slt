@@ -1080,6 +1080,60 @@ class WorkflowContractTests(unittest.TestCase):
             Path(__file__).resolve().parent / ".github" / "workflows" / name
         ).read_text(encoding="utf-8")
 
+    @staticmethod
+    def repo_file(*parts):
+        return (Path(__file__).resolve().parent.joinpath(*parts)).read_text(
+            encoding="utf-8"
+        )
+
+    def test_node_toolchain_is_pinned_to_22_12(self):
+        expected_engines = {"node": "22.12.0", "npm": ">=10"}
+        for project in ("slt_gui", "slt_app"):
+            package = json.loads(
+                self.repo_file("projects", project, "package.json")
+            )
+            package_lock = json.loads(
+                self.repo_file("projects", project, "package-lock.json")
+            )
+            for name, version in expected_engines.items():
+                self.assertEqual(package["engines"][name], version)
+                self.assertEqual(
+                    package_lock["packages"][""]["engines"][name], version
+                )
+
+        for workflow_name in (
+            "02-Fork-PR-Validation.yml",
+            "04-Main-Release-Validation.yml",
+            "05-Fork-PR-Sonar.yml",
+        ):
+            workflow = self.workflow(workflow_name)
+            node_versions = re.findall(
+                r'node-version:\s*"([^"]+)"', workflow
+            )
+            self.assertTrue(node_versions, workflow_name)
+            self.assertEqual(set(node_versions), {"22.12.0"}, workflow_name)
+
+        for jenkins_path in (
+            ("Jenkins", "Jenkinsfile"),
+            ("Jenkins", "github.Jenkinsfile"),
+            ("Jenkins", "slt_app", "Jenkinsfile"),
+            ("Jenkins", "slt_app", "github.Jenkinsfile"),
+        ):
+            jenkins = self.repo_file(*jenkins_path)
+            node_versions = re.findall(
+                r"\bnvm (?:install|use) ([0-9]+(?:\.[0-9]+\.[0-9]+)?)",
+                jenkins,
+            )
+            self.assertTrue(node_versions, "/".join(jenkins_path))
+            self.assertEqual(
+                set(node_versions), {"22.12.0"}, "/".join(jenkins_path)
+            )
+
+        quasar_config = self.repo_file(
+            "projects", "slt_gui", "quasar.config.js"
+        )
+        self.assertIn("node: 'node20'", quasar_config)
+
     def test_frontend_dependencies_use_only_public_npm(self):
         repo_root = Path(__file__).resolve().parent
         npmrc = (repo_root / "projects" / "slt_gui" / ".npmrc").read_text(
