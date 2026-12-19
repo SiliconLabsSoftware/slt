@@ -73,10 +73,10 @@ for setup and commands.
 
 ## Sanity testing via SLT UI
 - remove "~/.silabs/slt"
-- cd "slt\slt_gui" folder
+- cd "projects/slt_gui" folder
 - run `npm ci` 
 - run `quasar build`
-- cd "slt\slt_cli" folder
+- cd "projects/slt_cli" folder
 - run `go build -o slt.exe` (windows)
 - run `slt daemon --start --open` - SLT UI will be opened in the system default browser
 - complete "Full Installation" option
