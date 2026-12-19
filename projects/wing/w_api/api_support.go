@@ -3,7 +3,7 @@
  * @brief Display labels, package matching, and filesystem locations for Wing API types.
  *******************************************************************************
  * # License
- * <b>Copyright 2024 Silicon Laboratories Inc. www.silabs.com</b>
+ * <b>Copyright 2024, 2026 Silicon Laboratories Inc. www.silabs.com</b>
  *******************************************************************************
  *
  * SPDX-License-Identifier: LicenseRef-MSLA
@@ -27,6 +27,8 @@ import (
 
 	"golang.org/x/exp/slices"
 )
+
+// This file contains methods that augment the generated API with additional functionality.
 
 func (ref *WingBoardReference) ShortDescription() string {
 	var rev string
@@ -120,7 +122,7 @@ func (local *WingLocalInfo) RemovePackage(id string) {
 	local.RemoveVersionedPackage(id, "")
 }
 
-// Removes the package of the given id and version. If version is empty, removes all packages of the given id.
+// Removes the package of the given id and package version. If version is empty, removes all packages of the given id.
 func (local *WingLocalInfo) RemoveVersionedPackage(id string, version string) {
 	filtered := [](*WingLocalPackage){}
 	for _, pkg := range local.Packages {

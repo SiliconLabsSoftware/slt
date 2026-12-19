@@ -81,6 +81,7 @@ func createHttpRequest(method string, url string, body io.Reader) (*http.Request
 		return nil, err
 	}
 	req.Header.Set(string(w_api.WingHttpHeaders_wingClientVersion), w_api.Version)
+	req.Header.Set(string(w_api.WingHttpHeaders_wingApiVersion), w_api.ApiVersion)
 	req.Header.Set(string(w_api.WingHttpHeaders_wingClientFeatureLevel), strconv.Itoa(w_api.FeatureLevel))
 	req.Header.Set(string(w_api.WingHttpHeaders_wingClientName), "wing-go")
 	return req, nil
