@@ -1088,19 +1088,17 @@ class WorkflowContractTests(unittest.TestCase):
 
     def test_node_toolchain_is_pinned_to_22_12(self):
         expected_engines = {"node": "22.12.0", "npm": ">=10"}
-#        for project in ("slt_gui", "slt_app"):
-        for project in ("slt_gui"):
-            package = json.loads(
-                self.repo_file("projects", project, "package.json")
+        package = json.loads(
+            self.repo_file("projects", "slt_gui", "package.json")
+        )
+        package_lock = json.loads(
+            self.repo_file("projects", "slt_gui", "package-lock.json")
+        )
+        for name, version in expected_engines.items():
+            self.assertEqual(package["engines"][name], version)
+            self.assertEqual(
+                package_lock["packages"][""]["engines"][name], version
             )
-            package_lock = json.loads(
-                self.repo_file("projects", project, "package-lock.json")
-            )
-            for name, version in expected_engines.items():
-                self.assertEqual(package["engines"][name], version)
-                self.assertEqual(
-                    package_lock["packages"][""]["engines"][name], version
-                )
 
         for workflow_name in (
             "02-Fork-PR-Validation.yml",
