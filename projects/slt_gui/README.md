@@ -2,6 +2,13 @@
 
 SLT GUI App
 
+## Runtime
+
+Use Node.js `22.12.0` with npm 10 or newer for development, build, and test.
+The `node20` build target in `quasar.config.js` controls generated Electron
+code compatibility; it does not lower the Node.js version required to run the
+toolchain.
+
 ## Install the dependencies
 ```bash
 yarn

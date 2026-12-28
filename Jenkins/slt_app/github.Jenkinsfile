@@ -199,8 +199,8 @@ def runBuildFlowLinux() {
             sh '''#!/bin/bash
                 . $NVM_DIR/nvm.sh
                 nvm --verison
-                nvm install 22
-                nvm use 22
+                nvm install 22.12.0
+                nvm use 22.12.0
                 node --version
                 npm version ${PRODUCT_VERSION}
                 npm ci
@@ -283,8 +283,8 @@ def runBuildFlowWindows() {
                 cd gh_slt/projects/slt_app
                 set PATH=C:\\Jenkins\\nvm_symlink;%PATH%
                 set NODE_HOME=
-                nvm install 22
-                nvm use 22 x64
+                nvm install 22.12.0
+                nvm use 22.12.0 x64
                 node --version
                 call npm version %PRODUCT_VERSION%
 
@@ -350,8 +350,8 @@ def runBuildFlowMac() {
                 cd gh_slt/projects/slt_app
                 source /Users/jenkins/.nvm/nvm.sh
                 nvm --version
-                nvm install 22
-                nvm use 22
+                nvm install 22.12.0
+                nvm use 22.12.0
                 node --version
                 npm version ${PRODUCT_VERSION}
                 npm ci

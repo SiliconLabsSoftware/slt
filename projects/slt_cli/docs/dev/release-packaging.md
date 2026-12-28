@@ -4,6 +4,12 @@
 operating system, bundles the matching standalone Conan runtime, and writes
 archives beneath `projects/target/release/`.
 
+Release builds use Node.js `22.12.0` with npm 10 or newer. Before packaging,
+`build.py` ensures that the GUI frontend exists and runs its npm install/build
+flow when the generated output is absent. The `node20` target in
+`slt_gui/quasar.config.js` describes generated Electron code compatibility,
+not the runtime used to execute the frontend toolchain.
+
 ## Archive contract
 
 The configured release targets are:
