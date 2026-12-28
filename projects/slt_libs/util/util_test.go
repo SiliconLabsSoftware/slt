@@ -263,6 +263,11 @@ func TestSltDirReloadsActiveCatalogWithoutConfigInitialization(t *testing.T) {
 	catalog.Entries = append(catalog.Entries, installations.Entry{Path: second})
 	require.NoError(t, catalogAPI.Save(catalog))
 
+	// The watcher can refresh the settings cache before publishing the active path.
+	require.Eventually(t, func() bool {
+		active, err := firstService.Active()
+		return err == nil && active == second
+	}, 3*time.Second, 20*time.Millisecond)
 	require.Equal(t, second, u.SltDir())
 	require.Same(t, firstService, u.activeCatalog)
 	require.Nil(t, sltConfig)

@@ -12,6 +12,9 @@ but run only the Go suite. Each runner uploads `slt-fork-validation-<os>`,
 using `linux`, `windows`, or `darwin` as the OS identifier.
 Run Windows tests in the runner's default shell. Git Bash can select GNU `tar`,
 which interprets Windows drive letters in archive paths as remote hosts.
+The report-generation steps in workflows 02 and 04 set
+`PYTHONIOENCODING=utf-8` so Python can echo Unicode Go test output to the
+redirected CI log without aborting report generation on Windows.
 
 The report collection job keeps the Linux reports at the root of
 `slt-fork-validation`, including `frontend/` and `app/`. Windows and macOS each

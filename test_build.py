@@ -1134,6 +1134,8 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("run: python build.py\n", job)
         self.assertIn(
             "- name: Test and generate reports\n"
+            "        env:\n"
+            "          PYTHONIOENCODING: utf-8\n"
             "        run: >-\n"
             "          python build.py ${{ matrix.test_mode }}\n",
             job,
@@ -1144,6 +1146,24 @@ class WorkflowContractTests(unittest.TestCase):
             job,
         )
         self.assertIn(f"name: {artifact_prefix}-${{{{ matrix.platform }}}}", job)
+
+    def test_report_step_streams_unicode_to_redirected_stdout(self):
+        output = "\u2588\u2588 GUI starting"
+        event = json.dumps({"Action": "output", "Output": output})
+        completed = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "import sys; from build import print_go_test_event; "
+                "print_go_test_event(sys.argv[1])",
+                event,
+            ],
+            cwd=Path(__file__).resolve().parent,
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+            capture_output=True,
+            check=True,
+        )
+        self.assertEqual(completed.stdout, output.encode("utf-8"))
 
     def assert_release_matrix(self, job, dependency):
         self.assertIn(f"needs: [{dependency}]", job)

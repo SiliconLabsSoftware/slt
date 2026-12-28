@@ -83,6 +83,8 @@ jobs:
 
       # Use the runner's default shell so Windows tests find native tar, not Git Bash's GNU tar.
       - name: Test and generate reports
+        env:
+          PYTHONIOENCODING: utf-8
         run: >-
           python build.py ${{ matrix.test_mode }}
           --go-junit-bin "$(go env GOPATH)/bin/go-junit-report${{ matrix.junit_suffix }}"
