@@ -908,7 +908,7 @@ class ForkReportValidationTests(unittest.TestCase):
             report.write_text(f"report:{name}\n", encoding="utf-8")
             values[name] = hashlib.sha256(report.read_bytes()).hexdigest()
         metadata = {
-            "schema": 1,
+            "schema": validate_fork_reports.REPORT_SCHEMA,
             "pr_number": "46",
             "head_repository": "contributor/slt",
             "head_ref": "feature/fork-scan",
@@ -966,10 +966,43 @@ class ForkReportValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             metadata = self.make_artifact(root)
-            (root / "coverage.out").write_text("tampered\n", encoding="utf-8")
+            (root / "windows" / "coverage.out").write_text(
+                "tampered\n", encoding="utf-8"
+            )
 
-            with self.assertRaisesRegex(ValueError, "report hash mismatch"):
+            with self.assertRaisesRegex(ValueError, "hash mismatch: windows/coverage"):
                 self.validate(root, metadata)
+
+    def test_requires_inventory_and_nonempty_reports_for_each_os(self):
+        for name in (
+            "coverage.out",
+            "windows/coverage.out",
+            "windows/go-test.json",
+            "darwin/coverage.out",
+            "darwin/go-test.json",
+        ):
+            for change in ("unlisted", "missing", "empty"):
+                with (
+                    self.subTest(name=name, change=change),
+                    tempfile.TemporaryDirectory() as tmp,
+                ):
+                    root = Path(tmp)
+                    metadata = self.make_artifact(root)
+                    report = root / name
+                    if change == "unlisted":
+                        del metadata["reports"][name]
+                        (root / "fork-pr-metadata.json").write_text(
+                            json.dumps(metadata), encoding="utf-8"
+                        )
+                        error = "report inventory is invalid"
+                    else:
+                        if change == "missing":
+                            report.unlink()
+                        else:
+                            report.write_bytes(b"")
+                        error = "report is missing or empty:"
+                    with self.assertRaisesRegex(ValueError, error):
+                        self.validate(root, metadata)
 
     def test_rejects_workflow_and_api_metadata_mismatch(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1007,6 +1040,7 @@ class ForkReportValidationTests(unittest.TestCase):
             ).write_text("sonar.projectKey=trusted-gui\n", encoding="utf-8")
 
             validated = self.validate(reports, metadata)
+            report_roots = [reports, reports / "windows", reports / "darwin"]
             calls = []
             environment = sonarcloud_environment(
                 SONAR_TOKEN="local-simulation",
@@ -1030,7 +1064,7 @@ class ForkReportValidationTests(unittest.TestCase):
                 result = build.run_sonar_scans(
                     source,
                     "sonar-scanner",
-                    reports_roots=[reports],
+                    reports_roots=report_roots,
                     settings_root=trusted,
                 )
 
@@ -1038,13 +1072,14 @@ class ForkReportValidationTests(unittest.TestCase):
             self.assertEqual(len(calls), 2)
             go_command, go_cwd, go_env = calls[0]
             frontend_command, frontend_cwd, frontend_env = calls[1]
-            self.assertIn(
-                (
-                    "-Dsonar.go.coverage.reportPaths="
-                    f"{(reports / build.GO_COVERAGE_NAME).resolve().as_posix()}"
-                ),
-                go_command,
-            )
+            for property_name, filename in (
+                ("sonar.go.coverage.reportPaths", build.GO_COVERAGE_NAME),
+                ("sonar.go.tests.reportPaths", build.GO_TEST_JSON_NAME),
+            ):
+                paths = ",".join(
+                    (root / filename).resolve().as_posix() for root in report_roots
+                )
+                self.assertIn(f"-D{property_name}={paths}", go_command)
             self.assertNotIn(
                 (reports / build.FILTERED_COVERAGE_NAME).resolve().as_posix(),
                 " ".join(go_command),
@@ -1080,6 +1115,68 @@ class WorkflowContractTests(unittest.TestCase):
             Path(__file__).resolve().parent / ".github" / "workflows" / name
         ).read_text(encoding="utf-8")
 
+    def assert_validation_matrix(self, job, artifact_prefix):
+        for platform, runner, mode, suffix in (
+            ("linux", "ubuntu-latest", "--test", ""),
+            ("windows", "windows-latest", "--test-go-only", ".exe"),
+            ("darwin", "macos-latest", "--test-go-only", ""),
+        ):
+            self.assertIn(
+                f"          - platform: {platform}\n"
+                f"            runner: {runner}\n"
+                f"            test_mode: {mode}\n"
+                f'            junit_suffix: "{suffix}"\n',
+                job,
+            )
+        self.assertIn("fail-fast: false", job)
+        self.assertIn("runs-on: ${{ matrix.runner }}", job)
+        self.assertIn("python -m unittest -v test_build.py", job)
+        self.assertIn("run: python build.py\n", job)
+        self.assertIn(
+            "- name: Test and generate reports\n"
+            "        run: >-\n"
+            "          python build.py ${{ matrix.test_mode }}\n",
+            job,
+        )
+        self.assertIn(
+            '--go-junit-bin "$(go env GOPATH)/bin/go-junit-report'
+            '${{ matrix.junit_suffix }}"',
+            job,
+        )
+        self.assertIn(f"name: {artifact_prefix}-${{{{ matrix.platform }}}}", job)
+
+    def assert_release_matrix(self, job, dependency):
+        self.assertIn(f"needs: [{dependency}]", job)
+        self.assertIn("runs-on: ${{ matrix.runner }}", job)
+        for name, runner, artifact in (
+            ("Linux", "ubuntu-latest", "linux"),
+            ("Windows", "windows-latest", "windows"),
+            ("macOS", "macos-latest", "macos"),
+        ):
+            self.assertIn(
+                f"          - name: {name}\n"
+                f"            runner: {runner}\n"
+                f"            artifact: {artifact}\n",
+                job,
+            )
+        self.assertIn('node-version: "22.12.0"', job)
+        self.assertIn(
+            'python build.py --release --build-number "${{ github.run_number }}"',
+            job,
+        )
+        self.assertIn("name: slt-release-${{ matrix.artifact }}", job)
+        self.assertIn("projects/target/release/*.zip", job)
+        self.assertIn("projects/target/release/*.sha256", job)
+        self.assertIn("if-no-files-found: error", job)
+
+    def assert_sonar_report_roots(self, job, root):
+        self.assertIn(
+            f"          --sonar-reports-root {root}\n"
+            f"          --sonar-reports-root {root}/windows\n"
+            f"          --sonar-reports-root {root}/darwin\n",
+            job,
+        )
+
     def test_frontend_dependencies_use_only_public_npm(self):
         repo_root = Path(__file__).resolve().parent
         npmrc = (repo_root / "projects" / "slt_gui" / ".npmrc").read_text(
@@ -1108,10 +1205,14 @@ class WorkflowContractTests(unittest.TestCase):
 
     def test_fork_producer_is_public_and_credential_free(self):
         workflow = self.workflow("02-Fork-PR-Validation.yml")
-        release = workflow.split("\n  release:\n", 1)[1]
+        validation, rest = workflow.split("\n  collect-reports:\n", 1)
+        collection, release = rest.split("\n  release:\n", 1)
 
         self.assertIn("name: 02-Fork-PR-Validation", workflow)
-        self.assertIn("runs-on: ubuntu-latest", workflow)
+        self.assert_validation_matrix(validation, "slt-fork-validation")
+        self.assert_release_matrix(release, "collect-reports")
+        self.assertIn("runs-on: ubuntu-latest", collection)
+        self.assertIn("needs: [public-pr-validation]", collection)
         self.assertIn(
             "github.event.pull_request.head.repo.full_name != github.repository",
             workflow,
@@ -1133,16 +1234,22 @@ class WorkflowContractTests(unittest.TestCase):
             workflow.index("Install Go"),
         )
         self.assertIn("cache: false", workflow)
-        self.assertIn("#       - platform: windows", workflow)
-        self.assertIn("#       - platform: darwin", workflow)
-        self.assertNotIn("\n      - platform: windows", workflow)
-        self.assertNotIn("\n      - platform: darwin", workflow)
         self.assertIn("    permissions:\n      contents: read", workflow)
         self.assertNotIn("silabs-internal", workflow)
         self.assertNotIn("id-token: write", workflow)
         self.assertNotIn("VAULT_SECRET_CONFIG", workflow)
         self.assertNotIn("SONAR_TOKEN", workflow)
-        self.assertIn("fork-pr-metadata.json", workflow)
+        self.assertIn("fork-pr-metadata.json", collection)
+        self.assertIn(
+            "from ci.validate_fork_reports import REPORT_NAMES, REPORT_SCHEMA",
+            collection,
+        )
+        for platform in ("linux", "windows", "darwin"):
+            self.assertIn(
+                f"name: slt-fork-validation-{platform}\n"
+                f"          path: platform-reports/{platform}\n",
+                collection,
+            )
         self.assertNotRegex(release, r"uses:\s+\S+@v\d+(?:\.\d+)*")
         for action in (
             "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
@@ -1152,11 +1259,14 @@ class WorkflowContractTests(unittest.TestCase):
             "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
         ):
             self.assertIn(action, release)
-        self.assertIn("slt-fork-validation", workflow)
+        self.assertIn("name: slt-fork-validation\n", collection)
 
     def test_main_release_workflow_builds_tests_analyzes_and_archives(self):
         workflow = self.workflow("04-Main-Release-Validation.yml")
-        validation, release = workflow.split("\n  release:\n", 1)
+        validation, rest = workflow.split("\n  branch-sonar:\n", 1)
+        sonar, release = rest.split("\n  release:\n", 1)
+        self.assert_validation_matrix(validation, "slt-branch-validation")
+        self.assert_release_matrix(release, "branch-sonar")
 
         self.assertIn("name: 04-Main-Release-Validation", workflow)
         self.assertIn(
@@ -1172,47 +1282,40 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("permissions:\n  contents: read", workflow)
         self.assertNotIn("contents: write", workflow)
         self.assertNotIn("id-token: write", workflow)
-        self.assertIn("fetch-depth: 0", validation)
+        self.assertIn("fetch-depth: 0", sonar)
         self.assertIn("persist-credentials: false", workflow)
-        self.assertIn("python3 -m unittest -v test_build.py", validation)
-        self.assertIn("python3 build.py\n", validation)
-        self.assertIn("python3 build.py --test", validation)
-        self.assertIn("--go-junit-bin", validation)
-        self.assertIn("SONAR_BRANCH: ${{ github.ref_name }}", validation)
-        self.assertIn("SONAR_HOST_URL: ${{ vars.SONAR_URL }}", validation)
+        self.assertIn("needs: [validation]", sonar)
+        self.assertIn("SONAR_BRANCH: ${{ github.ref_name }}", sonar)
+        self.assertIn("SONAR_HOST_URL: ${{ vars.SONAR_URL }}", sonar)
         self.assertIn(
-            "SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}", validation
+            "SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}", sonar
         )
         self.assertIn(
-            "SONAR_GO_PROJECT_KEY: ${{ vars.SONAR_GO_PROJECT_KEY }}", validation
+            "SONAR_GO_PROJECT_KEY: ${{ vars.SONAR_GO_PROJECT_KEY }}", sonar
         )
         self.assertIn(
-            "SONAR_GUI_PROJECT_KEY: ${{ vars.SONAR_GUI_PROJECT_KEY }}", validation
+            "SONAR_GUI_PROJECT_KEY: ${{ vars.SONAR_GUI_PROJECT_KEY }}", sonar
         )
         self.assertEqual(
             workflow.count("SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}"), 1
         )
+        self.assertNotIn("SONAR_TOKEN", validation)
         self.assertNotIn("SONAR_TOKEN", release)
-        self.assertIn("npm install --global @sonar/scan@5.1.0", validation)
-        self.assertIn("python3 build.py --sonar", validation)
-        self.assertIn("slt-branch-validation", validation)
+        self.assertIn("npm install --global @sonar/scan@5.1.0", sonar)
+        self.assertIn("python build.py --sonar", sonar)
+        self.assert_sonar_report_roots(sonar, "branch-reports")
+        for platform, directory in (
+            ("linux", "branch-reports"),
+            ("windows", "branch-reports/windows"),
+            ("darwin", "branch-reports/darwin"),
+        ):
+            self.assertIn(
+                f"name: slt-branch-validation-{platform}\n"
+                f"          path: {directory}\n",
+                sonar,
+            )
         self.assertIn("if: ${{ always() }}", validation)
 
-        self.assertIn("needs: [validation]", release)
-        self.assertIn("\n          - name: Linux\n", release)
-        self.assertIn("# - name: Windows", release)
-        self.assertIn("# - name: macOS", release)
-        self.assertNotIn("\n          - name: Windows\n", release)
-        self.assertNotIn("\n          - name: macOS\n", release)
-        self.assertIn("runs-on: ${{ matrix.runner }}", release)
-        self.assertIn(
-            'build.py --release --build-number "${{ github.run_number }}"',
-            release,
-        )
-        self.assertIn("name: slt-release-${{ matrix.artifact }}", release)
-        self.assertIn("projects/target/release/*.zip", release)
-        self.assertIn("projects/target/release/*.sha256", release)
-        self.assertIn("if-no-files-found: error", release)
         self.assertEqual(workflow.count("retention-days: 14"), 2)
         self.assertNotIn("softprops/action-gh-release", workflow)
 
@@ -1302,13 +1405,7 @@ class WorkflowContractTests(unittest.TestCase):
             workflow.index("Analyze validated fork reports"),
         )
         self.assertIn("--sonar-settings-root trusted/projects", workflow)
-        self.assertIn("--sonar-reports-root fork-reports", workflow)
-        self.assertIn(
-            "#   --sonar-reports-root fork-reports/windows", workflow
-        )
-        self.assertIn(
-            "#   --sonar-reports-root fork-reports/darwin", workflow
-        )
+        self.assert_sonar_report_roots(workflow, "fork-reports")
         self.assertIn("Bootstrap Main SonarCloud Analysis", workflow)
         self.assertIn(
             "github.ref_name == github.event.repository.default_branch",

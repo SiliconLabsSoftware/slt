@@ -4,11 +4,23 @@ Fork pull requests use two workflows so untrusted build commands never receive
 the SonarCloud token.
 
 `02-Fork-PR-Validation.yml` runs the exact fork head on an ephemeral
-GitHub-hosted runner with read-only contents permission and no secrets. It
+GitHub-hosted runner per OS with read-only contents permission and no secrets. It
 checks out the base repository's `refs/pull/<number>/head` ref and verifies its
-SHA against the pull-request event before running any fork-owned code. It then
-builds and tests Go, the GUI, and the desktop app and uploads a fixed report
-inventory with hashes and pull-request identity metadata.
+SHA against the pull-request event before running any fork-owned code. Linux
+tests Go, the GUI, and the desktop app; Windows and macOS build the embedded GUI
+but run only the Go suite. Each runner uploads `slt-fork-validation-<os>`,
+using `linux`, `windows`, or `darwin` as the OS identifier.
+Run Windows tests in the runner's default shell. Git Bash can select GNU `tar`,
+which interprets Windows drive letters in archive paths as remote hosts.
+
+The report collection job keeps the Linux reports at the root of
+`slt-fork-validation`, including `frontend/` and `app/`. Windows and macOS each
+contribute `coverage.out` and `go-test.json` under `windows/` and `darwin/`.
+The version 2 manifest hashes that fixed inventory and records the PR identity.
+Missing or empty reports from any OS prevent collection. Release packaging
+starts only after successful collection and uploads `slt-release-linux`,
+`slt-release-windows`, and `slt-release-macos`. The fork Sonar workflow requires
+the entire validation and packaging run to succeed.
 
 `05-Fork-PR-Sonar.yml` runs trusted default-branch control code on a separate
 ephemeral runner. It downloads the artifact from the exact originating run,
@@ -30,12 +42,23 @@ repository settings:
 One `SONAR_TOKEN` may analyze both monorepo projects when its owner has Execute
 Analysis permission on both. Project-scoped tokens require separate secrets.
 
-The trusted scanner attempts both the Go and frontend analyses and waits for
-both quality gates. A failed Go analysis or gate does not prevent the frontend
-gate from being evaluated. After both attempts finish, the command fails if
-either project failed.
+The trusted scanner passes all three OS report roots to one Go analysis and uses
+Linux frontend coverage for a separate GUI analysis. SonarCloud shows one
+result per project, not one result per OS; the original OS-specific reports
+remain downloadable in GitHub Actions. The scanner attempts both analyses and
+waits for both quality gates, even if the Go analysis or gate fails.
+
+`04-Main-Release-Validation.yml` follows the same test and scanner split for
+maintained branches. It uploads `slt-branch-validation-<os>` for each OS and
+attempts diagnostic uploads even when a test fails. Its branch analysis needs
+all three validation jobs to succeed. Its three release jobs wait for both
+Sonar quality gates.
 
 Before PR analysis is enabled, manually dispatch the trusted main bootstrap
 job once and verify that both SonarCloud projects have a successful `main`
 analysis. Frontend dependencies and their lockfile must remain resolvable from
 the public npm registry so fork validation never needs private credentials.
+Because the consumer runs from the default branch, confirm that it has the
+version 2 validator before checking the new end-to-end fork flow. Use a new run
+from a PR that includes the matrix producer; an older Linux-only artifact is
+not accepted by the version 2 validator.

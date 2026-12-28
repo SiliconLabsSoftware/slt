@@ -19,29 +19,25 @@ concurrency:
 
 jobs:
   public-pr-validation:
-    name: Validate Fork Reports
+    name: Validate Fork Reports (${{ matrix.platform }})
     if: github.event.pull_request.head.repo.full_name != github.repository
-    # Future multi-OS matrix (disabled during pre-release cost control):
-    # strategy:
-    #   fail-fast: false
-    #   matrix:
-    #     include:
-    #       - platform: linux
-    #         runner: ubuntu-latest
-    #         python: python3
-    #         test_mode: --test
-    #       - platform: windows
-    #         runner: windows-latest
-    #         python: python
-    #         test_mode: --test-go-only
-    #       - platform: darwin
-    #         runner: macos-latest
-    #         python: python3
-    #         test_mode: --test-go-only
-    # When enabled, use runs-on: ${{ matrix.runner }}, run
-    # `${{ matrix.python }} build.py ${{ matrix.test_mode }}`, and upload each
-    # target/test directory as slt-fork-validation-${{ matrix.platform }}.
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            runner: ubuntu-latest
+            test_mode: --test
+            junit_suffix: ""
+          - platform: windows
+            runner: windows-latest
+            test_mode: --test-go-only
+            junit_suffix: ".exe"
+          - platform: darwin
+            runner: macos-latest
+            test_mode: --test-go-only
+            junit_suffix: ""
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     permissions:
       contents: read
@@ -80,13 +76,62 @@ jobs:
         run: go install github.com/jstemmer/go-junit-report/v2@v2.1.0
 
       - name: Test build contract
-        run: python3 -m unittest -v test_build.py
+        run: python -m unittest -v test_build.py
 
-      - name: Build and test
-        run: |
-          python3 build.py
-          python3 build.py --test \
-            --go-junit-bin "$(go env GOPATH)/bin/go-junit-report"
+      - name: Build
+        run: python build.py
+
+      # Use the runner's default shell so Windows tests find native tar, not Git Bash's GNU tar.
+      - name: Test and generate reports
+        run: >-
+          python build.py ${{ matrix.test_mode }}
+          --go-junit-bin "$(go env GOPATH)/bin/go-junit-report${{ matrix.junit_suffix }}"
+
+      - name: Upload platform validation reports
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: slt-fork-validation-${{ matrix.platform }}
+          path: projects/target/test/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+
+  collect-reports:
+    name: Assemble Fork Reports
+    needs: [public-pr-validation]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout report inventory at the validated revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Install Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Download Linux reports
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: slt-fork-validation-linux
+          path: platform-reports/linux
+
+      - name: Download Windows reports
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: slt-fork-validation-windows
+          path: platform-reports/windows
+
+      - name: Download macOS reports
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: slt-fork-validation-darwin
+          path: platform-reports/darwin
 
       - name: Create fork report manifest
         shell: bash
@@ -104,25 +149,28 @@ jobs:
           import os
           from pathlib import Path
 
-          report_root = Path("projects/target/test")
-          report_names = [
-              "coverage.out",
-              "coverage.filtered.out",
-              "junit.xml",
-              "go-test.json",
-              "frontend/junit.xml",
-              "frontend/lcov.info",
-              "app/junit.xml",
-          ]
+          from ci.validate_fork_reports import REPORT_NAMES, REPORT_SCHEMA
+
+          downloads = Path("platform-reports")
+          report_root = Path("fork-reports")
           hashes = {}
-          for name in report_names:
-              report = report_root / name
-              if not report.is_file() or report.stat().st_size == 0:
-                  raise SystemExit(f"required report is missing or empty: {report}")
-              hashes[name] = hashlib.sha256(report.read_bytes()).hexdigest()
+          for name in sorted(REPORT_NAMES):
+              path = Path(name)
+              source = (
+                  downloads / path
+                  if path.parts[0] in ("windows", "darwin")
+                  else downloads / "linux" / path
+              )
+              if not source.is_file() or source.stat().st_size == 0:
+                  raise SystemExit(f"required report is missing or empty: {source}")
+              report = report_root / path
+              report.parent.mkdir(parents=True, exist_ok=True)
+              data = source.read_bytes()
+              report.write_bytes(data)
+              hashes[name] = hashlib.sha256(data).hexdigest()
 
           metadata = {
-              "schema": 1,
+              "schema": REPORT_SCHEMA,
               "pr_number": os.environ["PR_NUMBER"],
               "head_repository": os.environ["HEAD_REPOSITORY"],
               "head_ref": os.environ["HEAD_REF"],
@@ -141,38 +189,27 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: slt-fork-validation
-          path: projects/target/test/
+          path: fork-reports/
           if-no-files-found: error
+          overwrite: true
           retention-days: 14
-
-  # Future multi-OS fan-in (disabled until the Windows/macOS matrix rows above
-  # are enabled): keep Linux reports at the artifact root, download
-  # slt-fork-validation-windows and -darwin beneath those platform directories,
-  # and hash this exact additional inventory:
-  # windows/coverage.out, windows/go-test.json,
-  # darwin/coverage.out, darwin/go-test.json; then upload the combined,
-  # fixed-inventory artifact as slt-fork-validation. Keep frontend and app
-  # reports sourced only from the Linux producer.
 
   release:
     name: Release ${{ matrix.name }}
-    needs: [public-pr-validation]
+    needs: [collect-reports]
     strategy:
       fail-fast: false
       matrix:
         include:
           - name: Linux
-            runner: [ubuntu-latest]
-            python: python3
+            runner: ubuntu-latest
             artifact: linux
-          #- name: Windows
-          #  runner: [windows-latest, windows]
-          #  python: python3
-          #  artifact: windows
-          #- name: macOS
-          #  runner: [macos-latest, macos]
-          #  python: python3
-          #  artifact: macos
+          - name: Windows
+            runner: windows-latest
+            artifact: windows
+          - name: macOS
+            runner: macos-latest
+            artifact: macos
     runs-on: ${{ matrix.runner }}
 
     steps:
@@ -198,7 +235,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: "20"
+          node-version: "22.12.0"
           cache: npm
           cache-dependency-path: projects/slt_gui/package-lock.json
 
@@ -208,7 +245,7 @@ jobs:
           python-version: "3.12"
 
       - name: Build release artifacts
-        run: ${{ matrix.python }} build.py --release --build-number "${{ github.run_number }}"
+        run: python build.py --release --build-number "${{ github.run_number }}"
 
       - name: Upload release artifacts
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -218,3 +255,5 @@ jobs:
             projects/target/release/*.zip
             projects/target/release/*.sha256
           if-no-files-found: error
+          overwrite: true
+          retention-days: 14
