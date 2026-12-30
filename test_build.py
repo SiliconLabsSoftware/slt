@@ -1299,7 +1299,10 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertNotIn("secrets.", desktop)
         self.assertNotIn("build.py", desktop)
         self.assertIn("run: npm ci", desktop)
-        self.assertIn("npm run dist -- ${{ matrix.builder_args }} --publish never", desktop)
+        self.assertIn(
+            "${{ matrix.npm_command }} run dist -- ${{ matrix.builder_args }} --publish never",
+            desktop,
+        )
         self.assertIn('CSC_IDENTITY_AUTO_DISCOVERY: "false"', desktop)
         self.assertIn('REQUIRE_SIGN_WINDOWS: "false"', desktop)
         self.assertIn('REQUIRE_NOTARIZE: "false"', desktop)
@@ -1311,19 +1314,19 @@ class WorkflowContractTests(unittest.TestCase):
             desktop.index("Verify desktop installers"),
             desktop.index("Upload unsigned desktop installers"),
         )
-        for platform, arch, runner, artifact, args in (
-            ("linux", "amd64", "ubuntu-latest", "linux", "--linux --x64"),
-            ("linux", "arm64", "ubuntu-24.04-arm", "linux", "--linux --arm64"),
+        for platform, arch, runner, npm_command, artifact, args in (
+            ("linux", "amd64", "ubuntu-latest", "npm", "linux", "--linux --x64"),
+            ("linux", "arm64", "ubuntu-24.04-arm", "npm", "linux", "--linux --arm64"),
             (
-                "windows", "amd64", "windows-latest", "windows",
+                "windows", "amd64", "windows-latest", "npm.cmd", "windows",
                 "--win --x64 -c.win.signExecutable=false",
             ),
             (
-                "darwin", "amd64", "macos-15-intel", "macos",
+                "darwin", "amd64", "macos-15-intel", "npm", "macos",
                 "--mac --x64 -c.mac.identity=null -c.mac.notarize=false",
             ),
             (
-                "darwin", "arm64", "macos-latest", "macos",
+                "darwin", "arm64", "macos-latest", "npm", "macos",
                 "--mac --arm64 -c.mac.identity=null -c.mac.notarize=false",
             ),
         ):
@@ -1332,6 +1335,7 @@ class WorkflowContractTests(unittest.TestCase):
                     f"          - platform: {platform}\n"
                     f"            arch: {arch}\n"
                     f"            runner: {runner}\n"
+                    f"            npm_command: {npm_command}\n"
                     f"            release_artifact: {artifact}\n"
                     f"            builder_args: {args}\n",
                     desktop,

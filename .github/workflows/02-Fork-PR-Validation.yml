@@ -271,26 +271,31 @@ jobs:
           - platform: linux
             arch: amd64
             runner: ubuntu-latest
+            npm_command: npm
             release_artifact: linux
             builder_args: --linux --x64
           - platform: linux
             arch: arm64
             runner: ubuntu-24.04-arm
+            npm_command: npm
             release_artifact: linux
             builder_args: --linux --arm64
           - platform: windows
             arch: amd64
             runner: windows-latest
+            npm_command: npm.cmd
             release_artifact: windows
             builder_args: --win --x64 -c.win.signExecutable=false
           - platform: darwin
             arch: amd64
             runner: macos-15-intel
+            npm_command: npm
             release_artifact: macos
             builder_args: --mac --x64 -c.mac.identity=null -c.mac.notarize=false
           - platform: darwin
             arch: arm64
             runner: macos-latest
+            npm_command: npm
             release_artifact: macos
             builder_args: --mac --arm64 -c.mac.identity=null -c.mac.notarize=false
     runs-on: ${{ matrix.runner }}
@@ -342,7 +347,7 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
           REQUIRE_SIGN_WINDOWS: "false"
           REQUIRE_NOTARIZE: "false"
-        run: npm run dist -- ${{ matrix.builder_args }} --publish never
+        run: ${{ matrix.npm_command }} run dist -- ${{ matrix.builder_args }} --publish never
 
       - name: Verify desktop installers
         run: python ci/fork_desktop_artifacts.py verify projects/slt_app/dist ${{ matrix.platform }}
