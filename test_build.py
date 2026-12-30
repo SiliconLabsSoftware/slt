@@ -33,7 +33,7 @@ from pathlib import Path, PureWindowsPath
 from unittest import mock
 
 import build
-from ci import validate_fork_reports
+from ci import fork_desktop_artifacts, validate_fork_reports
 
 
 def sonarcloud_environment(**overrides):
@@ -1226,7 +1226,8 @@ class WorkflowContractTests(unittest.TestCase):
     def test_fork_producer_is_public_and_credential_free(self):
         workflow = self.workflow("02-Fork-PR-Validation.yml")
         validation, rest = workflow.split("\n  collect-reports:\n", 1)
-        collection, release = rest.split("\n  release:\n", 1)
+        collection, rest = rest.split("\n  release:\n", 1)
+        release, _ = rest.split("\n  release-app:\n", 1)
 
         self.assertIn("name: 02-Fork-PR-Validation", workflow)
         self.assert_validation_matrix(validation, "slt-fork-validation")
@@ -1280,6 +1281,104 @@ class WorkflowContractTests(unittest.TestCase):
         ):
             self.assertIn(action, release)
         self.assertIn("name: slt-fork-validation\n", collection)
+
+    def test_fork_desktop_packaging_is_unsigned_and_nonblocking(self):
+        workflow = self.workflow("02-Fork-PR-Validation.yml")
+        required, desktop = workflow.split("\n  release-app:\n", 1)
+        self.assertNotIn("continue-on-error:", required)
+        self.assertIn("\n    continue-on-error: true\n", desktop)
+        self.assertIn("\n    needs: [release]\n", desktop)
+        self.assertIn("fail-fast: false", desktop)
+        self.assertIn("contents: read", desktop)
+        self.assertIn("persist-credentials: false", desktop)
+        self.assertIn("Verify exact fork head", desktop)
+        self.assertIn('node-version: "22.12.0"', desktop)
+        self.assertIn("name: slt-release-${{ matrix.release_artifact }}", desktop)
+        self.assertNotIn("run-id:", desktop)
+        self.assertNotIn("github-token:", desktop)
+        self.assertNotIn("secrets.", desktop)
+        self.assertNotIn("build.py", desktop)
+        self.assertIn("run: npm ci", desktop)
+        self.assertIn("npm run dist -- ${{ matrix.builder_args }} --publish never", desktop)
+        self.assertIn('CSC_IDENTITY_AUTO_DISCOVERY: "false"', desktop)
+        self.assertIn('REQUIRE_SIGN_WINDOWS: "false"', desktop)
+        self.assertIn('REQUIRE_NOTARIZE: "false"', desktop)
+        self.assertIn(
+            "name: slt-app-${{ matrix.platform }}-${{ matrix.arch }}-unsigned",
+            desktop,
+        )
+        self.assertLess(
+            desktop.index("Verify desktop installers"),
+            desktop.index("Upload unsigned desktop installers"),
+        )
+        for platform, arch, runner, artifact, args in (
+            ("linux", "amd64", "ubuntu-latest", "linux", "--linux --x64"),
+            ("linux", "arm64", "ubuntu-24.04-arm", "linux", "--linux --arm64"),
+            (
+                "windows", "amd64", "windows-latest", "windows",
+                "--win --x64 -c.win.signExecutable=false",
+            ),
+            (
+                "darwin", "amd64", "macos-15-intel", "macos",
+                "--mac --x64 -c.mac.identity=null -c.mac.notarize=false",
+            ),
+            (
+                "darwin", "arm64", "macos-latest", "macos",
+                "--mac --arm64 -c.mac.identity=null -c.mac.notarize=false",
+            ),
+        ):
+            with self.subTest(platform=platform, arch=arch):
+                self.assertIn(
+                    f"          - platform: {platform}\n"
+                    f"            arch: {arch}\n"
+                    f"            runner: {runner}\n"
+                    f"            release_artifact: {artifact}\n"
+                    f"            builder_args: {args}\n",
+                    desktop,
+                )
+
+    def test_fork_desktop_stages_only_the_matching_cli(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for platform, (architectures, _) in fork_desktop_artifacts.TARGETS.items():
+                executable = "slt.exe" if platform == "windows" else "slt"
+                for arch in architectures:
+                    with self.subTest(platform=platform, arch=arch):
+                        archive = root / f"slt-cli_{platform}_{arch}.zip"
+                        contents = f"{platform}-{arch}".encode()
+                        with zipfile.ZipFile(archive, "w") as cli_zip:
+                            cli_zip.writestr(executable, contents)
+                        fork_desktop_artifacts.stage_cli(root, root, platform, arch)
+                        staged = root / executable
+                        self.assertEqual(staged.read_bytes(), contents)
+                        if os.name != "nt" and platform != "windows":
+                            self.assertTrue(os.access(staged, os.X_OK))
+            with zipfile.ZipFile(root / "slt-cli_windows_amd64.zip", "w") as cli_zip:
+                cli_zip.writestr("not-slt.exe", b"unexpected")
+            with self.assertRaisesRegex(ValueError, "must contain only"):
+                fork_desktop_artifacts.stage_cli(root, root, "windows", "amd64")
+            with self.assertRaisesRegex(ValueError, "unsupported desktop target"):
+                fork_desktop_artifacts.stage_cli(root, root, "windows", "arm64")
+
+    def test_fork_desktop_requires_each_expected_installer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp)
+            for platform, suffixes in {
+                "linux": (".AppImage", ".deb", ".zip"),
+                "windows": (".exe",),
+                "darwin": (".dmg", ".zip"),
+            }.items():
+                target_dist = dist / platform
+                target_dist.mkdir()
+                for suffix in suffixes:
+                    installer = target_dist / f"Installer{suffix}"
+                    installer.touch()
+                    with self.assertRaisesRegex(
+                        ValueError, f"missing nonempty {re.escape(suffix)}"
+                    ):
+                        fork_desktop_artifacts.verify_installers(target_dist, platform)
+                    installer.write_bytes(b"packaged")
+                fork_desktop_artifacts.verify_installers(target_dist, platform)
 
     def test_main_release_workflow_builds_tests_analyzes_and_archives(self):
         workflow = self.workflow("04-Main-Release-Validation.yml")

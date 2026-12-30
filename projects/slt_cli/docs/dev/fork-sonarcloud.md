@@ -22,8 +22,18 @@ contribute `coverage.out` and `go-test.json` under `windows/` and `darwin/`.
 The version 2 manifest hashes that fixed inventory and records the PR identity.
 Missing or empty reports from any OS prevent collection. Release packaging
 starts only after successful collection and uploads `slt-release-linux`,
-`slt-release-windows`, and `slt-release-macos`. The fork Sonar workflow requires
-the entire validation and packaging run to succeed.
+`slt-release-windows`, and `slt-release-macos`.
+
+The optional `release-app` matrix takes the matching CLI executable from
+those same-run artifacts, without rebuilding Go or the web GUI. It archives
+Electron installers for Linux x64 and arm64, Windows x64, and macOS x64 and
+arm64 as `slt-app-<os>-<arch>-unsigned`. These fork PR builds are **unsigned**,
+are not notarized, and are not published as official releases. A failed
+desktop packaging job is visible in Actions but does not invalidate the
+original CLI or report artifacts or block the fork Sonar workflow. Sonar
+still waits for workflow 02 to finish and requires validation, report
+collection, and CLI release packaging to succeed. Its coverage inputs are
+unchanged.
 
 `05-Fork-PR-Sonar.yml` runs trusted default-branch control code on a separate
 ephemeral runner. It downloads the artifact from the exact originating run,
