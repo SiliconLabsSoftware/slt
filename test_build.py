@@ -33,7 +33,7 @@ from pathlib import Path, PureWindowsPath
 from unittest import mock
 
 import build
-from ci import validate_fork_reports
+from ci import fork_desktop_artifacts, validate_fork_reports
 
 
 def sonarcloud_environment(**overrides):
@@ -908,7 +908,7 @@ class ForkReportValidationTests(unittest.TestCase):
             report.write_text(f"report:{name}\n", encoding="utf-8")
             values[name] = hashlib.sha256(report.read_bytes()).hexdigest()
         metadata = {
-            "schema": 1,
+            "schema": validate_fork_reports.REPORT_SCHEMA,
             "pr_number": "46",
             "head_repository": "contributor/slt",
             "head_ref": "feature/fork-scan",
@@ -966,10 +966,43 @@ class ForkReportValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             metadata = self.make_artifact(root)
-            (root / "coverage.out").write_text("tampered\n", encoding="utf-8")
+            (root / "windows" / "coverage.out").write_text(
+                "tampered\n", encoding="utf-8"
+            )
 
-            with self.assertRaisesRegex(ValueError, "report hash mismatch"):
+            with self.assertRaisesRegex(ValueError, "hash mismatch: windows/coverage"):
                 self.validate(root, metadata)
+
+    def test_requires_inventory_and_nonempty_reports_for_each_os(self):
+        for name in (
+            "coverage.out",
+            "windows/coverage.out",
+            "windows/go-test.json",
+            "darwin/coverage.out",
+            "darwin/go-test.json",
+        ):
+            for change in ("unlisted", "missing", "empty"):
+                with (
+                    self.subTest(name=name, change=change),
+                    tempfile.TemporaryDirectory() as tmp,
+                ):
+                    root = Path(tmp)
+                    metadata = self.make_artifact(root)
+                    report = root / name
+                    if change == "unlisted":
+                        del metadata["reports"][name]
+                        (root / "fork-pr-metadata.json").write_text(
+                            json.dumps(metadata), encoding="utf-8"
+                        )
+                        error = "report inventory is invalid"
+                    else:
+                        if change == "missing":
+                            report.unlink()
+                        else:
+                            report.write_bytes(b"")
+                        error = "report is missing or empty:"
+                    with self.assertRaisesRegex(ValueError, error):
+                        self.validate(root, metadata)
 
     def test_rejects_workflow_and_api_metadata_mismatch(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1007,6 +1040,7 @@ class ForkReportValidationTests(unittest.TestCase):
             ).write_text("sonar.projectKey=trusted-gui\n", encoding="utf-8")
 
             validated = self.validate(reports, metadata)
+            report_roots = [reports, reports / "windows", reports / "darwin"]
             calls = []
             environment = sonarcloud_environment(
                 SONAR_TOKEN="local-simulation",
@@ -1030,7 +1064,7 @@ class ForkReportValidationTests(unittest.TestCase):
                 result = build.run_sonar_scans(
                     source,
                     "sonar-scanner",
-                    reports_roots=[reports],
+                    reports_roots=report_roots,
                     settings_root=trusted,
                 )
 
@@ -1038,13 +1072,14 @@ class ForkReportValidationTests(unittest.TestCase):
             self.assertEqual(len(calls), 2)
             go_command, go_cwd, go_env = calls[0]
             frontend_command, frontend_cwd, frontend_env = calls[1]
-            self.assertIn(
-                (
-                    "-Dsonar.go.coverage.reportPaths="
-                    f"{(reports / build.GO_COVERAGE_NAME).resolve().as_posix()}"
-                ),
-                go_command,
-            )
+            for property_name, filename in (
+                ("sonar.go.coverage.reportPaths", build.GO_COVERAGE_NAME),
+                ("sonar.go.tests.reportPaths", build.GO_TEST_JSON_NAME),
+            ):
+                paths = ",".join(
+                    (root / filename).resolve().as_posix() for root in report_roots
+                )
+                self.assertIn(f"-D{property_name}={paths}", go_command)
             self.assertNotIn(
                 (reports / build.FILTERED_COVERAGE_NAME).resolve().as_posix(),
                 " ".join(go_command),
@@ -1080,6 +1115,88 @@ class WorkflowContractTests(unittest.TestCase):
             Path(__file__).resolve().parent / ".github" / "workflows" / name
         ).read_text(encoding="utf-8")
 
+    def assert_validation_matrix(self, job, artifact_prefix):
+        for platform, runner, mode, suffix in (
+            ("linux", "ubuntu-latest", "--test", ""),
+            ("windows", "windows-latest", "--test-go-only", ".exe"),
+            ("darwin", "macos-latest", "--test-go-only", ""),
+        ):
+            self.assertIn(
+                f"          - platform: {platform}\n"
+                f"            runner: {runner}\n"
+                f"            test_mode: {mode}\n"
+                f'            junit_suffix: "{suffix}"\n',
+                job,
+            )
+        self.assertIn("fail-fast: false", job)
+        self.assertIn("runs-on: ${{ matrix.runner }}", job)
+        self.assertIn("python -m unittest -v test_build.py", job)
+        self.assertIn("run: python build.py\n", job)
+        self.assertIn(
+            "- name: Test and generate reports\n"
+            "        env:\n"
+            "          PYTHONIOENCODING: utf-8\n"
+            "        run: >-\n"
+            "          python build.py ${{ matrix.test_mode }}\n",
+            job,
+        )
+        self.assertIn(
+            '--go-junit-bin "$(go env GOPATH)/bin/go-junit-report'
+            '${{ matrix.junit_suffix }}"',
+            job,
+        )
+        self.assertIn(f"name: {artifact_prefix}-${{{{ matrix.platform }}}}", job)
+
+    def test_report_step_streams_unicode_to_redirected_stdout(self):
+        output = "\u2588\u2588 GUI starting"
+        event = json.dumps({"Action": "output", "Output": output})
+        completed = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "import sys; from build import print_go_test_event; "
+                "print_go_test_event(sys.argv[1])",
+                event,
+            ],
+            cwd=Path(__file__).resolve().parent,
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+            capture_output=True,
+            check=True,
+        )
+        self.assertEqual(completed.stdout, output.encode("utf-8"))
+
+    def assert_release_matrix(self, job, dependency):
+        self.assertIn(f"needs: [{dependency}]", job)
+        self.assertIn("runs-on: ${{ matrix.runner }}", job)
+        for name, runner, artifact in (
+            ("Linux", "ubuntu-latest", "linux"),
+            ("Windows", "windows-latest", "windows"),
+            ("macOS", "macos-latest", "macos"),
+        ):
+            self.assertIn(
+                f"          - name: {name}\n"
+                f"            runner: {runner}\n"
+                f"            artifact: {artifact}\n",
+                job,
+            )
+        self.assertIn('node-version: "22.12.0"', job)
+        self.assertIn(
+            'python build.py --release --build-number "${{ github.run_number }}"',
+            job,
+        )
+        self.assertIn("name: slt-release-${{ matrix.artifact }}", job)
+        self.assertIn("projects/target/release/*.zip", job)
+        self.assertIn("projects/target/release/*.sha256", job)
+        self.assertIn("if-no-files-found: error", job)
+
+    def assert_sonar_report_roots(self, job, root):
+        self.assertIn(
+            f"          --sonar-reports-root {root}\n"
+            f"          --sonar-reports-root {root}/windows\n"
+            f"          --sonar-reports-root {root}/darwin\n",
+            job,
+        )
+
     def test_frontend_dependencies_use_only_public_npm(self):
         repo_root = Path(__file__).resolve().parent
         npmrc = (repo_root / "projects" / "slt_gui" / ".npmrc").read_text(
@@ -1108,10 +1225,15 @@ class WorkflowContractTests(unittest.TestCase):
 
     def test_fork_producer_is_public_and_credential_free(self):
         workflow = self.workflow("02-Fork-PR-Validation.yml")
-        release = workflow.split("\n  release:\n", 1)[1]
+        validation, rest = workflow.split("\n  collect-reports:\n", 1)
+        collection, rest = rest.split("\n  release:\n", 1)
+        release, _ = rest.split("\n  release-app:\n", 1)
 
         self.assertIn("name: 02-Fork-PR-Validation", workflow)
-        self.assertIn("runs-on: ubuntu-latest", workflow)
+        self.assert_validation_matrix(validation, "slt-fork-validation")
+        self.assert_release_matrix(release, "collect-reports")
+        self.assertIn("runs-on: ubuntu-latest", collection)
+        self.assertIn("needs: [public-pr-validation]", collection)
         self.assertIn(
             "github.event.pull_request.head.repo.full_name != github.repository",
             workflow,
@@ -1133,16 +1255,22 @@ class WorkflowContractTests(unittest.TestCase):
             workflow.index("Install Go"),
         )
         self.assertIn("cache: false", workflow)
-        self.assertIn("#       - platform: windows", workflow)
-        self.assertIn("#       - platform: darwin", workflow)
-        self.assertNotIn("\n      - platform: windows", workflow)
-        self.assertNotIn("\n      - platform: darwin", workflow)
         self.assertIn("    permissions:\n      contents: read", workflow)
         self.assertNotIn("silabs-internal", workflow)
         self.assertNotIn("id-token: write", workflow)
         self.assertNotIn("VAULT_SECRET_CONFIG", workflow)
         self.assertNotIn("SONAR_TOKEN", workflow)
-        self.assertIn("fork-pr-metadata.json", workflow)
+        self.assertIn("fork-pr-metadata.json", collection)
+        self.assertIn(
+            "from ci.validate_fork_reports import REPORT_NAMES, REPORT_SCHEMA",
+            collection,
+        )
+        for platform in ("linux", "windows", "darwin"):
+            self.assertIn(
+                f"name: slt-fork-validation-{platform}\n"
+                f"          path: platform-reports/{platform}\n",
+                collection,
+            )
         self.assertNotRegex(release, r"uses:\s+\S+@v\d+(?:\.\d+)*")
         for action in (
             "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
@@ -1152,11 +1280,116 @@ class WorkflowContractTests(unittest.TestCase):
             "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
         ):
             self.assertIn(action, release)
-        self.assertIn("slt-fork-validation", workflow)
+        self.assertIn("name: slt-fork-validation\n", collection)
+
+    def test_fork_desktop_packaging_is_unsigned_and_nonblocking(self):
+        workflow = self.workflow("02-Fork-PR-Validation.yml")
+        required, desktop = workflow.split("\n  release-app:\n", 1)
+        self.assertNotIn("continue-on-error:", required)
+        self.assertIn("\n    continue-on-error: true\n", desktop)
+        self.assertIn("\n    needs: [release]\n", desktop)
+        self.assertIn("fail-fast: false", desktop)
+        self.assertIn("contents: read", desktop)
+        self.assertIn("persist-credentials: false", desktop)
+        self.assertIn("Verify exact fork head", desktop)
+        self.assertIn('node-version: "22.12.0"', desktop)
+        self.assertIn("name: slt-release-${{ matrix.release_artifact }}", desktop)
+        self.assertNotIn("run-id:", desktop)
+        self.assertNotIn("github-token:", desktop)
+        self.assertNotIn("secrets.", desktop)
+        self.assertNotIn("build.py", desktop)
+        self.assertIn("run: npm ci", desktop)
+        self.assertIn(
+            "run: node ./node_modules/electron-builder/cli.js "
+            "${{ matrix.builder_args }} --publish never",
+            desktop,
+        )
+        self.assertIn('CSC_IDENTITY_AUTO_DISCOVERY: "false"', desktop)
+        self.assertIn('REQUIRE_SIGN_WINDOWS: "false"', desktop)
+        self.assertIn('REQUIRE_NOTARIZE: "false"', desktop)
+        self.assertIn(
+            "name: slt-app-${{ matrix.platform }}-${{ matrix.arch }}-unsigned",
+            desktop,
+        )
+        self.assertLess(
+            desktop.index("Verify desktop installers"),
+            desktop.index("Upload unsigned desktop installers"),
+        )
+        for platform, arch, runner, artifact, args in (
+            ("linux", "amd64", "ubuntu-latest", "linux", "--linux --x64"),
+            ("linux", "arm64", "ubuntu-24.04-arm", "linux", "--linux --arm64"),
+            (
+                "windows", "amd64", "windows-latest", "windows",
+                "--win --x64 --config.win.signExecutable=false",
+            ),
+            (
+                "darwin", "amd64", "macos-15-intel", "macos",
+                "--mac --x64 --config.mac.identity=null --config.mac.notarize=false",
+            ),
+            (
+                "darwin", "arm64", "macos-latest", "macos",
+                "--mac --arm64 --config.mac.identity=null --config.mac.notarize=false",
+            ),
+        ):
+            with self.subTest(platform=platform, arch=arch):
+                self.assertIn(
+                    f"          - platform: {platform}\n"
+                    f"            arch: {arch}\n"
+                    f"            runner: {runner}\n"
+                    f"            release_artifact: {artifact}\n"
+                    f"            builder_args: {args}\n",
+                    desktop,
+                )
+
+    def test_fork_desktop_stages_only_the_matching_cli(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for platform, (architectures, _) in fork_desktop_artifacts.TARGETS.items():
+                executable = "slt.exe" if platform == "windows" else "slt"
+                for arch in architectures:
+                    with self.subTest(platform=platform, arch=arch):
+                        archive = root / f"slt-cli_{platform}_{arch}.zip"
+                        contents = f"{platform}-{arch}".encode()
+                        with zipfile.ZipFile(archive, "w") as cli_zip:
+                            cli_zip.writestr(executable, contents)
+                        fork_desktop_artifacts.stage_cli(root, root, platform, arch)
+                        staged = root / executable
+                        self.assertEqual(staged.read_bytes(), contents)
+                        if os.name != "nt" and platform != "windows":
+                            self.assertTrue(os.access(staged, os.X_OK))
+            with zipfile.ZipFile(root / "slt-cli_windows_amd64.zip", "w") as cli_zip:
+                cli_zip.writestr("not-slt.exe", b"unexpected")
+            with self.assertRaisesRegex(ValueError, "must contain only"):
+                fork_desktop_artifacts.stage_cli(root, root, "windows", "amd64")
+            with self.assertRaisesRegex(ValueError, "unsupported desktop target"):
+                fork_desktop_artifacts.stage_cli(root, root, "windows", "arm64")
+
+    def test_fork_desktop_requires_each_expected_installer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp)
+            for platform, suffixes in {
+                "linux": (".AppImage", ".deb", ".zip"),
+                "windows": (".exe",),
+                "darwin": (".dmg", ".zip"),
+            }.items():
+                target_dist = dist / platform
+                target_dist.mkdir()
+                for suffix in suffixes:
+                    installer = target_dist / f"Installer{suffix}"
+                    installer.touch()
+                    with self.assertRaisesRegex(
+                        ValueError, f"missing nonempty {re.escape(suffix)}"
+                    ):
+                        fork_desktop_artifacts.verify_installers(target_dist, platform)
+                    installer.write_bytes(b"packaged")
+                fork_desktop_artifacts.verify_installers(target_dist, platform)
 
     def test_main_release_workflow_builds_tests_analyzes_and_archives(self):
         workflow = self.workflow("04-Main-Release-Validation.yml")
-        validation, release = workflow.split("\n  release:\n", 1)
+        validation, rest = workflow.split("\n  branch-sonar:\n", 1)
+        sonar, release = rest.split("\n  release:\n", 1)
+        self.assert_validation_matrix(validation, "slt-branch-validation")
+        self.assert_release_matrix(release, "branch-sonar")
 
         self.assertIn("name: 04-Main-Release-Validation", workflow)
         self.assertIn(
@@ -1172,47 +1405,40 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("permissions:\n  contents: read", workflow)
         self.assertNotIn("contents: write", workflow)
         self.assertNotIn("id-token: write", workflow)
-        self.assertIn("fetch-depth: 0", validation)
+        self.assertIn("fetch-depth: 0", sonar)
         self.assertIn("persist-credentials: false", workflow)
-        self.assertIn("python3 -m unittest -v test_build.py", validation)
-        self.assertIn("python3 build.py\n", validation)
-        self.assertIn("python3 build.py --test", validation)
-        self.assertIn("--go-junit-bin", validation)
-        self.assertIn("SONAR_BRANCH: ${{ github.ref_name }}", validation)
-        self.assertIn("SONAR_HOST_URL: ${{ vars.SONAR_URL }}", validation)
+        self.assertIn("needs: [validation]", sonar)
+        self.assertIn("SONAR_BRANCH: ${{ github.ref_name }}", sonar)
+        self.assertIn("SONAR_HOST_URL: ${{ vars.SONAR_URL }}", sonar)
         self.assertIn(
-            "SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}", validation
+            "SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}", sonar
         )
         self.assertIn(
-            "SONAR_GO_PROJECT_KEY: ${{ vars.SONAR_GO_PROJECT_KEY }}", validation
+            "SONAR_GO_PROJECT_KEY: ${{ vars.SONAR_GO_PROJECT_KEY }}", sonar
         )
         self.assertIn(
-            "SONAR_GUI_PROJECT_KEY: ${{ vars.SONAR_GUI_PROJECT_KEY }}", validation
+            "SONAR_GUI_PROJECT_KEY: ${{ vars.SONAR_GUI_PROJECT_KEY }}", sonar
         )
         self.assertEqual(
             workflow.count("SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}"), 1
         )
+        self.assertNotIn("SONAR_TOKEN", validation)
         self.assertNotIn("SONAR_TOKEN", release)
-        self.assertIn("npm install --global @sonar/scan@5.1.0", validation)
-        self.assertIn("python3 build.py --sonar", validation)
-        self.assertIn("slt-branch-validation", validation)
+        self.assertIn("npm install --global @sonar/scan@5.1.0", sonar)
+        self.assertIn("python build.py --sonar", sonar)
+        self.assert_sonar_report_roots(sonar, "branch-reports")
+        for platform, directory in (
+            ("linux", "branch-reports"),
+            ("windows", "branch-reports/windows"),
+            ("darwin", "branch-reports/darwin"),
+        ):
+            self.assertIn(
+                f"name: slt-branch-validation-{platform}\n"
+                f"          path: {directory}\n",
+                sonar,
+            )
         self.assertIn("if: ${{ always() }}", validation)
 
-        self.assertIn("needs: [validation]", release)
-        self.assertIn("\n          - name: Linux\n", release)
-        self.assertIn("# - name: Windows", release)
-        self.assertIn("# - name: macOS", release)
-        self.assertNotIn("\n          - name: Windows\n", release)
-        self.assertNotIn("\n          - name: macOS\n", release)
-        self.assertIn("runs-on: ${{ matrix.runner }}", release)
-        self.assertIn(
-            'build.py --release --build-number "${{ github.run_number }}"',
-            release,
-        )
-        self.assertIn("name: slt-release-${{ matrix.artifact }}", release)
-        self.assertIn("projects/target/release/*.zip", release)
-        self.assertIn("projects/target/release/*.sha256", release)
-        self.assertIn("if-no-files-found: error", release)
         self.assertEqual(workflow.count("retention-days: 14"), 2)
         self.assertNotIn("softprops/action-gh-release", workflow)
 
@@ -1302,13 +1528,7 @@ class WorkflowContractTests(unittest.TestCase):
             workflow.index("Analyze validated fork reports"),
         )
         self.assertIn("--sonar-settings-root trusted/projects", workflow)
-        self.assertIn("--sonar-reports-root fork-reports", workflow)
-        self.assertIn(
-            "#   --sonar-reports-root fork-reports/windows", workflow
-        )
-        self.assertIn(
-            "#   --sonar-reports-root fork-reports/darwin", workflow
-        )
+        self.assert_sonar_report_roots(workflow, "fork-reports")
         self.assertIn("Bootstrap Main SonarCloud Analysis", workflow)
         self.assertIn(
             "github.ref_name == github.event.repository.default_branch",

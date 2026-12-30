@@ -111,14 +111,12 @@ jobs:
           SONAR_PR_BRANCH: ${{ steps.validate.outputs.head_ref }}
           SONAR_PR_BASE: ${{ steps.validate.outputs.base_ref }}
           SONAR_SCM_REVISION: ${{ steps.validate.outputs.head_sha }}
-        # Enable after the producer fan-in and validator inventory include
-        # these platform directories:
-        #   --sonar-reports-root fork-reports/windows
-        #   --sonar-reports-root fork-reports/darwin
         run: >-
           python trusted/build.py --sonar
           --projects-root source/projects
           --sonar-reports-root fork-reports
+          --sonar-reports-root fork-reports/windows
+          --sonar-reports-root fork-reports/darwin
           --sonar-settings-root trusted/projects
 
   main-sonar-bootstrap:

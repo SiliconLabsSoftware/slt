@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Callable, Dict
 
 
+REPORT_SCHEMA = 2
 REPORT_NAMES = {
     "coverage.out",
     "coverage.filtered.out",
@@ -35,6 +36,10 @@ REPORT_NAMES = {
     "frontend/junit.xml",
     "frontend/lcov.info",
     "app/junit.xml",
+    "windows/coverage.out",
+    "windows/go-test.json",
+    "darwin/coverage.out",
+    "darwin/go-test.json",
 }
 METADATA_KEYS = {
     "schema",
@@ -112,7 +117,7 @@ def validate_fork_reports(
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
     if not isinstance(metadata, dict):
         raise ValueError("fork metadata manifest must be an object")
-    if set(metadata) != METADATA_KEYS or metadata["schema"] != 1:
+    if set(metadata) != METADATA_KEYS or metadata["schema"] != REPORT_SCHEMA:
         raise ValueError("fork metadata schema is invalid")
 
     pr_number = str(metadata["pr_number"])
